@@ -8,7 +8,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable --x64 --publish never"
+    "dist": "electron-builder --win portable --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.4.1",
@@ -21,7 +22,8 @@
       "single.js",
       "main.js",
       "preload.js",
-      "tray.js", "savedir.js",
+      "tray.js",
+      "savedir.js",
       "collect.js",
       "icon.png",
       "update-config.json",
@@ -42,10 +44,27 @@
       "icon": "icon.ico"
     },
     "portable": {
-      "artifactName": "aGoldenSpecs.exe", "unpackDirName": "aGoldenSpecs"
-    }
+      "artifactName": "aGoldenSpecs.exe",
+      "unpackDirName": "aGoldenSpecs"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "System",
+      "artifactName": "aGoldenSpecs.AppImage",
+      "syncDesktopName": true
+    },
+    "publish": null
   },
   "dependencies": {
     "systeminformation": "5.27.7"
-  }
+  },
+  "desktopName": "aGoldenSpecs.desktop"
 }

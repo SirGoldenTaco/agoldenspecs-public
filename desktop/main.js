@@ -18,7 +18,7 @@ const { spawn } = require("child_process");
 
 const APP = "aGoldenSpecs";
 const RELEASES = "https://api.github.com/repos/SirGoldenTaco/agoldenspecs-public/releases/latest";
-const EXE_NAME = APP + ".exe";
+const EXE_NAME = process.platform === "linux" ? "aGoldenSpecs.AppImage" : "aGoldenSpecs.exe";          // the file to download from a release
 
 let token = "";
 try { token = JSON.parse(fs.readFileSync(path.join(__dirname, "update-config.json"), "utf8")).token || ""; } catch {}
@@ -90,7 +90,7 @@ ipcMain.handle("update-check", async () => {
   } catch { return { ok: false, error: "network", current }; }
 });
 ipcMain.handle("update-install", async (e) => {
-  const target = process.env.PORTABLE_EXECUTABLE_FILE;
+  const target = process.env.PORTABLE_EXECUTABLE_FILE || process.env.APPIMAGE;          // the exe (Windows) or the AppImage (Linux) you run
   if (!target) return { ok: false, error: "not-portable" };
   if (!exeAssetUrl) return { ok: false, error: "no-asset" };
   try {
@@ -109,6 +109,10 @@ ipcMain.handle("update-install", async (e) => {
       if (total) { const pct = Math.floor((done * 100) / total); if (pct !== last) { last = pct; e.sender.send("update-progress", pct); } }
     }
     await new Promise((r, j) => out.end((err) => (err ? j(err) : r())));
+    if (process.platform === "linux") {           // Linux: a new file next to the AppImage, renamed over it, then started
+      const next = target + ".new"; fs.copyFileSync(tmp, next); fs.chmodSync(next, 0o755); fs.renameSync(next, target); try { fs.unlinkSync(tmp); } catch {}
+      spawn(target, [], { detached: true, stdio: "ignore" }).unref(); setTimeout(() => app.quit(), 300); return { ok: true };
+    }
     const script = path.join(os.tmpdir(), APP + "-update.cmd");
     fs.writeFileSync(script, ["@echo off", "set tries=0", ":wait", "timeout /t 1 /nobreak >nul",
       `copy /y "${tmp}" "${target}" >nul 2>&1 && goto run`, "set /a tries+=1", "if %tries% lss 60 goto wait", "exit /b 1",

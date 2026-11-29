@@ -377,7 +377,7 @@ async function saveInfographic() {
     const name = fileBase() + "-summary.jpg", jpg = await NATIVE.saveFile(name, "image/jpeg", makeInfographic());
     if (!jpg || !jpg.ok) throw new Error((jpg && jpg.error) || "Couldn't save it.");
     lastSaved = { jpg, txt: lastSaved && lastSaved.txt };
-    const where = NATIVE.kind === "e" ? "Downloads\\aGoldenSpecs" : NATIVE.kind === "a" ? "Download/aGoldenSpecs" : "your downloads";
+    const where = NATIVE.kind === "e" ? (/Linux/.test(navigator.userAgent) ? "Downloads/aGoldenSpecs" : "Downloads\\aGoldenSpecs") : NATIVE.kind === "a" ? "Download/aGoldenSpecs" : "your downloads";
     msg.className = "msg good"; msg.textContent = "Saved the quick summary: " + (jpg.name || name) + " in " + where + ".";
     $("savedActs").hidden = NATIVE.kind == null; $("openTxt").hidden = !lastSaved.txt;
     alog("saved quick summary");
@@ -399,7 +399,7 @@ async function saveReport(auto) {
     if (!jpg || !jpg.ok || !txt || !txt.ok) throw new Error((jpg && jpg.error) || (txt && txt.error) || "Couldn't save it.");
     lastSaved = { jpg, txt };
     store.set("savedPrint", fingerprint(report));
-    const where = NATIVE.kind === "e" ? "Downloads\\aGoldenSpecs" : NATIVE.kind === "a" ? "Download/aGoldenSpecs" : "your downloads";
+    const where = NATIVE.kind === "e" ? (/Linux/.test(navigator.userAgent) ? "Downloads/aGoldenSpecs" : "Downloads\\aGoldenSpecs") : NATIVE.kind === "a" ? "Download/aGoldenSpecs" : "your downloads";
     msg.className = "msg good"; msg.textContent = (auto ? "Saved automatically: " : "Saved: ") + (jpg.name || base + ".jpg") + " and " + (txt.name || base + ".txt") + " in " + where + ".";
     $("savedActs").hidden = NATIVE.kind == null; $("openTxt").hidden = false;
     alog("saved " + LVKEY[level] + " report" + (auto ? " (auto)" : ""));
