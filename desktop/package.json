@@ -1,0 +1,51 @@
+{
+  "name": "agoldenspecs",
+  "productName": "aGoldenSpecs",
+  "version": "1.0.0",
+  "description": "aGoldenSpecs: a general, detailed or highly detailed spec report of this PC, saved as a JPEG and a TXT",
+  "author": "SirGoldenTaco",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "ca.sirgoldentaco.agoldenspecs.public",
+    "productName": "aGoldenSpecs",
+    "files": [
+      "single.js",
+      "main.js",
+      "preload.js",
+      "tray.js", "savedir.js",
+      "collect.js",
+      "icon.png",
+      "update-config.json",
+      "web/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "portable": {
+      "artifactName": "aGoldenSpecs.exe", "unpackDirName": "aGoldenSpecs"
+    }
+  },
+  "dependencies": {
+    "systeminformation": "5.27.7"
+  }
+}

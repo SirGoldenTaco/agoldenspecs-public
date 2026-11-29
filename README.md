@@ -1,0 +1,127 @@
+# aGoldenSpecs
+
+A spec report of whatever device it runs on: Windows PCs, Android phones and tablets, and Android TV / Google TV.
+
+Free and open source. The downloads are built from the code in this repository by GitHub, and you can check that yourself (see [Checking it yourself](#checking-it-yourself)).
+
+## Preview
+
+<table>
+<tr><td align="center" valign="top"><a href="docs/screenshots/specs-specs-dark.png"><img src="docs/screenshots/specs-specs-dark.png" width="420" alt="A report"></a><br><b>A report</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-specs-light.png"><img src="docs/screenshots/specs-specs-light.png" width="420" alt="Highly detailed"></a><br><b>Highly detailed</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/specs-settings-dark.png"><img src="docs/screenshots/specs-settings-dark.png" width="420" alt="Settings"></a><br><b>Settings</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-phone-amoled.png"><img src="docs/screenshots/specs-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>On Android (AMOLED)</b></td></tr>
+</table>
+
+<sub>The screenshots are the app's own interface made from this code (the small *Web* / *Android* label next to its name is the preview mode they were taken in). The report shown is a real scan made by this app's code on a cloud test machine (`test-machine`, a virtual machine), not anyone's PC.</sub>
+
+## What it does
+
+- **Four levels:** Minimal, General, Detailed and Highly detailed.
+- **A card per part:** system, processor, graphics, memory, motherboard, drives, displays, network, audio, battery, cameras, operating system…
+- **Save as JPEG + TXT:** `Downloads\aGoldenSpecs` (Windows) or `Download/aGoldenSpecs` (Android): a picture of all the hardware and the same list as text.
+- **Quick summary picture:** one image to share.
+- **Search ↗:** next to each part: a search for it (on its maker's own website when the maker is known), in your browser.
+- **✨ Explain it (optional):** with your own Claude API key: what the device is good and weak at, and what to upgrade first.
+- **No serial numbers, no MAC addresses:** they're never collected.
+- **Save a report by itself (optional, off):** saves a new report when something changed. Off: reports are saved only when you press Save.
+- **Updates:** *Check for updates* (Settings → Updates; Android: pull down); installed only when you press Update. *Check for updates when the app opens* is optional.
+- **Your look:** Light, Dark and AMOLED themes, text size, tray options (Windows, off).
+
+**Everything starts off.** Every switch in Settings is off the first time you open it, and the app doesn't go online until you press something. The theme follows your device's light / dark setting until you pick one.
+
+## Download and run
+
+### Windows 10 / 11 (64-bit)
+1. Download **`aGoldenSpecs.exe`** from the [latest release](https://github.com/SirGoldenTaco/agoldenspecs-public/releases/latest).
+2. Run it. Nothing to install.
+3. The file isn't code-signed (that costs money every year), so Windows may say *"Windows protected your PC"*: click **More info → Run anyway**. To be sure the file is really built from this code, see [Checking it yourself](#checking-it-yourself).
+
+### Android 10 or newer (phones, tablets, TVs)
+1. Download **`aGoldenSpecs.apk`** from the [latest release](https://github.com/SirGoldenTaco/agoldenspecs-public/releases/latest) on your phone.
+2. Open it and allow your browser to install apps when Android asks.
+3. Install. Updates come from this repo only.
+
+Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), which installs and updates every aGolden app.
+
+## What it touches on your PC
+
+### Windows
+| | |
+|---|---|
+| **Reads** | Hardware and Windows information, through the open-source `systeminformation` library (which asks Windows itself, for example with WMI). Nothing is changed. |
+| **Writes** | `Downloads\aGoldenSpecs` (the reports you save) and `%APPDATA%\aGoldenSpecs` (settings, window position, your Claude key if you add one). |
+| **Changes to Windows** | None. |
+| **Administrator rights** | Never asked for. |
+
+### Android
+| | |
+|---|---|
+| **Reads** | Android's hardware and system information. |
+| **Writes** | `Download/aGoldenSpecs` (the reports you save) and its own private storage. |
+| **Permissions** | Internet; Wi-Fi state (the Wi-Fi adapter's details); install its own updates (Android asks). |
+| **Root (optional)** | Only if you allow it: adds details Android only shows to root (such as storage partition sizes), read with `cat` / `blockdev`. Nothing is changed. |
+
+## What it sends over the internet
+
+**By itself:** nothing. It only checks for updates when you press *Check for updates* (or pull down on Android), or each time it opens if you turn on *Check for updates when the app opens*. It never installs by itself: you press Update.
+
+- **On Windows,** the built-in spell checker is off, so no spelling dictionary is downloaded when the app opens.
+
+Everything else happens only when you use the feature:
+
+- **Update checks:** `api.github.com`: this repo's newest release, and its download when you press Update.
+- **✨ Explain it (optional):** the report as text (no serial numbers or MAC addresses) to `api.anthropic.com` with your own Claude API key.
+- **Search ↗:** opens `duckduckgo.com` or the part maker's website in your browser, only when you click it.
+
+That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. A Claude API key, if you add one, stays on your device and goes only to `api.anthropic.com` (each answer costs a few cents on your own Claude Console account).
+
+## Checking it yourself
+
+- **The code:** everything the app runs is in this repo (`desktop/` and `web/` for Windows, `android/` for Android).
+- **Built by GitHub:** every release is made by GitHub Actions from this code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), on GitHub's own machines; nothing is uploaded by hand. Each release names the commit and links to the exact build.
+- **Signed attestations:** GitHub signs a record of which build made each file. With the [GitHub CLI](https://cli.github.com):
+  ```
+  gh attestation verify aGoldenSpecs.exe -R SirGoldenTaco/agoldenspecs-public
+  gh attestation verify aGoldenSpecs.apk -R SirGoldenTaco/agoldenspecs-public
+  ```
+- **SHA-256 and VirusTotal:** every release lists each file's SHA-256 and links its VirusTotal scan (about 70 antivirus engines).
+- **No log server:** the app has no address to send logs or reports to.
+- **The Android signing key** belongs to the aGolden public editions only; its certificate names no person (`CN=aGolden public edition`).
+- **Build it yourself:** fork the repo and run the *Build apps* workflow, or on your PC:
+
+  Windows (Node.js 22):
+  ```
+  cd desktop
+  xcopy /E /I ..\web web
+  npm install
+  npm run dist
+  ```
+  Android (JDK 17, Android SDK, Gradle 8.9):
+  ```
+  cd android
+  gradle :app:assembleRelease
+  ```
+
+## Removing it
+
+**Windows:** Close it (also from the tray) and delete `aGoldenSpecs.exe`, then `%APPDATA%\aGoldenSpecs` and, if you want, the reports in `Downloads\aGoldenSpecs`.
+
+**Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
+
+## Notes
+
+- Windows 10 / 11 (64-bit), Android 10 or newer, Android TV / Google TV.
+- Some details depend on what the hardware reports (laptops, virtual machines and TVs report less).
+- A hobby project, provided as is, without warranty.
+- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md).
+
+## What changed
+
+See [CHANGELOG.md](CHANGELOG.md). Each release also lists the files changed since the one before, with a link to the line-by-line comparison.
+
+## Licence
+
+[MIT](LICENSE).
+
+## About
+
+A spec report of the device it runs on (Windows PCs, Android phones, tablets and TVs), saved as a picture and a text file. No account, no tracking.
