@@ -1,5 +1,9 @@
 ## What changed
 
-- **New: Linux (64-bit).** Download `aGoldenSpecs.AppImage` from the release, make it runnable and open it; nothing to install, no administrator rights. Built by GitHub on its own Linux machine, with its SHA-256, a build attestation and a VirusTotal scan on the release page, like the Windows and Android files. A few details (memory modules, motherboard, BIOS) are only readable by the administrator on Linux, so they may be missing; the app never asks for administrator rights.
-- **New, off: Start with Windows** (Linux: **Start when I sign in**). On: it opens hidden when you sign in (in the tray if one of the tray switches is on). Off: nothing is added to your startup list.
-- **New, off: Install right away when I press Check for updates** (Settings → Updates). On: a new version found by a check you start installs at once. Off (the default): the app only says what it found and waits for you to press Update.
+- **New: Start setup.** The first time you open the app, and once after this update, a short setup goes through every setting, one screen at a time. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is. Settings → Start setup → **Run the start setup again** shows it again.
+- **New, off: Ask before quitting.** The X (when it doesn't close to the tray) and **Quit** ask first.
+- **New: Settings → Danger zone** (folded until you open it): **Reset the app**, **Uninstall** and **Uninstall and delete its settings**. Each button must be pressed 3 times, then the app asks once more and shows what will be deleted. Uninstall removes the app's own file, its own folder in `%LOCALAPPDATA%\Programs` if it was installed there (in an unzipped copy: only the files on the app's own list, written when it was built, that are still exactly as they were: same name, size and SHA-256), its Start menu shortcuts and starting with Windows. Folders go only if nothing else is left in them. What only works once the app has closed is done by one plain, visible command window; no script file, nothing hidden. Files you saved with the app always stay. On Android, Uninstall opens Android's own uninstall screen (the app asks for permission to show it, nothing more).
+- **Your files go to `Documents\aGoldenSpecs`** (Linux: `~/Documents/aGoldenSpecs`) unless you pick another folder. A folder used before stays in use while it has files in it. On Android they go to Documents/aGoldenSpecs too.
+- **Fixed:** the top bar is readable in the Light theme.
+
+No new internet connections.

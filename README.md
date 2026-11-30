@@ -13,11 +13,15 @@ Free and open source. The downloads are built from the code in this repository b
 
 <sub>The screenshots are the app's own interface made from this code (the small *Web* / *Android* label next to its name is the preview mode they were taken in). The report shown is a real scan made by this app's code on a cloud test machine (`test-machine`, a virtual machine), not anyone's PC.</sub>
 
+## First start
+
+The first time you open it (and once after an update), a short **Start setup** goes through every setting, one screen at a time. Nothing changes unless you change it; **Skip the start setup** leaves everything as it is, and Settings → Start setup → **Run the start setup again** shows it again. **Ask before quitting** (Settings, off) makes the X and Quit ask first.
+
 ## What it does
 
 - **Four levels:** Minimal, General, Detailed and Highly detailed.
 - **A card per part:** system, processor, graphics, memory, motherboard, drives, displays, network, audio, battery, cameras, operating system…
-- **Save as JPEG + TXT:** `Downloads\aGoldenSpecs` (Windows), `~/Downloads/aGoldenSpecs` (Linux) or `Download/aGoldenSpecs` (Android): a picture of all the hardware and the same list as text.
+- **Save as JPEG + TXT:** `Documents\aGoldenSpecs` (Windows), `~/Documents/aGoldenSpecs` (Linux) or `Documents/aGoldenSpecs` (Android): a picture of all the hardware and the same list as text.
 - **Quick summary picture:** one image to share.
 - **Search ↗:** next to each part: a search for it (on its maker's own website when the maker is known), in your browser.
 - **✨ Explain it (optional):** with your own Claude API key: what the device is good and weak at, and what to upgrade first.
@@ -53,7 +57,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 | | |
 |---|---|
 | **Reads** | Hardware and Windows information, through the open-source `systeminformation` library (which asks Windows itself, for example with WMI). Nothing is changed. |
-| **Writes** | `Downloads\aGoldenSpecs` (the reports you save) and `%APPDATA%\aGoldenSpecs` (settings, window position, your Claude key if you add one). |
+| **Writes** | `Documents\aGoldenSpecs` (the reports you save) and `%APPDATA%\aGoldenSpecs` (settings, window position, your Claude key if you add one). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -61,7 +65,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 | | |
 |---|---|
 | **Reads** | Hardware and system information, through the open-source `systeminformation` library (which reads Linux's own files and tools, such as `/proc`, `/sys` and `lsblk`). Nothing is changed. A few details (memory modules, motherboard and BIOS) are only readable by the system administrator, so they may be missing; the app never asks for administrator rights. |
-| **Writes** | `~/.config/aGoldenSpecs` (settings, window position, your Claude key if you add one), and `~/Downloads/aGoldenSpecs` (the reports you save). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/.config/aGoldenSpecs` (settings, window position, your Claude key if you add one), and `~/Documents/aGoldenSpecs` (the reports you save). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -69,7 +73,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 | | |
 |---|---|
 | **Reads** | Android's hardware and system information. |
-| **Writes** | `Download/aGoldenSpecs` (the reports you save) and its own private storage. |
+| **Writes** | `Documents/aGoldenSpecs` (the reports you save) and its own private storage. |
 | **Permissions** | Internet; Wi-Fi state (the Wi-Fi adapter's details); install its own updates (Android asks). |
 | **Root (optional)** | Only if you allow it: adds details Android only shows to root (such as storage partition sizes), read with `cat` / `blockdev`. Nothing is changed. |
 
@@ -124,9 +128,13 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 ## Removing it
 
-**Windows:** Close it (also from the tray) and delete `aGoldenSpecs.exe`, then `%APPDATA%\aGoldenSpecs` and, if you want, the reports in `Downloads\aGoldenSpecs`.
+**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app asks once more and shows what will be deleted; nothing happens unless you say Yes. **Reset the app** deletes its settings and opens it again; **Uninstall** removes the app's own file (or, in an unzipped copy, only the files on its own list that are still exactly as built: same name, size and SHA-256), its Start menu shortcuts and starting with Windows; **Uninstall and delete its settings** does both. Folders go only if nothing else is left in them. One plain, visible command window does what only works once the app has closed. Files you saved with it always stay. On Android, Uninstall opens Android's own uninstall screen.
 
-**Linux:** Close it (also from the tray) and delete `aGoldenSpecs.AppImage`, then `~/.config/aGoldenSpecs` and, if you want, the reports in `~/Downloads/aGoldenSpecs`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+**By hand:**
+
+**Windows:** Close it (also from the tray) and delete `aGoldenSpecs.exe`, then `%APPDATA%\aGoldenSpecs` and, if you want, the reports in `Documents\aGoldenSpecs`.
+
+**Linux:** Close it (also from the tray) and delete `aGoldenSpecs.AppImage`, then `~/.config/aGoldenSpecs` and, if you want, the reports in `~/Documents/aGoldenSpecs`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
 
 **Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
 

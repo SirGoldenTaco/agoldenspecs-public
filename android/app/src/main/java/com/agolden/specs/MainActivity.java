@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         web.setBackgroundColor(0xFF000000);
+        web.addJavascriptInterface(new Danger(this, web), "AGDanger");      // Settings → Danger zone (reset / uninstall)
         web.addJavascriptInterface(new Bridge(), "AndroidNative");
         web.addJavascriptInterface(new SaveDir.Bridge(this, web, APP), "AGSaveDir");      // Settings → Where files are saved
         // the page says which theme is on (Dark, Light, AMOLED) and its background colour: the phone's bars match it

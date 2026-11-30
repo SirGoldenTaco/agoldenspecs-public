@@ -23,7 +23,9 @@ import java.util.List;
 
 /* Shared file: kept the same in every Android app that uses it (copied out from the kit, only the package line differs).
  * "Where files are saved": a folder you pick on the phone (or SD card) instead of Download/<App>, and the files already
- * saved moved along with it. Without a chosen folder everything works as before (MediaStore, Download/<App>).
+ * saved moved along with it. Without a chosen folder, new files go to Documents/<App> (the same as every aGolden app),
+ * except while the folder the app used before (Download/<App>, Pictures/<App>, Movies/<App>, Music/<App>) still holds
+ * files: then that one stays in use, so an update never moves anyone's files by itself.
  *   item = SaveDir.insert(ctx, values, MediaStore.Downloads.EXTERNAL_CONTENT_URI);   where the app used cr.insert(...)
  *   SaveDir.finish(ctx, item, values);                                                where it set IS_PENDING to 0
  *   SaveDir.drop(ctx, item);                                                          where it deleted a failed file
@@ -49,7 +51,7 @@ public final class SaveDir {
     }
     static String label(Context c, String app) {
         Uri t = tree(c);
-        if (t == null) return top(c) + "/" + app + " (default)";
+        if (t == null) { String old = top(c) + "/" + app; return (android.os.Build.VERSION.SDK_INT >= 29 && !hasFiles(c, old + "/") ? "Documents/" + app : old) + " (default)"; }
         return labelOf(t);
     }
     static String labelOf(Uri t) {
@@ -69,7 +71,25 @@ public final class SaveDir {
                 if (u != null) return u;
             } catch (Exception ignored) { }       // the folder is gone (SD card out): saved the usual way instead
         }
+        // no chosen folder: Documents/<App> (the folder used before stays while it has files)
+        String rp = v.getAsString(MediaStore.MediaColumns.RELATIVE_PATH);
+        if (rp != null && android.os.Build.VERSION.SDK_INT >= 29) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(Download|Pictures|Movies|Music)/(.+)$").matcher(rp);
+            if (m.find() && !hasFiles(c, m.group(1) + "/" + m.group(2).split("/")[0] + "/")) {
+                ContentValues d = new ContentValues(v);
+                d.put(MediaStore.MediaColumns.RELATIVE_PATH, "Documents/" + m.group(2));
+                try { Uri u = c.getContentResolver().insert(MediaStore.Files.getContentUri("external"), d); if (u != null) { v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Documents/" + m.group(2)); return u; } }
+                catch (Exception ignored) { }        // this Android doesn't allow it: the usual place below
+            }
+        }
         return c.getContentResolver().insert(collection, v);
+    }
+    /** Whether this app already saved files in that folder ("Download/aGoldenGIF/"). */
+    static boolean hasFiles(Context c, String relDir) {
+        try (Cursor q = c.getContentResolver().query(MediaStore.Files.getContentUri("external"), new String[]{MediaStore.MediaColumns._ID},
+                MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ?", new String[]{relDir + "%"}, null)) {
+            return q != null && q.getCount() > 0;
+        } catch (Exception e) { return false; }
     }
     static boolean isDoc(Context c, Uri u) { return u != null && DocumentsContract.isDocumentUri(c, u); }
     static void finish(Context c, Uri item, ContentValues v) { if (!isDoc(c, item)) c.getContentResolver().update(item, v, null, null); }
@@ -88,7 +108,7 @@ public final class SaveDir {
         ContentResolver cr = c.getContentResolver();
         if (from != null) { walk(cr, from, DocumentsContract.getTreeDocumentId(from), "", out); return out; }
         Uri files = MediaStore.Files.getContentUri("external");
-        String[] tops = {"Download", "Pictures", "Movies", "Music", "DCIM"};
+        String[] tops = {"Documents", "Download", "Pictures", "Movies", "Music", "DCIM"};
         StringBuilder sel = new StringBuilder(); String[] args = new String[tops.length];
         for (int i = 0; i < tops.length; i++) { sel.append(i == 0 ? "" : " OR ").append(MediaStore.MediaColumns.RELATIVE_PATH).append(" LIKE ?"); args[i] = tops[i] + "/" + app + "/%"; }
         try (Cursor k = cr.query(files, new String[]{MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.MIME_TYPE, MediaStore.MediaColumns.RELATIVE_PATH}, sel.toString(), args, null)) {
