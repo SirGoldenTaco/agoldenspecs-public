@@ -27,7 +27,7 @@ The first time you open it (and once after an update), a short **Start setup** g
 
 - **Four levels:** Minimal, General, Detailed and Highly detailed.
 - **A card per part:** system, processor, graphics, memory, motherboard, drives, displays, network, audio, battery, cameras, operating system…
-- **Save as JPEG + TXT:** `Documents\aGoldenSpecs` (Windows), `~/Documents/aGoldenSpecs` (Linux) or `Documents/aGoldenSpecs` (Android): a picture of all the hardware and the same list as text.
+- **Save as JPEG + TXT:** `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Windows) or `~/aGolden/aGoldenSpecs/Files` (Linux), or the folder you pick (see *Where your files go*); `Documents/aGoldenSpecs` on Android: a picture of all the hardware and the same list as text.
 - **Quick summary picture:** one image to share.
 - **Search ↗:** next to each part: a search for it (on its maker's own website when the maker is known), in your browser.
 - **✨ Explain it (optional):** with your own Claude API key: what the device is good and weak at, and what to upgrade first.
@@ -57,13 +57,17 @@ The first time you open it (and once after an update), a short **Start setup** g
 
 Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), which installs and updates every aGolden app.
 
+## Where your files go
+
+Your reports go in your own Windows account's folder, `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Linux: `~/aGolden/aGoldenSpecs/Files`), made when the first one is saved. Only your account can open it, so each account on a shared PC has its own. A folder an earlier version used that still holds files keeps being used (nothing moves by itself). **Settings → Where files are saved → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | Hardware and Windows information, through the open-source `systeminformation` library (which asks Windows itself, for example with WMI). Nothing is changed. |
-| **Writes** | `Documents\aGoldenSpecs` (the reports you save) and `%APPDATA%\aGoldenSpecs` (settings, window position, your Claude key if you add one). |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (the reports you save) and `%APPDATA%\aGoldenSpecs` (settings, window position, your Claude key if you add one). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -71,7 +75,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 | | |
 |---|---|
 | **Reads** | Hardware and system information, through the open-source `systeminformation` library (which reads Linux's own files and tools, such as `/proc`, `/sys` and `lsblk`). Nothing is changed. A few details (memory modules, motherboard and BIOS) are only readable by the system administrator, so they may be missing; the app never asks for administrator rights. |
-| **Writes** | `~/.config/aGoldenSpecs` (settings, window position, your Claude key if you add one), and `~/Documents/aGoldenSpecs` (the reports you save). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/.config/aGoldenSpecs` (settings, window position, your Claude key if you add one), and `~/aGolden/aGoldenSpecs/Files` (the reports you save). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -140,9 +144,9 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 **By hand:**
 
-**Windows:** Close it (also from the tray) and delete `aGoldenSpecs.exe`, then `%APPDATA%\aGoldenSpecs` and, if you want, the reports in `Documents\aGoldenSpecs`.
+**Windows:** Close it (also from the tray) and delete `aGoldenSpecs.exe`, then `%APPDATA%\aGoldenSpecs` and, if you want, the reports in `C:\Users\<you>\aGolden\aGoldenSpecs\Files`.
 
-**Linux:** Close it (also from the tray) and delete `aGoldenSpecs.AppImage`, then `~/.config/aGoldenSpecs` and, if you want, the reports in `~/Documents/aGoldenSpecs`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+**Linux:** Close it (also from the tray) and delete `aGoldenSpecs.AppImage`, then `~/.config/aGoldenSpecs` and, if you want, the reports in `~/aGolden/aGoldenSpecs/Files`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
 
 **Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
 

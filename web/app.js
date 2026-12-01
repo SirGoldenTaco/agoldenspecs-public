@@ -370,6 +370,12 @@ function makeInfographic() {
   ctx.textAlign = "left";
   return cv.toDataURL("image/jpeg", 0.93).split(",")[1];
 }
+// the folder a file really went to (the one in Settings → Where files are saved), from the path the app gave back
+function savedWhere(f) {
+  const p = f && f.path ? String(f.path) : ""; const i = Math.max(p.lastIndexOf("/"), p.lastIndexOf("\\"));
+  if (i > 0) return p.slice(0, i);
+  return NATIVE.kind === "a" ? "Download/aGoldenSpecs" : "your downloads";
+}
 async function saveInfographic() {
   if (!report) return;
   const msg = $("saveMsg"); msg.className = "msg"; msg.textContent = "Saving…"; $("infoBtn").disabled = true;
@@ -377,7 +383,7 @@ async function saveInfographic() {
     const name = fileBase() + "-summary.jpg", jpg = await NATIVE.saveFile(name, "image/jpeg", makeInfographic());
     if (!jpg || !jpg.ok) throw new Error((jpg && jpg.error) || "Couldn't save it.");
     lastSaved = { jpg, txt: lastSaved && lastSaved.txt };
-    const where = NATIVE.kind === "e" ? (/Linux/.test(navigator.userAgent) ? "Documents/aGoldenSpecs" : "Documents\\aGoldenSpecs") : NATIVE.kind === "a" ? "Download/aGoldenSpecs" : "your downloads";
+    const where = savedWhere(jpg);
     msg.className = "msg good"; msg.textContent = "Saved the quick summary: " + (jpg.name || name) + " in " + where + ".";
     $("savedActs").hidden = NATIVE.kind == null; $("openTxt").hidden = !lastSaved.txt;
     alog("saved quick summary");
@@ -399,7 +405,7 @@ async function saveReport(auto) {
     if (!jpg || !jpg.ok || !txt || !txt.ok) throw new Error((jpg && jpg.error) || (txt && txt.error) || "Couldn't save it.");
     lastSaved = { jpg, txt };
     store.set("savedPrint", fingerprint(report));
-    const where = NATIVE.kind === "e" ? (/Linux/.test(navigator.userAgent) ? "Documents/aGoldenSpecs" : "Documents\\aGoldenSpecs") : NATIVE.kind === "a" ? "Download/aGoldenSpecs" : "your downloads";
+    const where = savedWhere(jpg);
     msg.className = "msg good"; msg.textContent = (auto ? "Saved automatically: " : "Saved: ") + (jpg.name || base + ".jpg") + " and " + (txt.name || base + ".txt") + " in " + where + ".";
     $("savedActs").hidden = NATIVE.kind == null; $("openTxt").hidden = false;
     alog("saved " + LVKEY[level] + " report" + (auto ? " (auto)" : ""));
@@ -414,8 +420,11 @@ async function scan() {
   $("scanBtn").disabled = true; $("status").hidden = false; $("status").textContent = "Reading this device's hardware…";
   const t0 = Date.now();
   try {
-    const r = await NATIVE.scan();
-    if (!r || !r.sections) throw new Error("Nothing came back from the scan.");
+    let r = await NATIVE.scan();
+    // nothing came back (a reader that didn't answer in time, a device busy waking up): one more try before saying so
+    if (!r || !r.sections) { alog("scan: nothing came back (" + (r == null ? String(r) : "keys " + Object.keys(r).slice(0, 8).join(",")) + "), trying once more", true);
+      $("status").textContent = "Reading this device's hardware (once more)…"; await new Promise((z) => setTimeout(z, 1500)); r = await NATIVE.scan(); }
+    if (!r || !r.sections) throw new Error("Nothing came back from the scan, twice. Press Scan again in a moment.");
     report = r; report.at = new Date();
     $("status").hidden = true;
     render();
