@@ -20,6 +20,7 @@
     "appId": "ca.sirgoldentaco.agoldenspecs.public",
     "productName": "aGoldenSpecs",
     "files": [
+      "self.js",
       "single.js",
       "main.js",
       "preload.js",
