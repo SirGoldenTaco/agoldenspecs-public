@@ -23,9 +23,9 @@ import java.util.List;
 
 /* Shared file: kept the same in every Android app that uses it (copied out from the kit, only the package line differs).
  * "Where files are saved": a folder you pick on the phone (or SD card) instead of Download/<App>, and the files already
- * saved moved along with it. Without a chosen folder, new files go to Documents/<App> (the same as every aGolden app),
- * except while the folder the app used before (Download/<App>, Pictures/<App>, Movies/<App>, Music/<App>) still holds
- * files: then that one stays in use, so an update never moves anyone's files by itself.
+ * saved moved along with it. Without a chosen folder, new files go to Documents/aGoldenApps/<App> (the same as every
+ * aGolden app). The files the app saved before in Documents/<App>, Download/<App>, Pictures/<App>, Movies/<App> or
+ * Music/<App> are moved there once (a file Android won't let move stays where it is, and that folder stays in use).
  *   item = SaveDir.insert(ctx, values, MediaStore.Downloads.EXTERNAL_CONTENT_URI);   where the app used cr.insert(...)
  *   SaveDir.finish(ctx, item, values);                                                where it set IS_PENDING to 0
  *   SaveDir.drop(ctx, item);                                                          where it deleted a failed file
@@ -51,8 +51,39 @@ public final class SaveDir {
     }
     static String label(Context c, String app) {
         Uri t = tree(c);
-        if (t == null) { String old = top(c) + "/" + app; return (android.os.Build.VERSION.SDK_INT >= 29 && !hasFiles(c, old + "/") ? "Documents/" + app : old) + " (default)"; }
+        if (t == null) return place(c, top(c), app) + " (default)";
         return labelOf(t);
+    }
+    /** Every aGolden app's folder on the phone: Documents/aGoldenApps/<App>. */
+    static final String HOME = "Documents/aGoldenApps/";
+    /** Where new files go without a chosen folder: Documents/aGoldenApps/<App>, or the folder used before while it still holds files. */
+    static String place(Context c, String top, String app) {
+        if (android.os.Build.VERSION.SDK_INT < 29) return top + "/" + app;
+        if (hasFiles(c, top + "/" + app + "/")) return top + "/" + app;
+        if (hasFiles(c, "Documents/" + app + "/")) return "Documents/" + app;
+        return HOME + app;
+    }
+    /** Once: the files this app saved in its older folders go to Documents/aGoldenApps/<App> (same sub-folders). Android moves a
+     *  file when its folder line is changed; one it refuses (a video can't live in Documents on some phones) stays where it is. */
+    static void moveHomeOnce(final Context c, final String app) {
+        if (android.os.Build.VERSION.SDK_INT < 29 || tree(c) != null) return;
+        final android.content.SharedPreferences sp = c.getSharedPreferences(PREFS, 0);
+        if (sp.getBoolean("home2", false)) return;
+        new Thread(() -> {
+            int moved = 0, left = 0;
+            try {
+                for (Item it : list(c, app, null)) {
+                    if (it.home) continue;
+                    try {
+                        ContentValues v = new ContentValues();
+                        v.put(MediaStore.MediaColumns.RELATIVE_PATH, HOME + app + (it.sub.isEmpty() ? "" : "/" + it.sub.replaceAll("/+$", "")));
+                        if (c.getContentResolver().update(it.uri, v, null, null) > 0) moved++; else left++;
+                    } catch (Exception e) { left++; }
+                }
+                sp.edit().putBoolean("home2", true).apply();
+                if (moved > 0) { sp.edit().putString("msg", moved + (moved == 1 ? " file" : " files") + " moved to " + HOME + app + (left > 0 ? " (" + left + " stayed where " + (left == 1 ? "it was" : "they were") + ")" : "") + ".").apply(); if (changed != null) changed.run(); }
+            } catch (Exception ignored) { }
+        }, "agsavedir-home").start();
     }
     static String labelOf(Uri t) {
         String id = DocumentsContract.getTreeDocumentId(t);
@@ -71,14 +102,16 @@ public final class SaveDir {
                 if (u != null) return u;
             } catch (Exception ignored) { }       // the folder is gone (SD card out): saved the usual way instead
         }
-        // no chosen folder: Documents/<App> (the folder used before stays while it has files)
+        // no chosen folder: Documents/aGoldenApps/<App> (a folder used before stays while it has files)
         String rp = v.getAsString(MediaStore.MediaColumns.RELATIVE_PATH);
         if (rp != null && android.os.Build.VERSION.SDK_INT >= 29) {
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(Download|Pictures|Movies|Music)/(.+)$").matcher(rp);
-            if (m.find() && !hasFiles(c, m.group(1) + "/" + m.group(2).split("/")[0] + "/")) {
+            String appDir = m.find() ? m.group(2).split("/")[0] : null, base = appDir == null ? null : place(c, m.group(1), appDir);
+            if (base != null && base.startsWith("Documents/")) {
+                String to = base + m.group(2).substring(appDir.length());
                 ContentValues d = new ContentValues(v);
-                d.put(MediaStore.MediaColumns.RELATIVE_PATH, "Documents/" + m.group(2));
-                try { Uri u = c.getContentResolver().insert(MediaStore.Files.getContentUri("external"), d); if (u != null) { v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Documents/" + m.group(2)); return u; } }
+                d.put(MediaStore.MediaColumns.RELATIVE_PATH, to);
+                try { Uri u = c.getContentResolver().insert(MediaStore.Files.getContentUri("external"), d); if (u != null) { v.put(MediaStore.MediaColumns.RELATIVE_PATH, to); return u; } }
                 catch (Exception ignored) { }        // this Android doesn't allow it: the usual place below
             }
         }
@@ -100,7 +133,7 @@ public final class SaveDir {
     private static Uri root(Uri t) { return DocumentsContract.buildDocumentUriUsingTree(t, DocumentsContract.getTreeDocumentId(t)); }
 
     /* ---------------------------------------------------------------- the files already saved */
-    static final class Item { Uri uri; String name, mime, sub; }       // sub: the sub-folder inside the app's folder ("" or "Exports/")
+    static final class Item { Uri uri; String name, mime, sub; boolean home; }       // home: already in Documents/aGoldenApps/<App>       // sub: the sub-folder inside the app's folder ("" or "Exports/")
 
     /** What's in the folder now: your chosen folder, or what this app saved in Download/<App> (and Pictures/, Movies/, Music/). */
     static List<Item> list(Context c, String app, Uri from) {
@@ -108,14 +141,14 @@ public final class SaveDir {
         ContentResolver cr = c.getContentResolver();
         if (from != null) { walk(cr, from, DocumentsContract.getTreeDocumentId(from), "", out); return out; }
         Uri files = MediaStore.Files.getContentUri("external");
-        String[] tops = {"Documents", "Download", "Pictures", "Movies", "Music", "DCIM"};
+        String[] tops = {"Documents/aGoldenApps", "Documents", "Download", "Pictures", "Movies", "Music", "DCIM"};
         StringBuilder sel = new StringBuilder(); String[] args = new String[tops.length];
         for (int i = 0; i < tops.length; i++) { sel.append(i == 0 ? "" : " OR ").append(MediaStore.MediaColumns.RELATIVE_PATH).append(" LIKE ?"); args[i] = tops[i] + "/" + app + "/%"; }
         try (Cursor k = cr.query(files, new String[]{MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.MIME_TYPE, MediaStore.MediaColumns.RELATIVE_PATH}, sel.toString(), args, null)) {
             while (k != null && k.moveToNext()) {
                 Item it = new Item();
                 it.uri = ContentUris.withAppendedId(files, k.getLong(0)); it.name = k.getString(1); it.mime = k.getString(2);
-                String rp = k.getString(3) == null ? "" : k.getString(3); int i = rp.indexOf("/" + app + "/");
+                String rp = k.getString(3) == null ? "" : k.getString(3); int i = rp.indexOf("/" + app + "/"); it.home = rp.startsWith(HOME);
                 it.sub = i >= 0 ? rp.substring(i + app.length() + 2) : "";
                 if (it.name != null) out.add(it);
             }
@@ -142,7 +175,7 @@ public final class SaveDir {
         return DocumentsContract.createDocument(cr, parent, DocumentsContract.Document.MIME_TYPE_DIR, name);
     }
     interface Progress { void at(int done, int total); }
-    /** Moves the files from one place to the other (to == null: back to the usual folder, Download/<App>). Each one is copied, then the
+    /** Moves the files from one place to the other (to == null: back to the usual folder, Documents/aGoldenApps/<App>). Each one is copied, then the
      *  original is deleted. Returns how many moved; failed names go into `failed`. */
     static int move(Context c, String app, Uri from, Uri to, List<String> failed, Progress p) {
         ContentResolver cr = c.getContentResolver();
@@ -159,9 +192,9 @@ public final class SaveDir {
                 } else {
                     ContentValues v = new ContentValues();
                     v.put(MediaStore.MediaColumns.DISPLAY_NAME, it.name); v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-                    String top = top(c);
-                    v.put(MediaStore.MediaColumns.RELATIVE_PATH, top + "/" + app + (it.sub.isEmpty() ? "" : "/" + it.sub.replaceAll("/+$", "")));
-                    dest = cr.insert(collection(top), v);
+                    String base = place(c, top(c), app);
+                    v.put(MediaStore.MediaColumns.RELATIVE_PATH, base + "/" + (it.sub.isEmpty() ? "" : it.sub.replaceAll("/+$", "")));
+                    dest = cr.insert(base.startsWith("Documents/") ? MediaStore.Files.getContentUri("external") : collection(top(c)), v);
                 }
                 if (dest == null) throw new Exception("no place");
                 try (InputStream in = cr.openInputStream(it.uri); OutputStream os = cr.openOutputStream(dest)) {
@@ -185,7 +218,7 @@ public final class SaveDir {
         private final Activity a; private final WebView w; private final String app;
         public Bridge(Activity a, WebView w, String app) { this(a, w, app, "Download"); }
         /** top: the app's usual folder when none is chosen ("Download", "Movies", "Music", "Pictures"). */
-        public Bridge(Activity a, WebView w, String app, String top) { this.a = a; this.w = w; this.app = app; changed = this::tell; a.getSharedPreferences(PREFS, 0).edit().putString("top", top).apply(); }
+        public Bridge(Activity a, WebView w, String app, String top) { this.a = a; this.w = w; this.app = app; changed = this::tell; a.getSharedPreferences(PREFS, 0).edit().putString("top", top).apply(); moveHomeOnce(a, app); }
         void tell() {
             final String j = get();
             a.runOnUiThread(() -> { try { w.evaluateJavascript("window.agSaveDirChanged&&agSaveDirChanged(" + JSONObject.quote(j) + ")", null); } catch (Exception ignored) { } });

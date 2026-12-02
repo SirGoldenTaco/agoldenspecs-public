@@ -9,6 +9,7 @@ Free and open source. The downloads are built from the code in this repository b
 - **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): human brain, testing & ideas
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): human brain, testing & ideas
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): human brain, testing & ideas
+- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): human brain, testing & ideas
 
 ## Preview
 
@@ -27,7 +28,7 @@ The first time you open it (and once after an update), a short **Start setup** g
 
 - **Four levels:** Minimal, General, Detailed and Highly detailed.
 - **A card per part:** system, processor, graphics, memory, motherboard, drives, displays, network, audio, battery, cameras, operating system…
-- **Save as JPEG + TXT:** `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Windows) or `~/aGolden/aGoldenSpecs/Files` (Linux), or the folder you pick (see *Where your files go*); `Documents/aGoldenSpecs` on Android: a picture of all the hardware and the same list as text.
+- **Save as JPEG + TXT:** `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Windows) or `~/aGolden/aGoldenSpecs/Files` (Linux), or the folder you pick (see *Where it keeps things*); `Documents/aGoldenApps/aGoldenSpecs` on Android: a picture of all the hardware and the same list as text.
 - **Quick summary picture:** one image to share.
 - **Search ↗:** next to each part: a search for it (on its maker's own website when the maker is known), in your browser.
 - **✨ Explain it (optional):** with your own Claude API key: what the device is good and weak at, and what to upgrade first.
@@ -57,9 +58,27 @@ The first time you open it (and once after an update), a short **Start setup** g
 
 Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), which installs and updates every aGolden app.
 
-## Where your files go
+The .exe and the AppImage run from any folder you put them in, and you can move them any time: what the app keeps is in
+its own folder (see [Where it keeps things](#where-it-keeps-things)), never next to it.
 
-Your reports go in your own Windows account's folder, `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Linux: `~/aGolden/aGoldenSpecs/Files`), made when the first one is saved. Only your account can open it, so each account on a shared PC has its own. A folder an earlier version used that still holds files keeps being used (nothing moves by itself). **Settings → Where files are saved → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
+## Where it keeps things
+
+- **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenSpecs`:
+  `Settings` (its settings, window position, your Claude key if you add one), `Files` (the reports you save, unless you pick another folder) and, if the app needs a helper program, `bin` (checked against its
+  SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
+  on a shared PC has its own.
+- **Linux:** the same, in `~/aGolden/aGoldenSpecs`.
+- **Android:** settings and keys stay inside the app; files you save go to `Documents/aGoldenApps/aGoldenSpecs` (older folders are moved there once; a file Android won't let it move stays where it is).
+- **The .exe (or AppImage) can sit in any folder** and you can move it any time: nothing depends on where it is. It never
+  moves by itself.
+- **Coming from an earlier version:** its settings are moved here once from `%APPDATA%\aGoldenSpecs` (Linux `~/.config/aGoldenSpecs`);
+  the old folder is removed only after the copy is checked. A files folder an earlier version used that still holds
+  files keeps being used (nothing moves by itself).
+- **Keys (your Claude API key) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
+  system keyring (without a keyring: only while the app runs, so you enter it again next time), on Android in the Android Keystore.
+  One an earlier version kept in plain text is encrypted the first time it's read.
+
+**Settings → Where files are saved → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
 
 ## What it touches on your PC
 
@@ -67,7 +86,7 @@ Your reports go in your own Windows account's folder, `C:\Users\<you>\aGolden\aG
 | | |
 |---|---|
 | **Reads** | Hardware and Windows information, through the open-source `systeminformation` library (which asks Windows itself, for example with WMI). Nothing is changed. |
-| **Writes** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (the reports you save) and `%APPDATA%\aGoldenSpecs` (settings, window position, your Claude key if you add one). |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (the reports you save) and `C:\Users\<you>\aGolden\aGoldenSpecs\Settings` (settings, window position, your Claude key if you add one, encrypted). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -75,7 +94,7 @@ Your reports go in your own Windows account's folder, `C:\Users\<you>\aGolden\aG
 | | |
 |---|---|
 | **Reads** | Hardware and system information, through the open-source `systeminformation` library (which reads Linux's own files and tools, such as `/proc`, `/sys` and `lsblk`). Nothing is changed. A few details (memory modules, motherboard and BIOS) are only readable by the system administrator, so they may be missing; the app never asks for administrator rights. |
-| **Writes** | `~/.config/aGoldenSpecs` (settings, window position, your Claude key if you add one), and `~/aGolden/aGoldenSpecs/Files` (the reports you save). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/aGolden/aGoldenSpecs/Settings` (settings, window position, your Claude key if you add one, encrypted), and `~/aGolden/aGoldenSpecs/Files` (the reports you save). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -83,7 +102,7 @@ Your reports go in your own Windows account's folder, `C:\Users\<you>\aGolden\aG
 | | |
 |---|---|
 | **Reads** | Android's hardware and system information. |
-| **Writes** | `Documents/aGoldenSpecs` (the reports you save) and its own private storage. |
+| **Writes** | `Documents/aGoldenApps/aGoldenSpecs` (the reports you save) and its own private storage. |
 | **Permissions** | Internet; Wi-Fi state (the Wi-Fi adapter's details); install its own updates (Android asks). |
 | **Root (optional)** | Only if you allow it: adds details Android only shows to root (such as storage partition sizes), read with `cat` / `blockdev`. Nothing is changed. |
 
@@ -99,7 +118,19 @@ Everything else happens only when you use the feature:
 - **✨ Explain it (optional):** the report as text (no serial numbers or MAC addresses) to `api.anthropic.com` with your own Claude API key.
 - **Search ↗:** opens `duckduckgo.com` or the part maker's website in your browser, only when you click it.
 
+- **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Show the aGoldenHub bar at the bottom of the app** (off at first) adds a bar that goes through them. Both are
+  plain links: nothing is loaded or sent until you click one.
+
 That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. A Claude API key, if you add one, stays on your device and goes only to `api.anthropic.com` (each answer costs a few cents on your own Claude Console account).
+
+## Pop-ups and command windows
+
+Every question and message is the app's own pop-up, in its own look. A command window shows only in two cases, and an
+in-app pop-up says so first, with what it does: while an update installs (**Update to v…**, **Force update**, or
+**Install right away when I press Check for updates**: Windows' own command prompt waits for the app to close, puts the
+new version in place of the old .exe, opens the app again and closes itself), and for **Reset the app** / **Uninstall**
+in the Danger zone (it finishes the job once the app has closed).
 
 ## Checking it yourself
 
@@ -138,17 +169,30 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall and delete its settings** can't be undone: they delete its settings and your Claude key if you added one (reports you saved stay). Plain **Uninstall** keeps them, so you get them back if you install the app again.
+> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete its settings and your Claude key. **Files you saved stay** unless you tick the box below.
 
-**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app asks once more and shows what will be deleted; nothing happens unless you say Yes. **Reset the app** deletes its settings and opens it again; **Uninstall** removes the app's own file (or, in an unzipped copy, only the files on its own list that are still exactly as built: same name, size and SHA-256), its Start menu shortcuts and starting with Windows; **Uninstall and delete its settings** does both. Folders go only if nothing else is left in them. One plain, visible command window does what only works once the app has closed. Files you saved with it always stay. On Android, Uninstall opens Android's own uninstall screen.
+**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app
+asks once more and shows exactly what goes and what stays; nothing happens unless you say Yes.
+
+- **Reset the app** empties its `Settings` folder and opens it again.
+- **Uninstall** removes its `Settings` and `bin`, its shortcuts and starting with Windows (Linux: at sign-in), then tells you
+  where the .exe is (it is deleted too only when it sits inside the app's folder; otherwise delete it yourself).
+  **Reports you saved stay**, unless you tick **Also delete my saved files (N files, X MB)** (unticked at first). A folder you
+  picked yourself always stays. The app's folder goes only if nothing is left in it.
 
 **By hand:**
 
-**Windows:** Close it (also from the tray) and delete `aGoldenSpecs.exe`, then `%APPDATA%\aGoldenSpecs` and, if you want, the reports in `C:\Users\<you>\aGolden\aGoldenSpecs\Files`.
+**Windows:** Close it (also from the tray) and delete `aGoldenSpecs.exe` wherever you put it, then `C:\Users\<you>\aGolden\aGoldenSpecs`
+(its `Files` folder holds what you saved: keep it if you want it). If you turned on *Start with Windows*, turn it off first.
 
-**Linux:** Close it (also from the tray) and delete `aGoldenSpecs.AppImage`, then `~/.config/aGoldenSpecs` and, if you want, the reports in `~/aGolden/aGoldenSpecs/Files`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+**Linux:** Close it (also from the tray) and delete `aGoldenSpecs.AppImage`, then `~/aGolden/aGoldenSpecs`. If you turned on *Start when I sign in*,
+turn it off first (or delete its file in `~/.config/autostart`). A key kept in your system keyring stays there until you remove
+it with your desktop's keyring app.
 
-**Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
+**Android:** Settings → Danger zone → **Uninstall** (with the same box: when ticked, your saved files in
+`Documents/aGoldenApps/aGoldenSpecs` are deleted right away, even if you then cancel Android's own uninstall), or uninstall it
+like any app (long-press its icon → Uninstall): its settings and keys go with it; files you saved in
+`Documents/aGoldenApps/aGoldenSpecs` stay.
 
 ## Notes
 

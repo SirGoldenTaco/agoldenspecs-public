@@ -1,10 +1,15 @@
 ## What changed
 
-- **⚠ Fixed: changing the files folder could move files that weren't the app's.** In 1.4, after you had picked a folder of your own in Settings → Where files are saved, changing the folder again offered to move **every** file in that folder, not only this app's. If you pressed **Move them**, those files were moved (never deleted) into the folder you switched to: look there to put them back. Now nothing moves from a folder you picked (everything only from the app's own Files folder); anything else in a folder you picked stays, and if there's nothing of its own, nothing is asked.
-- **New:** Settings → **This app's folder** (where the app is installed), with **Open**.
-- **Changed: where your reports go** (Windows and Linux): your own `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Linux `~/aGolden/aGoldenSpecs/Files`), made when the first one is saved, so each account on a shared PC has its own. A folder an earlier version used that still holds files keeps being used: nothing moves by itself.
-- **Changed:** **Check for updates** says why GitHub said no (its hourly limit for your network, no release yet, or a refused request) instead of a general error.
-- **Fixed:** the *Saved…* message named an old folder instead of the one the files went to.
-- **Fixed:** a scan that came back empty failed at once; it now tries once more first.
+- **Changed: everything the app keeps is in one folder,** `C:\Users\<you>\aGolden\aGoldenSpecs` (Linux `~/aGolden/aGoldenSpecs`): `Settings`, `Files` and, if it needs one, its helper program in `bin` (checked against its SHA-256 before every start). Your settings are moved there once from `%APPDATA%\aGoldenSpecs` (Linux `~/.config/aGoldenSpecs`); the old folder is removed only after the copy is checked.
+- **Changed:** the .exe and the AppImage run from any folder, and you can move them any time; the app never moves itself.
+- **Changed: your Claude API key is kept encrypted** (Windows: DPAPI; Linux: the system keyring, or only while the app runs if there's none; Android: the Android Keystore). One kept in plain text by an earlier version is encrypted the first time it's read.
+- **Changed: Danger zone.** **Uninstall** now also removes the app's settings, and **keeps your saved files** unless you tick **Also delete my saved files (N files, X MB)** (unticked). **Reset the app** empties only its settings. A folder you picked yourself always stays.
+- **Changed (Android):** files you save go to `Documents/aGoldenApps/aGoldenSpecs` (older folders are moved there once); on Android, ticking the Uninstall box deletes them right away, even if you then cancel Android's own uninstall.
+- **Changed:** every pop-up is the app's own, in its look. A command window (while an update installs, or for Reset / Uninstall) is announced first by a pop-up saying what it does.
+- **New: Settings → aGoldenHub:** a card showing one of the other public aGolden apps, with a link to [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), and **Show the aGoldenHub bar at the bottom of the app** (off). Plain links: nothing is loaded or sent.
+- **Changed: Settings** is one panel with a card per group; each group's title folds it (remembered on this device).
+- **Fixed:** opening the app right after closing it no longer says it's already open: it waits a few seconds and opens.
+- **Changed:** moving one saved file to a new folder: the buttons say **Move it** / **Leave it where it is**.
+- **Fixed:** saving or removing your Claude key shows or hides **Ask Claude** at once.
 
-Settings unchanged (all off). No new internet connections.
+No new internet connections, and every setting stays off (the new aGoldenHub bar too).
