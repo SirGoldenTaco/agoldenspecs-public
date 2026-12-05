@@ -32,7 +32,6 @@
       "savedir.js",
       "collect.js",
       "icon.png",
-      "update-config.json",
       "web/**/*"
     ],
     "directories": {

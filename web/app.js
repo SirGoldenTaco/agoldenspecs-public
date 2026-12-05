@@ -386,9 +386,9 @@ async function saveInfographic() {
     const where = savedWhere(jpg);
     msg.className = "msg good"; msg.textContent = "Saved the quick summary: " + (jpg.name || name) + " in " + where + ".";
     $("savedActs").hidden = NATIVE.kind == null; $("openTxt").hidden = !lastSaved.txt;
-    alog("saved quick summary");
+
     if (NATIVE.kind === "a") NATIVE.share(jpg, "image/jpeg");        // on a phone the point is to send it
-  } catch (e) { msg.className = "msg bad"; msg.textContent = e.message || String(e); alog("summary save failed: " + (e.message || e), true); }
+  } catch (e) { msg.className = "msg bad"; msg.textContent = e.message || String(e); }
   finally { $("infoBtn").disabled = false; }
 }
 
@@ -408,10 +408,10 @@ async function saveReport(auto) {
     const where = savedWhere(jpg);
     msg.className = "msg good"; msg.textContent = (auto ? "Saved automatically: " : "Saved: ") + (jpg.name || base + ".jpg") + " and " + (txt.name || base + ".txt") + " in " + where + ".";
     $("savedActs").hidden = NATIVE.kind == null; $("openTxt").hidden = false;
-    alog("saved " + LVKEY[level] + " report" + (auto ? " (auto)" : ""));
+
   } catch (e) {
     msg.className = "msg bad"; msg.textContent = e.message || String(e);
-    alog("save failed: " + (e.message || e), true);
+
   } finally { $("saveBtn").disabled = false; }
 }
 
@@ -422,18 +422,18 @@ async function scan() {
   try {
     let r = await NATIVE.scan();
     // nothing came back (a reader that didn't answer in time, a device busy waking up): one more try before saying so
-    if (!r || !r.sections) { alog("scan: nothing came back (" + (r == null ? String(r) : "keys " + Object.keys(r).slice(0, 8).join(",")) + "), trying once more", true);
+    if (!r || !r.sections) {
       $("status").textContent = "Reading this device's hardware (once more)…"; await new Promise((z) => setTimeout(z, 1500)); r = await NATIVE.scan(); }
     if (!r || !r.sections) throw new Error("Nothing came back from the scan, twice. Press Scan again in a moment.");
     report = r; report.at = new Date();
     $("status").hidden = true;
     render();
-    alog("scanned in " + (Date.now() - t0) + " ms: " + r.sections.map((s) => s.id + "×" + s.items.length).join(" "));
+
     // a new or changed device → save the report by itself (opening the app again doesn't fill the folder)
     if (NATIVE.kind && store.get("autoSave", false) === true && store.get("savedPrint", "") !== fingerprint(report)) saveReport(true);
   } catch (e) {
     $("status").textContent = "The scan failed: " + (e.message || e);
-    alog("scan failed: " + (e.stack || e.message || e), true);
+
   } finally { $("scanBtn").disabled = false; }
 }
 

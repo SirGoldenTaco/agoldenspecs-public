@@ -32,6 +32,7 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **Quick summary picture:** one image to share.
 - **Search ↗:** next to each part: a search for it (on its maker's own website when the maker is known), in your browser.
 - **✨ Explain it (optional):** with your own Claude API key: what the device is good and weak at, and what to upgrade first.
+- **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
 - **No serial numbers, no MAC addresses:** they're never collected.
 - **Save a report by itself (optional, off):** saves a new report when something changed. Off: reports are saved only when you press Save.
 - **Updates:** *Check for updates* (Settings → Updates; Android: pull down); installed only when you press Update. *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
@@ -80,14 +81,13 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 
 **Settings → Where files are saved → Change…** picks another folder; **Use the default** goes back. When you change it, the app asks whether to move what's already saved: nothing moves from a folder you picked (only from its own Files folder); anything else in that folder stays, and if there's nothing of its own, nothing is asked. Settings → **This app's folder** → **Open** shows where the app itself is.
 
-**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenSpecs\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
-
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | Hardware and Windows information, through the open-source `systeminformation` library (which asks Windows itself, for example with WMI). Nothing is changed. |
+| **Notes from aGoldenHub** | While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online. |
 | **Writes** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (the reports you save) and `C:\Users\<you>\aGolden\aGoldenSpecs\Settings` (settings, window position, your Claude key if you add one, encrypted). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
@@ -116,7 +116,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 
 Everything else happens only when you use the feature:
 
-- **Update checks:** `api.github.com`: this repo's newest release, and its download when you press Update.
+- **Update checks:** `github.com`: where this repo's "newest release" address points (that is the newest version), and the file's plain download link when you press Update. GitHub doesn't count either one against its hourly limit; if it ever says "too many", the app tells you the time to try again.
 - **✨ Explain it (optional):** the report as text (no serial numbers or MAC addresses) to `api.anthropic.com` with your own Claude API key.
 - **Search ↗:** opens `duckduckgo.com` or the part maker's website in your browser, only when you click it.
 

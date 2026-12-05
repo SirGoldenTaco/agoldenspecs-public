@@ -125,7 +125,7 @@ public class MainActivity extends Activity {
         c.setRequestProperty("Accept", accept);
         c.setRequestProperty("User-Agent", APP + "-Android");
         c.setRequestProperty("X-GitHub-Api-Version", "2022-11-28");
-        if (!BuildConfig.UPDATE_TOKEN.isEmpty()) c.setRequestProperty("Authorization", "Bearer " + BuildConfig.UPDATE_TOKEN);
+        
         return c;
     }
 
@@ -250,27 +250,23 @@ public class MainActivity extends Activity {
                 HttpURLConnection c = null;
                 try {
                     out.put("current", BuildConfig.VERSION_NAME);
-                    if (BuildConfig.UPDATE_TOKEN.isEmpty() && false) {
-                        out.put("ok", false).put("error", "no-token");
+                    c = github(RELEASES, "application/vnd.github+json");
+                    int code = c.getResponseCode();
+                    if (code != 200) {
+                        out.put("ok", false).put("error", "http-" + code);
                     } else {
-                        c = github(RELEASES, "application/vnd.github+json");
-                        int code = c.getResponseCode();
-                        if (code != 200) {
-                            out.put("ok", false).put("error", "http-" + code);
-                        } else {
-                            JSONObject rel = new JSONObject(readAll(c.getInputStream()));
-                            String latest = rel.optString("tag_name", "").replaceFirst("^v", "");
-                            JSONArray assets = rel.optJSONArray("assets");
-                            apkAssetUrl = null;
-                            if (assets != null) {
-                                for (int i = 0; i < assets.length(); i++) {
-                                    JSONObject a = assets.getJSONObject(i);
-                                    if (APK_NAME.equals(a.optString("name"))) apkAssetUrl = a.optString("url");
-                                }
+                        JSONObject rel = new JSONObject(readAll(c.getInputStream()));
+                        String latest = rel.optString("tag_name", "").replaceFirst("^v", "");
+                        JSONArray assets = rel.optJSONArray("assets");
+                        apkAssetUrl = null;
+                        if (assets != null) {
+                            for (int i = 0; i < assets.length(); i++) {
+                                JSONObject a = assets.getJSONObject(i);
+                                if (APK_NAME.equals(a.optString("name"))) apkAssetUrl = a.optString("url");
                             }
-                            out.put("ok", true).put("latest", latest)
-                                    .put("available", apkAssetUrl != null && newer(latest, BuildConfig.VERSION_NAME));
                         }
+                        out.put("ok", true).put("latest", latest)
+                                .put("available", apkAssetUrl != null && newer(latest, BuildConfig.VERSION_NAME));
                     }
                 } catch (Exception e) {
                     try {
