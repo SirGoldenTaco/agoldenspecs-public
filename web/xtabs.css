@@ -1,0 +1,119 @@
+/* aGoldenSpecs — Build editor, Compare, Ranking, Checks (computer, mock-up picks of Dec 8, 2026).
+   Panes are as tall as the window (--xh, set by xtabs.js); long lists scroll inside their pane with the app's scroll bar.
+   Narrow windows: see the end of this file. */
+.xtab{display:grid;gap:12px;align-items:stretch;height:var(--xh,760px);min-height:0;margin-top:4px}
+.xtab[hidden]{display:none!important}
+.xg3.xedit{grid-template-columns:300px minmax(0,1fr) 420px}
+.xg3.xcmp{grid-template-columns:300px minmax(0,1fr) 380px}
+.xg3.xchk{grid-template-columns:260px minmax(0,1fr) minmax(0,1fr)}
+.xg2.xrank{grid-template-columns:minmax(0,1fr) 400px}
+.xtab>*{min-height:0;min-width:0}
+.xcol{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow:auto}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.xcard.blue{border-color:#58a6ff}
+.xpane,.xgrow{flex:1;min-height:0;overflow:hidden}
+.xcard h5{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.xscroll{overflow:auto;min-height:0;flex:1}
+.xscroll.xmax{max-height:min(320px,40vh);flex:none}
+.xsp{flex:1;min-height:0}
+.xwait{grid-column:1/-1;padding:40px;text-align:center;color:var(--dim)}
+.grow{flex:1}
+.gold{color:var(--gold)}
+.xin{background:var(--well,#12141a);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:8px 11px;font:inherit;font-size:14px;min-width:0;outline:none;width:auto}
+.xin:focus{border-color:var(--gold)}
+.xin.grow{flex:1}
+select.xin{width:auto;padding:8px 10px}
+.xrow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.xfit{margin:0;white-space:nowrap}
+/* rows */
+.xr{display:grid;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #2a2e36;min-width:0;font-size:14px}
+.xr:last-child{border-bottom:0}
+.xr>*{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.xr b{font-weight:600}
+.xr small{color:var(--dim);font-size:13px}
+.xr.h{color:var(--gold);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;padding-top:2px}
+.xr.h>*{white-space:nowrap}
+button.xr{width:100%;background:transparent;border:0;border-bottom:1px solid #2a2e36;border-radius:0;color:var(--text);text-align:left;padding:6px 6px;font-weight:400;cursor:pointer}
+button.xr:hover{background:#23272f;filter:none}
+button.xr.on{background:#2b2410;box-shadow:inset 3px 0 var(--gold)}
+button.xr.me b{color:var(--gold)}
+.xcat{grid-template-columns:minmax(0,1fr) 140px 70px 120px}
+.xtbl{grid-template-columns:130px minmax(0,1fr) 120px minmax(0,1fr)}
+.xlb{grid-template-columns:76px minmax(0,1.3fr) minmax(0,1.2fr) 80px 60px minmax(0,1fr)}
+.xlb.me{background:var(--gold);color:#17120b;padding-left:8px;padding-right:8px;font-weight:800;border-radius:2px}
+.xlb.me *{color:#17120b!important}
+.xgm{grid-template-columns:minmax(0,1fr) 100px 120px 140px 26px}
+.xgm .v-ok{color:var(--good)}.xgm .v-warn{color:var(--gold)}.xgm .v-bad{color:var(--bad)}.xgm .v-{color:var(--dim)}
+/* bars, chips, notes */
+.xbar{height:8px;background:#2b2f38;position:relative;min-width:50px;border-radius:1px}
+.xbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)}
+.xbar i.b{background:#58a6ff}.xbar i.red{background:var(--bad)}
+.xbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
+.xstack{display:flex;flex-direction:column;gap:4px}
+.xc{font-weight:800;font-size:12.5px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap;justify-self:start}
+.xc.up{color:var(--good);border-color:#2c5a36}.xc.dn{color:var(--bad);border-color:#6b2c28}.xc.eq{color:var(--dim)}
+.xn{border-left:3px solid var(--gold);padding:6px 10px;background:#17191e;font-size:14px}
+.xn.bad{border-left-color:var(--bad)}.xn.ok{border-left-color:var(--good)}
+.xn b{display:block;font-weight:600}.xn small{color:var(--dim);font-size:13px}
+.xbig{font-size:34px;font-weight:800;line-height:1}.xbig small{font-size:13px;color:var(--dim);font-weight:600}
+.xbig.gold{color:var(--gold)}.xbig.blue{color:#58a6ff}
+.xhuge{font-size:58px;font-weight:800;color:var(--gold);line-height:1.05}
+.xbigrow{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.xcenter{align-items:center;text-align:center}
+.xduo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xcode{font-family:ui-monospace,Consolas,monospace;background:var(--well,#12141a);border:1px solid var(--line);padding:7px 10px;letter-spacing:.03em;overflow-wrap:anywhere;font-size:13px}
+.xcurve{height:70px;background:radial-gradient(ellipse 46% 100% at 42% 100%,#3a3320 0,#3a3320 60%,transparent 61%);border-bottom:2px solid var(--line);position:relative;margin-top:4px}
+.xcurve u{position:absolute;bottom:0;top:16px;width:2px;background:var(--gold)}.xcurve u.b{background:#58a6ff}
+.xcurve em{position:absolute;top:0;font-style:normal;font-weight:800;color:var(--gold);font-size:12px;transform:translateX(-50%);white-space:nowrap}.xcurve em.b{color:#58a6ff}
+.xsrc{color:var(--dim);font-size:12px}
+.xsrc .link{padding:0;font-size:12px;text-decoration:underline;color:var(--dim)}
+.xchips{display:flex;gap:6px;flex-wrap:wrap}
+.xchips button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:2px;padding:6px 11px;font-weight:600;font-size:13.5px}
+.xchips button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.xacts{margin-top:0}
+/* side lists (parts, builds, checks, scans) */
+.xsv{display:flex;flex-direction:column;gap:2px;min-height:0}
+.xsv>button,.xsv>.xbl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:0;border-left:3px solid transparent;border-radius:0;background:transparent;color:var(--dim);text-align:left;font-weight:400;width:100%;cursor:pointer;min-width:0}
+.xsv>button:hover,.xsv>.xbl:hover{background:#23272f;filter:none}
+.xsv>button.on,.xsv>.xbl.on{border-left-color:var(--gold);background:#23272f;color:var(--text)}
+.xsv>button.now{color:var(--text)}
+.xsv span{display:block;min-width:0;flex:1}
+.xsv span b{display:block;color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xchk .xsv span b,.xedit .xsv span b{white-space:normal}
+.xsv span small{display:block;color:var(--dim);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xsv span small em{font-style:normal;opacity:.8}
+.xsv .link{padding:2px 6px;flex:none}
+.xsv .xbl .xin{flex:1;padding:5px 8px}
+.xflash{box-shadow:0 0 0 2px var(--gold);transition:box-shadow .3s}
+/* narrow windows. The width that counts is the pane's own (xtabs.js), so a bigger text size counts as a narrower window.
+   Build editor (.xmid, under 1150): the page still never scrolls. The parts become a row of buttons across the top, the
+   choices and the result sit side by side under it (one over the other under 700, .xtiny), and each scrolls in its box.
+   The other three tabs (body.xstack): the columns stack and the page scrolls. */
+.xtab.xedit.xmid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.xtab.xedit.xmid>:nth-child(1){grid-column:1/-1;flex:none;max-height:calc(var(--xh,760px)*.3);overflow:auto}
+.xedit.xmid .xsv{flex-direction:row;flex-wrap:wrap;gap:6px}
+.xedit.xmid .xsv>button{width:auto;flex:0 1 auto;border:1px solid var(--line);padding:5px 9px;max-width:100%}
+.xedit.xmid .xsv>button.on{border-color:var(--gold)}
+.xedit.xmid .xsv span{display:flex;gap:2px 8px;align-items:baseline;flex-wrap:wrap}
+.xedit.xmid .xcat{grid-template-columns:minmax(0,1fr) 54px 88px}
+.xedit.xmid .xcat>:nth-child(4){display:none}
+.xedit.xmid .xcat>b{white-space:normal;overflow-wrap:anywhere}
+.xedit.xmid .xbar{min-width:30px}
+.xedit.xmid .xrow2 .xin.grow{flex:1 1 170px}
+.xedit.xmid .xrow2 select.xin{flex:1 1 130px}
+.xtab.xedit.xtiny{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+.xtab.xedit.xtiny>:nth-child(1){max-height:calc(var(--xh,760px)*.24)}
+body.xstack .xtab{height:auto!important;grid-template-columns:minmax(0,1fr)!important}
+body.xstack .xpane,body.xstack .xgrow{flex:none;overflow:visible}
+body.xstack .xscroll{max-height:60vh;flex:none}
+body.xstack .xcat{grid-template-columns:minmax(0,1fr) 90px 64px 96px}
+body.xstack .xlb{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 50px}
+body.xstack .xlb>:nth-child(4),body.xstack .xlb>:nth-child(6){display:none}
+body.xstack .xgm{grid-template-columns:minmax(0,1fr) 80px 90px 90px 26px}
+.xquick{display:flex;flex-direction:column;gap:8px;padding:12px 0}
+.xquick .xchips button{font-weight:500}
+.xsv>button .xc,.xsv>.xbl .xc{flex:none}
+.xedit .xsv span small{white-space:normal}
+.xcol>.xgrow{min-height:230px}
+.xsrc{margin-top:auto;padding-top:4px}
+.xcol>.msg:empty{display:none}

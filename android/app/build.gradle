@@ -7,7 +7,7 @@ android {
         minSdk 29
         targetSdk 34
         versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
-        versionName "1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+        versionName "2.${((System.getenv('GITHUB_RUN_NUMBER') ?: '120') as int) - 120}"      // 2.0 marks the new look; the number after it counts the builds since
     }
     signingConfigs {
         release {

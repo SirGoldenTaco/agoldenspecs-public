@@ -4,6 +4,7 @@ require("./self").clean();
 const { app, BrowserWindow, ipcMain, shell } = require("electron");
 require("electron").app.on("session-created", (s) => { try { s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); } catch (e) {} });   // no spelling dictionary downloaded from Google when the app opens
 require("./home").setup();      // everything in C:\Users\<you>\aGolden\<app> (Settings, Files, bin), wherever the .exe is; the old settings folder is moved there once
+require("./backup").setup();      // Backup: the save icon next to Settings (kit backup.js)
 
 // Ctrl + / Ctrl - / Ctrl 0 change the text size (each aGolden page handles it), instead of Electron's own zoom
 app.on("web-contents-created", (_e, wc) => {
@@ -50,7 +51,32 @@ ipcMain.handle("app-version", () => app.getVersion());
 
 /* ---- the scan (systeminformation, in this process) */
 const { collect } = require("./collect");
-ipcMain.handle("scan", async () => collect());
+/* Each screen's real refresh rate (and size in pixels) from Windows' own display list: the scan's reader gives one rate for
+   the whole graphics card (often 60 Hz), so with several screens every one showed the same, wrong rate. Matched by size. */
+function realScreens(r) {
+  try {
+    const { screen } = require("electron");
+    const live = screen.getAllDisplays().map((d) => ({ w: Math.round(d.size.width * d.scaleFactor), h: Math.round(d.size.height * d.scaleFactor), hz: Math.round(d.displayFrequency || 0), label: String(d.label || "").trim(), used: false }));
+    if (!live.length || !r || !r.sections) return r;
+    const sec = r.sections.find((s) => s.id === "display"), hw = (r.hw && r.hw.displays) || [];
+    const take = (w, h, i) => { let m = live.find((x) => !x.used && x.w === w && x.h === h) || live.find((x) => !x.used && x.w === h && x.h === w);
+      if (!m && live.length === ((sec && sec.items.length) || hw.length)) m = live[i] && !live[i].used ? live[i] : null; if (m) m.used = true; return m; };
+    (sec ? sec.items : []).forEach((it, i) => {
+      const rf = it.fields.find((f) => f[0] === "Resolution"), mm = rf && /(\d+)\s*×\s*(\d+)/.exec(rf[1]);
+      const m = take(mm ? +mm[1] : 0, mm ? +mm[2] : 0, i); if (!m) return;
+      // the screen's own name, as Windows shows it (Settings → Display), when the report only had "Monitor"
+      if (m.label && it.name === "Monitor" && !/^(generic|default|pnp)/i.test(m.label)) it.name = m.label;
+      if (!m.hz) return;
+      const hzF = it.fields.find((f) => f[0] === "Refresh rate");
+      if (hzF) hzF[1] = m.hz + " Hz"; else it.fields.splice(rf ? it.fields.indexOf(rf) + 1 : 0, 0, ["Refresh rate", m.hz + " Hz", 1]);
+      if (hw[i]) hw[i].hz = m.hz;
+    });
+    if (!sec) hw.forEach((d, i) => { const m = take(d.w, d.h, i); if (m && m.hz) d.hz = m.hz; });
+  } catch (e) {}
+  return r;
+}
+ipcMain.handle("scan", async () => realScreens(await collect()));
+ipcMain.handle("live", () => require("./collect").live().catch(() => null));      // "Right now" on the Specs screen
 
 /* ---- saving the report: Downloads\\aGoldenSpecs\\name (never over an existing file) */
 // Downloads\<App> unless you chose another folder (Settings → Where files are saved; the files already there can move with it)
@@ -73,6 +99,41 @@ ipcMain.handle("save-file", (_e, name, b64) => {
 ipcMain.handle("open-path", (_e, p) => (typeof p === "string" && p.startsWith(saveDir()) ? shell.openPath(p) : null));
 ipcMain.handle("show-path", (_e, p) => { if (typeof p === "string" && p.startsWith(saveDir())) shell.showItemInFolder(p); });
 ipcMain.handle("open-folder", () => { fs.mkdirSync(saveDir(), { recursive: true }); return shell.openPath(saveDir()); });
+
+/* ---- Checks → Can it run this game?: the game's requirements from its Steam store page, only when Check is pressed.
+   Only the Steam store's own search and app-details addresses can be asked for (nothing else leaves the PC). */
+ipcMain.handle("game-search", async (_e, term) => {
+  try {
+    const q = String(term || "").slice(0, 80).trim(); if (!q) return { ok: true, items: [] };
+    const r = await fetch("https://store.steampowered.com/api/storesearch/?l=english&cc=US&term=" + encodeURIComponent(q), { headers: { "User-Agent": APP } });
+    if (!r.ok) return { ok: false, error: "http-" + r.status };
+    const j = await r.json();
+    return { ok: true, items: (j.items || []).filter((x) => x.type === "app").slice(0, 8).map((x) => ({ id: x.id, name: x.name })) };
+  } catch (err) { return { ok: false, error: "network" }; }
+});
+ipcMain.handle("game-reqs", async (_e, id) => {
+  try {
+    id = parseInt(id, 10); if (!id) return { ok: false, error: "bad-id" };
+    const r = await fetch("https://store.steampowered.com/api/appdetails?l=english&filters=basic&appids=" + id, { headers: { "User-Agent": APP } });
+    if (!r.ok) return { ok: false, error: "http-" + r.status };
+    const d = ((await r.json()) || {})[id]; if (!d || !d.success) return { ok: false, error: "not-found" };
+    const pc = d.data.pc_requirements || {};
+    const txt = (h) => String(h || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(li|p|ul)>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\n{2,}/g, "\n").trim();
+    return { ok: true, id, name: d.data.name, min: txt(pc.minimum), rec: txt(pc.recommended) };
+  } catch (err) { return { ok: false, error: "network" }; }
+});
+/* ---- Ranking → Fetch again: the newest parts list (scores, how common each part is) from this app's own repository */
+ipcMain.handle("parts-fetch", async () => {
+  try {
+    const r = await fetch("https://raw.githubusercontent.com/SirGoldenTaco/agoldenspecs-public/main/web/parts.js", { headers: { "User-Agent": APP } });
+    if (!r.ok) return { ok: false, error: "http-" + r.status };
+    const t = await r.text(), i = t.indexOf("{"), j = t.lastIndexOf("}");
+    if (i < 0 || j < i) return { ok: false, error: "bad-file" };
+    const P = new Function("return (" + t.slice(i, j + 1) + ");")();      // the app's own file, from its own public page
+    if (!P || !Array.isArray(P.cpus) || !Array.isArray(P.gpus)) return { ok: false, error: "bad-file" };
+    return { ok: true, parts: JSON.parse(JSON.stringify(P)) };
+  } catch (err) { return { ok: false, error: "network" }; }
+});
 
 /* ---- updates from the GitHub release */
 const parts = (v) => String(v).replace(/^v/, "").split(".").map((x) => parseInt(x, 10) || 0);

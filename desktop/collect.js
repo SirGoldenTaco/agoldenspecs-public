@@ -13,11 +13,14 @@ const size = (b, dec) => {
   if (b >= 1e9 * 0.98) return Math.round(b / 1e9) + " GB";
   return Math.round(b / 1e6) + " MB";
 };
+const cache = (b) => (b >= 1048576 ? Math.round((b / 1048576) * 10) / 10 + " MB" : Math.round(b / 1024) + " KB");
 const ram = (b) => (b ? (b / GB >= 10 ? Math.round(b / GB) : Math.round((b / GB) * 10) / 10) + " GB" : "");
 const mhz = (n) => (n ? (n >= 1000 ? (n / 1000).toFixed(2).replace(/0$/, "") + " GHz" : n + " MHz") : "");
 const ghz = (n) => (n ? Number(n).toFixed(2).replace(/0$/, "") + " GHz" : "");
 const clean = (s) => shorten(s).replace(/\((R|TM|tm|r)\)|®|™/g, "").replace(/\s+CPU\s+@.*$/i, "").replace(/\s{2,}/g, " ").trim();
-const junk = (s) => !s || /^(to be filled|default string|system (product|manufacturer)|o\.?e\.?m\.?|not (applicable|specified)|none|unknown|0x0+|n\/a|-)$/i.test(String(s).trim());
+// the placeholders a maker leaves in the firmware of a motherboard sold on its own ("System Product Name",
+// "To Be Filled By O.E.M.", "Default string"…): not a real name, so never shown as one
+const junk = (s) => !s || /^(to be filled|default string|system (product|manufacturer|version|serial|name|sku)|base ?board|o\.?e\.?m\b|not (applicable|specified|available)|(none|unknown|0x0+|n\/a|-|x\.x|0)$)/i.test(String(s).trim());
 /** Short brand names, the way people say them. */
 const SHORT = [[/micro-star international( co\.?,? ?ltd\.?)?/i, "MSI"], [/asustek computer( inc\.?)?/i, "ASUS"], [/gigabyte technology( co\.?,? ?ltd\.?)?/i, "GIGABYTE"],
   [/american megatrends( international)?(,? llc\.?)?/i, "AMI"], [/hewlett[- ]packard( company)?/i, "HP"], [/dell inc\.?/i, "Dell"], [/lenovo( group)?( ltd\.?)?/i, "Lenovo"],
@@ -53,8 +56,11 @@ async function collect() {
 
   /* ---- system */
   const isLaptop = !!(bat && bat.hasBattery) || /notebook|laptop|portable|convertible|tablet/i.test(chassis.type || "");
-  const sysName = [val(sys.manufacturer), val(sys.model)].filter(Boolean).join(" ");
-  add("system", "System", "system", [item(sysName || (isLaptop ? "Laptop" : "Desktop PC"), sys.manufacturer, [
+  // a PC put together from parts (its maker field only holds the motherboard's placeholder): "Custom-built desktop",
+  // never "ASUS System Product Name" (its motherboard has its own card)
+  const custom = !val(sys.model) && !isLaptop;
+  const sysName = custom ? "" : [val(sys.manufacturer), val(sys.model)].filter(Boolean).join(" ");
+  add("system", "System", "system", [item(sysName || (isLaptop ? "Laptop" : custom ? "Custom-built desktop" : "Desktop PC"), custom ? "" : sys.manufacturer, [
     F("Type", val(chassis.type) || (isLaptop ? "Laptop" : "Desktop"), 1),
     F("Model", val(sys.model), 2), F("Version", val(sys.version), 3), F("SKU", val(sys.sku), 3),
     F("Virtual machine", sys.virtual ? "Yes" + (sys.virtualHost ? " (" + sys.virtualHost + ")" : "") : "", 2),
@@ -70,7 +76,8 @@ async function collect() {
       F("Core types", hybrid ? cpu.performanceCores + " performance + " + cpu.efficiencyCores + " efficient" : "", 2),
       F("Base clock", ghz(cpu.speed), 1), F("Max boost", cpu.speedMax && cpu.speedMax > cpu.speed ? ghz(cpu.speedMax) : "", 1),
       F("Current clock", speed && speed.avg ? ghz(speed.avg) + " (average)" : "", 3),
-      F("L2 cache", c.l2 ? size(c.l2).replace(" MB", " MB") : "", 2), F("L3 cache", c.l3 ? size(c.l3) : "", 2),
+      // caches are counted in binary sizes (16 MB L2 is 16 × 1 048 576 bytes, not "17 MB")
+      F("L2 cache", c.l2 ? cache(c.l2) : "", 2), F("L3 cache", c.l3 ? cache(c.l3) : "", 2),
       F("L1 cache", c.l1d ? Math.round((c.l1d + (c.l1i || 0)) / 1024) + " KB" : "", 3),
       F("Socket", val(cpu.socket), 2), F("Architecture", os.arch() === "x64" ? "x86-64" : os.arch(), 2),
       F("Virtualization", cpu.virtualization ? "Supported" : "", 3),
@@ -81,10 +88,13 @@ async function collect() {
 
   /* ---- graphics */
   const gpus = (gfx.controllers || []).filter((g) => g.model && !/basic (display|render)|remote display|virtual|parsec|meta virtual/i.test(g.model));
+  // Windows marks some graphics cards' memory as shared by mistake: a card of its own (GeForce, Radeon RX, Arc…) has its own memory
+  const ownCard = (g) => /nvidia|geforce|quadro|tesla|rtx|radeon (rx|pro)|radeon \d{3,4}|arc (a|b)\d/i.test(g.model + " " + (g.vendor || ""));
+  gpus.forEach((g) => { g.shared = !!g.vramDynamic && !ownCard(g); });
   add("gpu", "Graphics", "gpu", gpus.map((g) => {
     const vram = g.memoryTotal || g.vram;
     return item(g.model, g.vendor, [
-      F("Video memory", vram ? (vram >= 1024 ? Math.round(vram / 1024) + " GB" : vram + " MB") + (g.vramDynamic ? " (shared)" : "") : "", 1),
+      F("Video memory", vram ? (vram >= 1024 ? Math.round(vram / 1024) + " GB" : vram + " MB") + (g.shared ? " (shared)" : "") : "", 1),
       F("Made by", val(g.subVendor) && val(g.subVendor) !== val(g.vendor) ? g.subVendor : "", 2),
       F("Driver", val(g.driverVersion), 2), F("Bus", val(g.bus), 3),
       F("Core clock", g.clockCore ? mhz(g.clockCore) : "", 3), F("Memory clock", g.clockMemory ? mhz(g.clockMemory) : "", 3),
@@ -96,8 +106,11 @@ async function collect() {
   const sticks = (layout || []).filter((m) => m.size);
   const type = sticks.map((m) => val(m.type)).find(Boolean) || "";
   const clock = Math.max(0, ...sticks.map((m) => m.clockSpeed || 0));
-  const memItems = [item(ram(mem.total) + (type ? " " + type : "") + " memory", "", [
-    F("Installed", ram(sticks.reduce((a, m) => a + m.size, 0) || mem.total), 1),
+  // the title says what is installed (the sticks added up: 2 × 32 GB = 64 GB). What Windows can use is a little less
+  // (some is kept for the built-in graphics and the hardware) and is the "Usable" line, not the title.
+  const installed = sticks.reduce((a, m) => a + m.size, 0) || mem.total;
+  const memItems = [item(ram(installed) + (type ? " " + type : "") + " memory", "", [
+    F("Installed", ram(installed), 1),
     F("Usable", ram(mem.total), 2), F("Speed", clock ? clock + " MT/s" : "", 1),
     F("Sticks", sticks.length ? sticks.length + " × " + ram(sticks[0].size) + (new Set(sticks.map((m) => m.size)).size > 1 ? " (mixed sizes)" : "") : "", 1),
     F("Slots", board.memSlots ? sticks.length + " of " + board.memSlots + " used" : "", 2),
@@ -138,7 +151,11 @@ async function collect() {
   ], 3))));
 
   /* ---- displays */
+  // with more than one screen, the library pairs each screen with another screen's name and connection (Windows lists
+  // them in different orders): those are left out, and the app puts each screen's own name back (main.js)
+  const many = (gfx.displays || []).length > 1;
   add("display", "Displays", "display", (gfx.displays || []).map((d) => {
+    if (many) d = Object.assign({}, d, { model: "", vendor: "", connection: "" });
     const inch = d.sizeX && d.sizeY ? Math.round((Math.sqrt(d.sizeX ** 2 + d.sizeY ** 2) / 25.4) * 10) / 10 : 0;
     const name = val(d.model) && !/generic|default monitor|^pnp/i.test(d.model) ? d.model : d.builtin ? "Built-in screen" : "Monitor";
     return item(name, d.vendor, [
@@ -156,7 +173,8 @@ async function collect() {
     const name = clean((w && w.model) || n.ifaceName || n.iface);
     return item(name, (w && w.vendor) || "", [
       F("Type", n.type === "wireless" ? "Wi-Fi" : n.type === "wired" ? "Ethernet" : val(n.type), 1),
-      F("Link speed", n.speed ? (n.speed >= 1000 ? n.speed / 1000 + " Gb/s" : n.speed + " Mb/s") : "", 2),
+      // Windows gives -1 (or nothing) when it doesn't know the speed: "Unknown" while connected, left out when not
+      F("Link speed", n.speed > 0 ? (n.speed >= 1000 ? n.speed / 1000 + " Gb/s" : n.speed + " Mb/s") : n.operstate === "up" ? "Unknown" : "", 2),
       F("Status", n.operstate === "up" ? "Connected" : n.operstate === "down" ? "Not connected" : "", 2),
     ], n.operstate === "up" ? 1 : 2);
   }));
@@ -202,11 +220,46 @@ async function collect() {
       name: val(osi.hostname) || os.hostname(),
       kind: isLaptop ? "Windows laptop" : process.platform === "win32" ? "Windows PC" : process.platform === "darwin" ? "Mac" : "Linux PC",
       os: [osName, val(osi.release)].filter(Boolean).join(" "),
-      maker: val(sys.manufacturer), model: val(sys.model),
+      maker: custom ? "" : val(sys.manufacturer), model: custom ? "" : val(sys.model), custom,
     },
     sections: S,
+    /* the plain numbers behind the report, for the Build editor, Compare, Ranking and Checks (no names, serials or addresses) */
+    hw: {
+      cpu: cpu.brand ? { name: clean([cpu.manufacturer, cpu.brand].join(" ").replace(/^(Intel|AMD)\s+(Intel|AMD)\b/i, "$1")), socket: val(cpu.socket), cores: cpu.physicalCores || 0, threads: cpu.cores || 0 } : null,
+      gpus: gpus.map((g) => ({ name: clean(g.model), vramMB: g.memoryTotal || g.vram || 0, driver: val(g.driverVersion), shared: g.shared })),
+      ram: { gb: Math.round(installed / GB), type: type, mts: clock, sticks: sticks.length, slots: board.memSlots || 0, maxGB: board.memMax ? Math.round(board.memMax / GB) : 0 },
+      disks: (disks || []).filter((d) => d.size).map((d) => ({ name: val(d.name), type: d.type === "NVMe" || /nvme/i.test(d.interfaceType || "") ? "NVMe" : d.type === "SSD" ? "SSD" : d.type === "HD" ? "HDD" : val(d.type), gb: Math.round(d.size / 1e9), smart: val(d.smartStatus), iface: val(d.interfaceType) })),
+      vols: (fs || []).filter((v) => v.size > 1e9).map((v) => ({ mount: v.mount, gb: Math.round(v.size / 1e9), freeGB: Math.round((v.available || v.size - v.used) / 1e9) })),
+      displays: (gfx.displays || []).map((d) => ({ w: d.currentResX || d.resolutionX || 0, h: d.currentResY || d.resolutionY || 0, hz: d.currentRefreshRate || 0, main: !!d.main, builtin: !!d.builtin })),
+      board: { name: [val(board.manufacturer), val(board.model)].filter(Boolean).join(" "), bios: val(bios.version), biosDate: val(bios.releaseDate) },
+      os: { name: osName, release: val(osi.release), build: val(osi.build) },
+      battery: bat && bat.hasBattery && bat.designedCapacity && bat.maxCapacity ? Math.min(100, Math.round((bat.maxCapacity / bat.designedCapacity) * 100)) : null,
+      laptop: isLaptop,
+      usb: (usb || []).length,
+    },
   };
 }
 
-module.exports = { collect };
+/* "Right now" on the Specs screen (look N, owner 12-10): how busy the processor, graphics and memory are and how full the
+   system drive is, read every few seconds while the Specs screen is open. Only this PC is read; nothing goes online.
+   The graphics load comes from nvidia-smi when an NVIDIA card has it (other cards: not known, shown as —). */
+let gpuSmi = null;      // null = not tried yet, false = no nvidia-smi
+function gpuLoad() {
+  if (gpuSmi === false || process.platform !== "win32" && process.platform !== "linux") return Promise.resolve(null);
+  return new Promise((res) => {
+    require("child_process").execFile("nvidia-smi", ["--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"], { timeout: 3000, windowsHide: true }, (err, out) => {
+      if (err) { gpuSmi = false; return res(null); }
+      gpuSmi = true; const v = parseInt(String(out).split(/\r?\n/)[0], 10); res(isNaN(v) ? null : v);
+    });
+  });
+}
+async function live() {
+  const [l, m, f, g] = await Promise.all([si.currentLoad().catch(() => null), si.mem().catch(() => null), si.fsSize().catch(() => []), gpuLoad()]);
+  const sysd = String(process.env.SystemDrive || (process.platform === "win32" ? "C:" : "/")).toUpperCase();
+  const d = (f || []).find((x) => String(x.mount || x.fs || "").toUpperCase().replace(/\\$/, "") === sysd.replace(/\\$/, "")) || (f || [])[0];
+  return { cpu: l ? Math.round(l.currentLoad) : null, gpu: g, mem: m && m.total ? Math.round(((m.active || m.used) / m.total) * 100) : null,
+    memText: m ? (Math.round(((m.active || m.used) / 1073741824) * 10) / 10) + " of " + Math.round(m.total / 1073741824) + " GB" : "",
+    drive: d && d.size ? Math.round((d.used / d.size) * 100) : null, driveName: d ? String(d.mount || d.fs || "").replace(/\\$/, "") : "", driveFree: d ? Math.round((d.size - d.used) / 1073741824) : 0 };
+}
+module.exports = { collect, live };
 if (require.main === module) collect().then((r) => console.log(JSON.stringify(r, null, 1)));

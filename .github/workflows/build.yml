@@ -19,8 +19,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Version 1.x (build number)
-        run: echo "APP_VERSION=1.$(( ${{ github.run_number }} - 0 ))" >> "$GITHUB_ENV"
+      - name: Version 2.x (build number minus 10)
+        run: echo "APP_VERSION=2.$(( ${{ github.run_number }} - 10 ))" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@v4
         with:
@@ -151,8 +151,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Version 1.x (build number)
-        run: echo "APP_VERSION=1.$(( ${{ github.run_number }} - 0 ))" >> "$GITHUB_ENV"
+      - name: Version 2.x (build number minus 10)
+        run: echo "APP_VERSION=2.$(( ${{ github.run_number }} - 10 ))" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
