@@ -595,7 +595,10 @@ function start() {
     const right = bar.querySelector(".agr"); tabs.classList.add("intop"); if (tabs.parentNode !== bar || tabs.nextSibling !== right) bar.insertBefore(tabs, right); }; up(); }
   madeBox($("folderBtn"));
   AGC.mount($("agcBox"));
-  try { window.agX && agX.wireFetch($("aiNetCard")); } catch (e) {}
+  // (12-17) Fetch again is wired by xtabs.js (it loads after this file). On a phone the scores aren't shown yet (xtabs.js is
+  // computer-only), so the button would do nothing: it is hidden there and the line says so plainly
+  if (/Android/i.test(navigator.userAgent)) { const fb = $("aiNetCard").querySelector(".xfetch"); if (fb) fb.hidden = true;
+    $("partsDateLine").textContent = TL("The scores (Build editor, Compare, Ranking) are in the computer app for now, so a phone has no parts list to fetch."); }
   // what each switch stops in this app (shown beside the list and in the pop-up before it goes off)
   AGC.aiUses(["✨ Explain it on the Specs page: the AI explains this device and what to upgrade first"]);
   AGC.netUses(["Fetch again: the newest parts list for the scores (Build editor, Compare, Ranking keep the list inside the app)", "Checks → Check: a game's requirements from its Steam store page"]);
@@ -687,7 +690,9 @@ start();
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
   function drawParts() {
     if (!report) { parts.innerHTML = ""; chips.innerHTML = ""; ring.innerHTML = ""; return; }
-    if (!(window.agX && window.agX.mine)) { setTimeout(drawParts, 200); }         // the scores come from xtabs.js, which loads after this file
+    // the scores come from xtabs.js, which loads after this file: wait for it a few seconds at most (12-17: on Android,
+    // where xtabs.js doesn't run, this asked again every 200 ms for as long as the app was open)
+    if (!(window.agX && window.agX.mine) && (drawParts.waits = (drawParts.waits || 0) + 1) <= 25) { setTimeout(drawParts, 200); }
     const mine = window.agX && window.agX.mine ? window.agX.mine() : null, sc = mine ? mine.s : {}, b = mine ? mine.build : {};
     const sec = (id) => (report.sections || []).find((s) => s.id === id);
     const SC = { cpu: sc.C, gpu: sc.G, ram: sc.M, storage: sc.D, display: sc.Sd };

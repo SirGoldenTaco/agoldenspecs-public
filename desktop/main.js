@@ -77,6 +77,7 @@ function realScreens(r) {
 }
 ipcMain.handle("scan", async () => realScreens(await collect()));
 ipcMain.handle("live", () => require("./collect").live().catch(() => null));      // "Right now" on the Specs screen
+app.on("will-quit", () => require("./collect").stopLive());                          // its nvidia-smi doesn't outlive the app
 
 /* ---- saving the report: Downloads\\aGoldenSpecs\\name (never over an existing file) */
 // Downloads\<App> unless you chose another folder (Settings → Where files are saved; the files already there can move with it)
@@ -96,8 +97,15 @@ ipcMain.handle("save-file", (_e, name, b64) => {
     return { ok: true, path: target, name: path.basename(target) };
   } catch (err) { return { ok: false, error: "Couldn't save it (" + (err.message || err) + ")." }; }
 });
-ipcMain.handle("open-path", (_e, p) => (typeof p === "string" && p.startsWith(saveDir()) ? shell.openPath(p) : null));
-ipcMain.handle("show-path", (_e, p) => { if (typeof p === "string" && p.startsWith(saveDir())) shell.showItemInFolder(p); });
+// (12-17 sweep) only files inside the save folder: "starts with" let "..\\" past, so the path is resolved and compared
+function insideDir(dir, p) {
+  if (typeof p !== "string" || !p || p.includes("\0") || !dir) return false;
+  const win = process.platform === "win32", fix = (x) => (win ? path.resolve(x).toLowerCase() : path.resolve(x));
+  const rel = path.relative(fix(dir), fix(p));
+  return rel === "" || (rel !== ".." && !rel.startsWith(".." + path.sep) && !path.isAbsolute(rel));
+}
+ipcMain.handle("open-path", (_e, p) => (insideDir(saveDir(), p) ? shell.openPath(path.resolve(p)) : null));
+ipcMain.handle("show-path", (_e, p) => { if (insideDir(saveDir(), p)) shell.showItemInFolder(path.resolve(p)); });
 ipcMain.handle("open-folder", () => { fs.mkdirSync(saveDir(), { recursive: true }); return shell.openPath(saveDir()); });
 
 /* ---- Checks → Can it run this game?: the game's requirements from its Steam store page, only when Check is pressed.
@@ -127,10 +135,9 @@ ipcMain.handle("parts-fetch", async () => {
   try {
     const r = await fetch("https://raw.githubusercontent.com/SirGoldenTaco/agoldenspecs-public/main/web/parts.js", { headers: { "User-Agent": APP } });
     if (!r.ok) return { ok: false, error: "http-" + r.status };
-    const t = await r.text(), i = t.indexOf("{"), j = t.lastIndexOf("}");
-    if (i < 0 || j < i) return { ok: false, error: "bad-file" };
-    const P = new Function("return (" + t.slice(i, j + 1) + ");")();      // the app's own file, from its own public page
-    if (!P || !Array.isArray(P.cpus) || !Array.isArray(P.gpus)) return { ok: false, error: "bad-file" };
+    const t = await r.text();
+    // (12-17 sweep) read as plain data, never run: a changed or swapped file can't run code in the app
+    let P; try { P = require("./safeliteral").readParts(t); } catch { return { ok: false, error: "bad-file" }; }
     return { ok: true, parts: JSON.parse(JSON.stringify(P)) };
   } catch (err) { return { ok: false, error: "network" }; }
 });
@@ -175,6 +182,10 @@ ipcMain.handle("update-install", async (e) => {
       const next = target + ".new"; fs.copyFileSync(tmp, next); fs.chmodSync(next, 0o755); fs.renameSync(next, target); try { fs.unlinkSync(tmp); } catch {}
       spawn(target, [], { detached: true, stdio: "ignore" }).unref(); setTimeout(() => app.quit(), 300); return { ok: true };
     }
+    // the whole program or nothing (12-17 sweep): a dropped connection must never copy a cut-off file over the app
+    { let sz = -1, mz = ""; try { sz = fs.statSync(tmp).size; const fd = fs.openSync(tmp, "r"), b = Buffer.alloc(2); fs.readSync(fd, b, 0, 2, 0); fs.closeSync(fd); mz = b.toString("latin1"); } catch {}
+      if (sz <= 0 || (total && sz !== total) || mz !== "MZ") { try { fs.rmSync(tmp, { force: true }); } catch {} return { ok: false, error: "incomplete" }; } }
+    if (/[%^&|<>!"]/.test(target) || /[%^&|<>!"]/.test(os.tmpdir())) return { ok: false, error: "odd-path" };      // these break the update script
     const script = path.join(os.tmpdir(), APP + "-update.cmd");
     fs.writeFileSync(script, ["@echo off", "set tries=0", ":wait", "timeout /t 1 /nobreak >nul",
       `copy /y "${tmp}" "${target}" >nul 2>&1 && goto run`, "set /a tries+=1", "if %tries% lss 60 goto wait", "exit /b 1",

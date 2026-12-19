@@ -183,6 +183,8 @@
     fit(); }
   setTimeout(() => { try { if (R()) remember(); } catch (e) {} }, 0);      // the scan may have finished before this file loaded
   window.agX = { onScan() { try { remember(); } catch (e) {} if (cur !== "main" && cur !== "set") draw(cur); }, wireFetch: (el) => wireFetch(el), partsDate: () => P.date, mine() { const b = myBuild(); return b ? { build: b, s: scores(b) } : null; } };
+  // (12-17) the Fetch again in Settings → AI/Internet: app.js runs before this file, so it is wired here
+  try { wireFetch(document.getElementById("aiNetCard")); } catch (e) {}
 
   /* ================================================================== Build editor (E) */
   const KINDS = [["cpu", "Processor"], ["cooler", "Processor cooler"], ["gpu", "Graphics"], ["ram", "Memory"], ["d1", "Drive 1"], ["d2", "Drive 2"], ["board", "Motherboard"], ["disp", "Display"], ["psu", "Power supply"], ["case", "Case"]];
@@ -390,7 +392,7 @@
       b.disabled = true; b.textContent = T("Fetching…");
       const r = window.native && window.native.partsFetch ? await window.native.partsFetch().catch(() => null) : null;
       if (r && r.ok && r.parts && r.parts.date) { if (r.parts.date >= P.date) { P = r.parts; store.set("partsCache", P); POP = null; } b.textContent = T("Up to date ({1})", P.date); setTimeout(() => draw(cur), 1200); }
-      else { b.textContent = T("Couldn't fetch it"); b.disabled = false; }
+      else { b.textContent = T("Couldn't fetch it"); b.title = r && r.error ? r.error : ""; b.disabled = false; }
     };
   }
 

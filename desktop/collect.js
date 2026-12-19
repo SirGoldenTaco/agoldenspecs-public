@@ -242,24 +242,46 @@ async function collect() {
 
 /* "Right now" on the Specs screen (look N, owner 12-10): how busy the processor, graphics and memory are and how full the
    system drive is, read every few seconds while the Specs screen is open. Only this PC is read; nothing goes online.
-   The graphics load comes from nvidia-smi when an NVIDIA card has it (other cards: not known, shown as —). */
-let gpuSmi = null;      // null = not tried yet, false = no nvidia-smi
+   Nothing is started for each reading any more (12-17; it used to start nvidia-smi and, through systeminformation, two
+   PowerShells every 3 s): memory and the system drive come straight from Node (os, fs.statfs: the same numbers), and the
+   graphics load from ONE nvidia-smi left running (-l 3) while the screen keeps asking. It's closed 10 s after the asking
+   stops (another tab, the window hidden or minimised) and when the app quits. Other cards than NVIDIA: not known, shown as —. */
+const { spawn } = require("child_process"), nfs = require("fs");
+let gpuSmi = null;      // null = not tried yet, false = no nvidia-smi (not asked again), true = it answers
+let gpuProc = null, gpuVal = null, gpuIdle = 0, gpuWait = [];
+function stopLive() {
+  clearTimeout(gpuIdle); gpuIdle = 0; gpuVal = null;
+  if (gpuProc) { const p = gpuProc; gpuProc = null; try { p.kill(); } catch {} }
+}
 function gpuLoad() {
   if (gpuSmi === false || process.platform !== "win32" && process.platform !== "linux") return Promise.resolve(null);
-  return new Promise((res) => {
-    require("child_process").execFile("nvidia-smi", ["--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"], { timeout: 3000, windowsHide: true }, (err, out) => {
-      if (err) { gpuSmi = false; return res(null); }
-      gpuSmi = true; const v = parseInt(String(out).split(/\r?\n/)[0], 10); res(isNaN(v) ? null : v);
-    });
-  });
+  clearTimeout(gpuIdle); gpuIdle = setTimeout(stopLive, 10000);
+  if (!gpuProc) {
+    let p = null; try { p = spawn("nvidia-smi", ["--query-gpu=utilization.gpu", "--format=csv,noheader,nounits", "-i", "0", "-l", "3"], { windowsHide: true, stdio: ["ignore", "pipe", "ignore"] }); } catch {}
+    if (!p) { gpuSmi = false; return Promise.resolve(null); }
+    gpuProc = p; gpuVal = null; let buf = "", got = false, over = false;
+    const wake = () => gpuWait.splice(0).forEach((f) => f());
+    p.stdout.on("data", (d) => { buf += d; let i; while ((i = buf.indexOf("\n")) >= 0) { const v = parseInt(buf.slice(0, i), 10); buf = buf.slice(i + 1); got = true; gpuSmi = true; if (gpuProc === p) gpuVal = isNaN(v) ? null : v; } wake(); });
+    const ended = () => { if (over) return; over = true; if (!got) gpuSmi = false; if (gpuProc === p) { gpuProc = null; gpuVal = null; } wake(); };
+    p.on("error", ended); p.on("close", ended);
+  }
+  if (gpuVal != null) return Promise.resolve(gpuVal);
+  return new Promise((res) => { const done = () => { clearTimeout(t); gpuWait = gpuWait.filter((f) => f !== done); res(gpuVal); }, t = setTimeout(done, 3000); gpuWait.push(done); });
+}
+// memory: on Windows systeminformation takes these from os too (its PowerShell was only for the page file, not shown here)
+const memNow = () => (process.platform === "win32" ? Promise.resolve({ total: os.totalmem(), used: os.totalmem() - os.freemem() }) : si.mem());
+// the system drive: one file-system call instead of a PowerShell (Windows) or df (Linux) each time
+async function driveNow(sysd) {
+  try { const s = await nfs.promises.statfs(process.platform === "win32" ? sysd + "\\" : "/"); return [{ mount: sysd, size: s.blocks * s.bsize, used: (s.blocks - s.bfree) * s.bsize }]; }
+  catch { return si.fsSize().catch(() => []); }
 }
 async function live() {
-  const [l, m, f, g] = await Promise.all([si.currentLoad().catch(() => null), si.mem().catch(() => null), si.fsSize().catch(() => []), gpuLoad()]);
   const sysd = String(process.env.SystemDrive || (process.platform === "win32" ? "C:" : "/")).toUpperCase();
+  const [l, m, f, g] = await Promise.all([si.currentLoad().catch(() => null), memNow().catch(() => null), driveNow(sysd.replace(/\\$/, "")), gpuLoad()]);
   const d = (f || []).find((x) => String(x.mount || x.fs || "").toUpperCase().replace(/\\$/, "") === sysd.replace(/\\$/, "")) || (f || [])[0];
   return { cpu: l ? Math.round(l.currentLoad) : null, gpu: g, mem: m && m.total ? Math.round(((m.active || m.used) / m.total) * 100) : null,
     memText: m ? (Math.round(((m.active || m.used) / 1073741824) * 10) / 10) + " of " + Math.round(m.total / 1073741824) + " GB" : "",
     drive: d && d.size ? Math.round((d.used / d.size) * 100) : null, driveName: d ? String(d.mount || d.fs || "").replace(/\\$/, "") : "", driveFree: d ? Math.round((d.size - d.used) / 1073741824) : 0 };
 }
-module.exports = { collect, live };
+module.exports = { collect, live, stopLive };
 if (require.main === module) collect().then((r) => console.log(JSON.stringify(r, null, 1)));

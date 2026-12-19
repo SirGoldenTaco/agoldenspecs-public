@@ -58,8 +58,9 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **Internet starts off.** Settings → AI/Internet → **Internet** is off the first time you open the app: **Fetch again** is out of sight and **Can it run this game?** says *Internet is off in this app* until you turn it on. Turning it off again first lists everything it stops. Not stopped by it: *Check for updates* (its own switches under Updates).
 - **AI starts at Off.** Settings → AI/Internet → **Who answers ✨** starts at **Off**: the ✨ button is out of sight and nothing is ever sent to an AI. The choices: **Claude** (your own Claude API key), **OpenRouter** (your own OpenRouter key; free or paid models), **Other service** (any OpenAI-compatible address and key you type) and **On this PC (Ollama)** (a model on this computer: nothing leaves it). With Internet off, only Ollama can answer.
 - **Backup (optional, off, Windows and Linux):** the save icon next to Settings. A copy of the app's settings (your keys only in a copy locked with a password) goes to the places you pick: **a folder** (OneDrive, Google Drive or Dropbox folders work too), **a USB key** (copied when it's plugged in) or **WebDAV / Nextcloud** (an address you type; only while Internet is on). **Each change**, **Once a day** or **Only when I press**; the last 10 copies are kept in each place, and every copy is also kept in `C:\Users\<you>\aGolden\aGoldenSpecs\Backups`. **Lock with a password**: the copy is encrypted (AES-256-GCM, with a key made from your password by scrypt); the password can't be recovered. **Compare** shows what a copy would change and **Bring back** restores it (a copy of how things are now is made first). Each copy names the device with a made-up label (like *PC 4F2A*), never your PC's name.
-- **Settings on a wide window:** every group is a card, in 2 or 3 columns, with one search on top, and Updates and the Danger zone across the bottom.
-- **Touch screens:** swipe left or right to change tabs.
+- **Settings → Logs (Windows and Linux):** the app keeps a short list of its own errors on this computer only (`Settings\logs\errors.txt`, at most 512 KB, one older file kept; Reset empties it). Nothing is sent. **Export my logs** saves a copy with personal details taken out first (your user name, this computer's name, your home folder, e-mail and internet addresses, keys) and shows it before you save it.
+- **Settings on a wide window:** every group is a card, in 2 or 3 columns, with one search on top (it also finds near matches), and Updates and the Danger zone across the bottom. **Where the app is** shows the .exe (AppImage) with **Show** and **Move…**.
+- **Touch screens:** swipe left or right to change tabs. A picture preview opens bigger when you press it.
 - **No serial numbers, no MAC addresses, no IP addresses, no Wi-Fi names:** they're never collected. A network adapter whose speed Windows doesn't report shows **Unknown** instead of a made-up number.
 - **Save a report by itself (optional, off):** saves a new report when something changed. Off: reports are saved only when you press Save.
 - **Updates:** *Check for updates* (at the top and in Settings → Updates; Android: pull down) opens a screen with each step; installed only when you press Update. *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
@@ -92,7 +93,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 ## Where it keeps things
 
 - **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenSpecs`:
-  `Settings` (its settings, window position, your keys if you add any, your saved builds and the parts you typed in, one scan a day for Checks (the newest 30, parts only), the games you checked, and the parts list if you press *Fetch again*), `Files` (the reports you save, unless you pick another folder), `Backups` (only if you use Backup) and, if the app needs a helper program, `bin` (checked against its
+  `Settings` (its settings, window position, your keys if you add any, your saved builds and the parts you typed in, one scan a day for Checks (the newest 30, parts only), the games you checked, and the parts list if you press *Fetch again*, and `logs` with its own errors), `Files` (the reports you save, unless you pick another folder), `Backups` (only if you use Backup) and, if the app needs a helper program, `bin` (checked against its
   SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
   on a shared PC has its own.
 - **Linux:** the same, in `~/aGolden/aGoldenSpecs`.
@@ -206,7 +207,7 @@ The **Quit …?** question (shown when **Ask before quitting** is on) has a **Do
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete its settings, your keys, saved builds and kept scans. **Files you saved stay** unless you tick the box below, and so do Backup's copies (`Backups`, and the places you picked): delete them yourself if you want them gone.
+> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete its settings, your keys, saved builds, kept scans and its error log. **Files you saved stay** unless you tick the box below, and so do Backup's copies (`Backups`, and the places you picked): delete them yourself if you want them gone.
 
 **From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app
 asks once more and shows exactly what goes and what stays; nothing happens unless you say Yes.

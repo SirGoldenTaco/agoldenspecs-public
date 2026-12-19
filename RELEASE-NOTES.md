@@ -1,17 +1,18 @@
 ## What changed
 
-- **New Specs screen:** your device as a banner with its main parts and an overall score. On a wide computer window: **Right now** (four gauges for the processor, graphics card, memory and system drive, read from this PC every 3 seconds while the screen is open), a card per main part with its score, and on the right the summary picture with the four levels as small pictures (press one to pick the level), **Save picture** and **Copy picture**.
-- **New tabs on Windows and Linux: Build editor, Compare, Ranking and Checks.** Try other parts and see the score change, the **Before you buy** checks and an fps estimate for 12 games; save builds and share them as codes that hold only the parts; see where your PC stands among 5,000 typical PCs (made up from Steam Hardware Survey shares); and get warnings, what your PC can still take, what changed since an earlier scan and **Can it run this game?**
-- **The summary picture lists everything** at the level you pick: every item of every part under its own name with its own facts, nothing cut or summed up ("+3 more").
-- **Read right:** a PC built from parts is a "Custom-built desktop" (never the firmware's "System Product Name"); each screen keeps its own name and real refresh rate; a graphics card with its own memory is no longer marked "(shared)"; processor caches show real sizes (16 MB, not 17 MB); the memory title shows what is installed.
-- **New: Settings → AI/Internet** (replaces *Show AI features*). **Internet** starts off: while it's off, nothing in the app goes online except update checks (their own switches). **Who answers ✨** starts at **Off**; the choices are Claude, OpenRouter, Other service (any OpenAI-compatible address) and On this PC (Ollama), each with your own key where it needs one.
-- **New: Backup (off at first, Windows and Linux).** The save icon next to Settings: copies of the app's settings in a folder, on a USB key or on WebDAV / Nextcloud (only while Internet is on), each change, once a day or only when you press; the last 10 kept; a copy can be locked with a password (AES-256-GCM); **Compare** and **Bring back**. Each copy names the device with a made-up label, never your PC's name.
-- **Settings on a wide window:** every group is a card, in 2 or 3 columns, with one search on top, and Updates and the Danger zone across the bottom.
-- **Start setup:** on a computer, the steps are icons on a path (jump to any), each step shows what you changed with **Undo**, Back and Next always in view.
-- **Check for updates** opens a screen with each step; what's happening now stays at the top.
-- **Touch screens:** swipe left or right to change tabs.
-- **Settings → Sharing → Add a "Made with" link** (off), the same as the tick box beside the save buttons; the line on the picture is drawn in the app's own look.
-- **Languages:** every new line is in all 15 languages.
-- **Fixed:** the name bar said Windows on a Linux computer; a Settings card that was empty at first stayed hidden after the app filled it.
-
-New internet addresses, only with Internet on and only when you use the feature: `raw.githubusercontent.com` (**Fetch again**: the newest parts list of this repository), `store.steampowered.com` (**Can it run this game?**: the game's requirements; nothing about your PC is sent), and the AI service or WebDAV address you pick. New on your PC: **Right now** runs NVIDIA's own `nvidia-smi` to read the graphics card's load, only on a PC that has it and only while that screen is open. Every setting starts off.
+- **Right now is lighter:** memory and the system drive are read without starting Windows PowerShell, and `nvidia-smi` runs only while the screen shows the graphics gauge.
+- **Fetch again works on the computer** (Ranking, or Settings → AI/Internet): it was never wired there. The parts list it brings is read as plain data and checked, never run as code. On a phone, where the scores aren't shown yet, Settings says so and has no Fetch again button.
+- **Open and Show** only open files inside your save folder.
+- **Internet off means off everywhere:** the switch now covers every way out of the app, including programs the app starts.
+- **Safer updates and restores:** an update download that is cut off or isn't a program is refused; restoring a backup only writes the app's own setting names.
+- **Big text:** the top row stays on one line (the app's own things shorten first, then Check for updates and Settings become icons; with room again the words come back); the top row, the start setup and the hub bar fit a narrow window or a small phone at 200% text; the line after the platform name no longer sticks out past a narrow window.
+- **Start setup:** its way back to Settings works again.
+- **AI list:** a click anywhere on a choice's card turns it on or off, and the cards stack in a narrow window; phones and tablets no longer offer On this PC (Ollama), which can't run there.
+- **Phone:** the parts list stops waiting for the scores after 5 seconds (it kept asking every 200 ms while the app was open).
+- **New: Settings → Logs (Windows and Linux).** The app keeps a short list of its own errors on this computer only; nothing is sent. **Export my logs** saves a copy with personal details taken out and shows it to you first.
+- **Where the app is** (Settings, Windows and Linux): shows the .exe (AppImage) with **Show** and **Move…**; Start with Windows and the shortcuts follow it.
+- **Settings search** also finds near matches.
+- **Pictures:** press a picture preview to see it bigger.
+- **Big text and narrow windows:** pop-ups stay inside the window, the Settings group chips no longer cover the page, and the summary picture sits above the report instead of running past the window.
+- **Force update** on Linux and phones no longer mentions the Windows command window.
+- **Danger zone:** Uninstall's "These stay" lists your backups when there are some; the Reset and Uninstall texts are in all 15 languages.

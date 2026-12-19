@@ -1,10 +1,11 @@
 /* AI for this aGolden app (Settings → AI/Internet). Same file in every aGolden app with ✨ features (kept once in the kit).
- * Who answers is chosen in a list that starts with Off (owner 12-08):
+ * Who answers is ticked in a list that starts with Off (owner 12-08). Several can be ticked at once (owner 12-09, "Ask"):
+ * then every ✨ ask first shows a small chooser with the ticked ones, and the person picks who answers this time.
  *   Off            no AI at all: every ✨ button is out of sight and nothing is ever sent
  *   Claude         your own Claude key (api.anthropic.com)
  *   OpenRouter     your own OpenRouter key (openrouter.ai), free models or paid ones
  *   Other service  any OpenAI-compatible address and key (LM Studio, Groq, your own…)
- *   On this PC     Ollama (127.0.0.1:11434): nothing leaves this PC
+ *   On this PC     Ollama (127.0.0.1:11434): nothing leaves this PC (not listed on phones and tablets: none runs there)
  * Keys are kept encrypted by the app (window.agVault); without it (a browser preview) they live for this run only.
  *   AGC.mount(box)          draws the choice, its key / model / test and "where it goes" into box (a Settings card)
  *   AGC.ready()             a provider is chosen and set up
@@ -14,6 +15,8 @@
  *                           turned into the other services' format and back, so the app doesn't care who answers
  *   AGC.text(answer) / AGC.tool(answer) / AGC.md(text)
  *   AGC.name()              who answers, in words ("Claude", "OpenRouter · Llama 4 Maverick", …)
+ *   AGC.pick(app) / AGC.askAs(who, app, request)   for a talk of several asks (Gen's ✨ Workflow): who answers is picked
+ *                           once (the chooser only when several are ticked), then every ask in that talk goes to them
  *   AGC.net()               the app's internet features are on (Settings → AI/Internet → Internet)
  *   AGC.netUses(list)       the app says what it does online, one line each: shown in the pop-up before Internet goes off
  *   AGC.aiUses(list)        the same for its ✨ features: shown in the pop-up before AI is set to Off
@@ -22,8 +25,9 @@
  * The page hides everything marked data-agai while AI is Off (html.ag-ai-off). Changes fire "agclaude-change". */
 "use strict";
 const AGC = (() => {
-  const PUBLIC = true;                      // public copy: AI and Internet start off
+  const PUBLIC = true;                      // public copies: true (the public maker sets it); Off is then the start
   const PKEY = "agc.ai";
+
   const V = (typeof window !== "undefined" && window.agVault) || null;
   const mem = {};
   const vget = (k) => { try { return V ? V.get(k) || "" : mem[k] || ""; } catch (e) { return mem[k] || ""; } };
@@ -35,13 +39,23 @@ const AGC = (() => {
     ["other", "Other service", "Any OpenAI-compatible address and key.", "the address you type"],
     ["ollama", "On this PC (Ollama)", "Free and private: nothing leaves this PC.", "127.0.0.1:11434 (Ollama)"],
   ];
-  let P = { p: "off", net: false, model: {}, base: "", test: "" };
+  // phones and tablets (Android, iPhone, iPad) have no Ollama on 127.0.0.1: the choice is left out there (owner 12-16);
+  // one ticked earlier drops out with the check below
+  const HAS_OLLAMA = !(typeof navigator !== "undefined" && /Android|iPhone|iPad/i.test(navigator.userAgent || ""));
+  if (!HAS_OLLAMA) PROV.splice(PROV.findIndex((x) => x[0] === "ollama"), 1);
+
+  let P = { p: "off", on: null, net: !PUBLIC, model: {}, base: "", test: "" };
+
   try { const s = JSON.parse(localStorage.getItem(PKEY) || "null"); if (s && s.p) P = Object.assign(P, s); } catch (e) {}
   if (!PROV.some((x) => x[0] === P.p)) P.p = "off";
+  // P.p = the one shown for setting up; P.on = the ticked ones (older copies kept only P.p)
+  if (!Array.isArray(P.on)) P.on = P.p !== "off" ? [P.p] : [];
+  P.on = P.on.filter((id, i, a) => id !== "off" && PROV.some((x) => x[0] === id) && a.indexOf(id) === i);
   const saveP = () => { try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) {} };
   const LOCAL = (p) => p === "off" || p === "ollama";
   let USES = [], AIUSES = [];
-  const aiOff = () => P.p === "off" || (!P.net && !LOCAL(P.p));
+  const reach = (p) => P.net || LOCAL(p);
+  const aiOff = () => !P.on.some(reach);
   const fire = () => { vset("agnet.off", P.net ? "" : "1");      // the app's own Windows side reads it too (its logs stop)
     try { document.documentElement.classList.toggle("ag-ai-off", aiOff()); document.documentElement.classList.toggle("ag-net-off", !P.net); window.dispatchEvent(new Event("agclaude-change")); } catch (e) {} };
   let box = null;
@@ -56,14 +70,18 @@ const AGC = (() => {
   const baseOf = (p) => (p === "other" ? String(P.base || "").replace(/\/+$/, "") : BASE[p] || "");
   const needKey = (p) => p === "claude" || p === "openrouter";
   const modelOf = (p) => (P.model && P.model[p]) || "";
-  const ready = () => {
-    const p = P.p; if (aiOff()) return false;
+  const readyP = (p) => {
+    if (!p || p === "off" || !reach(p)) return false;
+
     if (needKey(p) && !vget(keyName(p))) return false;
     if (p === "other" && !baseOf(p)) return false;
     if (p !== "claude" && !modelOf(p)) return false;
     return true;
   };
-  const name = () => { const x = PROV.find((v) => v[0] === P.p); const m = modelOf(P.p); return (x ? x[1] : "") + (m && P.p !== "claude" ? " · " + m : ""); };
+  const usable = () => P.on.filter(readyP);
+  const ready = () => usable().length > 0;
+  let LAST = "";
+  const name = (q) => { const p = q || LAST || (usable()[0]) || P.p; const x = PROV.find((v) => v[0] === p); const m = modelOf(p); return (x ? x[1] : "") + (m && p !== "claude" ? " · " + m : ""); };
 
   /* ---- the list of models (OpenRouter: free ones marked; Other: its /models; Ollama: the ones installed) */
   let MODELS = {}, modelsMsg = "";
@@ -87,20 +105,36 @@ const AGC = (() => {
   function draw() {
     if (!box) return; box.textContent = ""; box.classList.add("agai-box");
     // Internet (owner 12-08): on its own row above the AI list; off = no internet at all from this app's own features
-    const nr = el("div", "agai-net"), nt = el("div", "agai-nt"); nt.append(el("b", null, "Internet"), el("small", null, P.net ? "On: the features listed under \"What turning it off stops\" can go online, only when they say so." : "Off: nothing in this app goes online by itself; only On this PC (Ollama) can still answer ✨. Check for updates has its own switches under Updates."));
+    const nr = el("div", "agai-net"), nt = el("div", "agai-nt"); nt.append(el("b", null, "Internet"), el("small", null, P.net ? "On: the features listed under \"What turning it off stops\" can go online, only when they say so." : "Off: nothing in this app goes online by itself" + (HAS_OLLAMA ? "; only On this PC (Ollama) can still answer ✨" : ", so no ✨ ask can be answered") + ". Check for updates has its own switches under Updates."));
     const sw = el("label", "agai-sw"), cb = el("input"); cb.type = "checkbox"; cb.checked = P.net; cb.setAttribute("aria-label", "Internet");
     cb.onchange = async () => { if (cb.checked) { P.net = true; saveP(); draw(); fire(); return; } cb.checked = true; if (await netOffAsk()) { P.net = false; saveP(); draw(); fire(); } };
     sw.append(cb, el("i")); nr.append(nt, sw); box.appendChild(nr);
     const two = el("div", "agai-two"), left = el("div", "agai-left"), side = el("div", "agai-side");
-    const rad = el("div", "agai-rad"); rad.setAttribute("role", "radiogroup"); rad.setAttribute("aria-label", "Who answers ✨");
+    const rad = el("div", "agai-rad"); rad.setAttribute("role", "group"); rad.setAttribute("aria-label", "Who answers ✨");
+    const turnOn = (id) => { if (!P.on.includes(id)) P.on = P.on.concat([id]); };
     for (const [id, n, d] of PROV) {
-      const b = el("button", "agai-opt" + (P.p === id ? " on" : "") + (!P.net && !LOCAL(id) ? " nonet" : "")); b.type = "button"; if (!P.net && !LOCAL(id)) b.title = "Needs the internet (turned off above)"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", P.p === id ? "true" : "false");
-      b.append(el("i"), Object.assign(el("span"), { innerHTML: "" })); const t = b.lastChild; t.append(el("b", null, n), el("small", null, d));
-      b.onclick = async () => { if (P.p === id) return; if (id === "off" && !aiOff() && !(await offAsk("Turn AI off in this app?", aiList()))) return; P.p = id; P.test = ""; saveP(); draw(); fire(); if ((id === "openrouter" || id === "ollama" || id === "other") && !MODELS[id] && (id !== "other" || baseOf(id))) loadModels(id); };
+      const isOn = id === "off" ? !P.on.length : P.on.includes(id), shown = P.p === id;
+      const b = el("button", "agai-opt" + (isOn ? " on" : "") + (shown && id !== "off" ? " shown" : "") + (!P.net && !LOCAL(id) ? " nonet" : "")); b.type = "button"; if (!P.net && !LOCAL(id)) b.title = "Needs the internet (turned off above)";
+      b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", isOn ? "true" : "false");
+      const tick = el("i", id === "off" ? "rd" : "tk"); if (id !== "off") b.title = isOn ? "Click to stop using it" : "Click to use it";
+      b.append(tick, Object.assign(el("span"), { innerHTML: "" })); const t = b.lastChild; t.append(el("b", null, n), el("small", null, d));
+      if (id !== "off" && shown && isOn) t.appendChild(el("em", "agai-ed", "Setting up ↓"));
+      else if (id !== "off" && isOn) { const su = el("em", "agai-ed agai-su", "Set up ↓"); su.title = "Open its settings below (keeps it on)"; t.appendChild(su); }
+      const load = () => { if ((id === "openrouter" || id === "ollama" || id === "other") && !MODELS[id] && (id !== "other" || baseOf(id))) loadModels(id); };
+      b.onclick = async (e) => {
+        if (id === "off") { if (!P.on.length) return; if (!aiOff() && !(await offAsk("Turn AI off in this app?", aiList()))) return; P.on = []; P.p = "off"; P.test = ""; saveP(); draw(); fire(); return; }
+        if (isOn && e.target.closest && e.target.closest(".agai-su")) { P.p = id; P.test = ""; saveP(); draw(); load(); return; }   // "Set up ↓": open it, keep it on
+        if (isOn) {                                            // anywhere else on a ticked card: turn it off
+          if (P.on.length === 1 && !aiOff() && !(await offAsk("Turn AI off in this app?", aiList()))) return;
+          P.on = P.on.filter((x) => x !== id); if (P.p === id) P.p = P.on[0] || "off"; P.test = ""; saveP(); draw(); fire(); return; }
+        turnOn(id); if (P.p !== id) { P.p = id; P.test = ""; } saveP(); draw(); fire(); load();
+      };
       rad.appendChild(b);
     }
+    if (P.on.length > 1) rad.appendChild(kv("✓ " + P.on.length + " ticked: each ✨ asks which one answers. Click one to turn it on or off; Set up ↓ opens its settings."));
     left.appendChild(rad);
     const p = P.p, f = el("div", "agai-f");
+
     if (p === "other") { const a = input("text", "Address (for example http://127.0.0.1:1234/v1)", P.base); a.onchange = () => { P.base = a.value.trim(); saveP(); MODELS.other = null; loadModels("other"); }; f.appendChild(a); }
     if (p === "claude" || p === "openrouter" || p === "other") {
       const row = el("div", "agai-row"), has = !!vget(keyName(p));
@@ -123,7 +157,8 @@ const AGC = (() => {
       const row = el("div", "agai-row agai-testrow"), pill = el("span", "agai-pill" + (P.testOk === true ? " ok" : P.testOk === false ? " bad" : ""), P.test || "Not tested yet");
       const tb = button("", "agai-test", async () => {
         tb.disabled = true; pill.className = "agai-pill busy"; pill.textContent = "Testing…"; const t0 = Date.now();
-        try { const j = await ask("test", { model: "claude-haiku-5-5", max_tokens: 20, messages: [{ role: "user", content: "Answer with the single word: ready" }] }); P.test = "✓ " + name() + " answered in " + ((Date.now() - t0) / 1000).toFixed(1) + " s"; P.testOk = true; }
+        try { const j = await ask("test", { model: "claude-haiku-5-5", max_tokens: 20, messages: [{ role: "user", content: "Answer with the single word: ready" }] }), s = ((Date.now() - t0) / 1000).toFixed(1) + " s";
+           { P.test = "✓ " + name(P.p)  + " answered in " + s; P.testOk = true; } }
         catch (e) { P.test = "✕ " + e.message; P.testOk = false; }
         saveP(); pill.className = "agai-pill " + (P.testOk ? "ok" : "bad"); pill.textContent = P.test; tb.disabled = false;
       });
@@ -133,20 +168,20 @@ const AGC = (() => {
     if (f.childNodes.length) left.appendChild(f);
     // where it goes, what is sent, the warning about free models
     side.appendChild(el("h5", null, "Where it goes"));
-    const tb = el("div", "agai-addr"); for (const [id, n, , a] of PROV) { if (id === "off") continue; const r = el("div", P.p === id ? "on" : ""); r.append(el("span", null, n), el(id === "other" ? "em" : "code", null, a)); tb.appendChild(r); } side.appendChild(tb);
+    const tb = el("div", "agai-addr"); for (const [id, n, , a] of PROV) { if (id === "off") continue; const r = el("div", P.on.includes(id) ? "on" : ""); r.append(el("span", null, n), el(id === "other" ? "em" : "code", null, a)); tb.appendChild(r); } side.appendChild(tb);
     side.appendChild(el("h5", null, "What turning Internet off stops"));
     const ul = el("ul", "agai-uses"); for (const u of netList()) ul.appendChild(el("li", null, u)); side.appendChild(ul);
     if (AIUSES.length) { side.appendChild(el("h5", null, "What AI does in this app")); const ua = el("ul", "agai-uses"); for (const u of AIUSES) ua.appendChild(el("li", null, u)); side.appendChild(ua); }
     side.appendChild(el("h5", null, "AI: what is sent"));
-    side.appendChild(kv(aiOff() ? (P.p === "off" ? "Nothing: AI is off." : "Nothing: this choice needs the internet, which is off.") : "Only what a ✨ button says it sends, and only when you press it (or turn on a setting that asks by itself). Never your key to anyone else."));
-    if (p === "openrouter") side.appendChild(el("div", "agai-warn", "⚠ Free models on OpenRouter are run by providers that may keep or train on what you send. In your OpenRouter account, Settings → Privacy lets you turn off providers that train on your data; with that off, fewer free models are offered."));
+    side.appendChild(kv(aiOff() ? (!P.on.length ? "Nothing: AI is off." : "Nothing: this choice needs the internet, which is off.") : "Only what a ✨ button says it sends, and only when you press it (or turn on a setting that asks by itself). Never your key to anyone else."));
+    if (P.on.includes("openrouter")) side.appendChild(el("div", "agai-warn", "⚠ Free models on OpenRouter are run by providers that may keep or train on what you send. In your OpenRouter account, Settings → Privacy lets you turn off providers that train on your data; with that off, fewer free models are offered."));
     two.append(left, side); box.appendChild(two);
   }
 
   /* ---- what turning Internet off stops in this app: the app's own lines (AGC.netUses), then AI */
   function netList() {
     const ai = PROV.filter((x) => !LOCAL(x[0])).map((x) => x[1]).join(", ");
-    return USES.concat(["✨ AI through " + ai + " (On this PC (Ollama) still works)", "Still works: everything else in the app, and Check for updates (its own switches under Updates)"]);
+    return USES.concat(["✨ AI through " + ai + (HAS_OLLAMA ? " (On this PC (Ollama) still works)" : ""), "Still works: everything else in the app, and Check for updates"]);
   }
   function aiList() { return AIUSES.concat(["Nothing is sent to any AI; the internet features without AI keep working", "Still works: everything else in the app"]); }
   const netOffAsk = () => offAsk("Turn the internet off in this app?", netList());
@@ -165,11 +200,41 @@ const AGC = (() => {
   }
 
   /* ---- asking: Claude's request format in, Claude's answer format out */
+  /* several ticked (owner 12-09 "Ask"): a small chooser before each ✨ ask; "until the app closes" keeps the pick for that feature */
+  const KEEP = {};
+  function choose(app, list) {
+    if (KEEP[app] && list.includes(KEEP[app])) return Promise.resolve(KEEP[app]);
+    return new Promise((res) => {
+      const o = el("div", "agai-pop"); o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Which AI answers?");
+      const c = el("div", "agai-popc agai-ch"); c.append(el("h3", null, "✨ Which AI answers?"), el("p", null, "You have " + list.length + " ticked in Settings → AI/Internet. Pick one for this time:"));
+      const g = el("div", "agai-chl"), keep = el("label", "agai-keep"), kb = el("input"); kb.type = "checkbox"; keep.append(kb, el("span", null, "Use it for this feature until the app closes"));
+      const done = (v) => { o.remove(); document.removeEventListener("keydown", k); if (v && kb.checked) KEEP[app] = v; res(v); };
+      const k = (e) => { if (e.key === "Escape") done(""); };
+      for (const id of list) {
+        const x = PROV.find((v) => v[0] === id) || [id, id, "", ""], b = el("button", "agai-cho"); b.type = "button";
+        const t = el("span"); t.append(el("b", null, name(id)), el("small", null, LOCAL(id) ? "Stays on this PC." : "Goes to " + (x[3] || "the service") + "."));
+        b.append(el("i", "agai-cdot" + (LOCAL(id) ? " loc" : "")), t); b.onclick = () => done(id); g.appendChild(b);
+      }
+      const r = el("div", "agai-row"); r.style.justifyContent = "space-between"; r.append(keep, button("Cancel", "ghost", () => done("")));
+      c.append(g, r); o.appendChild(c); o.onclick = (e) => { if (e.target === o) done(""); }; document.addEventListener("keydown", k); document.body.appendChild(o);
+      setTimeout(() => { try { g.firstChild.focus(); } catch (e) {} }, 0);
+    });
+  }
   async function ask(app, request) {
-    const p = P.p;
+    if (app === "test") return askWith(P.p, app, request);
+    if (!P.on.length) throw new Error("AI is off (Settings → AI/Internet).");
+    const list = usable();
+    if (!list.length) return askWith(P.on.find(reach) || P.on[0], app, request);   // says what is missing
+    let p = list[0];
+    if (list.length > 1) { p = await choose(app, list); if (!p) { const e = new Error("Cancelled: no AI was picked."); e.name = "AbortError"; e.cancelled = true; throw e; } }
+    return askWith(p, app, request);
+  }
+  async function askWith(p, app, request) {
+    LAST = p;
     if (p === "off") throw new Error("AI is off (Settings → AI/Internet).");
-    if (!P.net && !LOCAL(p)) throw new Error("Internet is off in this app (Settings → AI/Internet), so " + name() + " can't be reached. On this PC (Ollama) still works.");
-    if (!ready()) throw new Error("Finish setting up AI first (Settings → AI/Internet): " + (needKey(p) && !vget(keyName(p)) ? "the key" : p === "other" && !baseOf(p) ? "the address" : "the model") + " is missing.");
+    if (!P.net && !LOCAL(p)) throw new Error("Internet is off in this app (Settings → AI/Internet), so " + name(p) + " can't be reached." + (HAS_OLLAMA ? " On this PC (Ollama) still works." : ""));
+
+    if (!readyP(p)) throw new Error("Finish setting up " + name(p) + " first (Settings → AI/Internet): " + (needKey(p) && !vget(keyName(p)) ? "the key" : p === "other" && !baseOf(p) ? "the address" : "the model") + " is missing.");
     if (p === "claude") {
       const req = Object.assign({}, request); let r;
       try { r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": vget(keyName("claude")), "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify(req) }); }
@@ -212,9 +277,9 @@ const AGC = (() => {
     if (p === "openrouter") { h["HTTP-Referer"] = "https://github.com/SirGoldenTaco"; h["X-Title"] = "aGolden app"; }
     const call = async (b) => {
       let r; try { r = await fetch(baseOf(p) + "/chat/completions", { method: "POST", headers: h, body: JSON.stringify(b) }); }
-      catch (e) { throw new Error(p === "ollama" ? "Ollama isn't answering on this PC (is it running?)." : "Couldn't reach " + name() + ". Check the internet connection."); }
+      catch (e) { throw new Error(p === "ollama" ? "Ollama isn't answering on this PC (is it running?)." : "Couldn't reach " + name(p) + ". Check the internet connection."); }
       const j = await r.json().catch(() => null);
-      if (!r.ok) { const m = (j && j.error && (j.error.message || j.error)) || "(" + r.status + ")"; const e = new Error(name() + " couldn't answer: " + m); e.status = r.status; throw e; }
+      if (!r.ok) { const m = (j && j.error && (j.error.message || j.error)) || "(" + r.status + ")"; const e = new Error(name(p) + " couldn't answer: " + m); e.status = r.status; throw e; }
       return j;
     };
     let j, viaText = false;
@@ -257,10 +322,16 @@ const AGC = (() => {
       ".agai-opt.nonet{opacity:.45}.agai-uses{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--dim,#8b93a1)}.agai-uses li{margin:2px 0}" +
       ".agai-pop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}.agai-popc{background:var(--card,#16181c);border:1px solid var(--gold,#e3b341);border-radius:14px;padding:18px 20px;max-width:560px;width:100%;max-height:85vh;overflow:auto;color:var(--text,#ececee)}.agai-popc h3{margin:0 0 8px;font-size:18px}.agai-popc p{margin:0 0 6px;color:var(--dim,#8b93a1)}.agai-popc .agai-uses{font-size:14px;color:var(--text,#ececee);margin:8px 0 14px}" +
       ".agai-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}@media (max-width:760px){.agai-two{grid-template-columns:minmax(0,1fr)}}" +
+      // narrow card (big text, a narrow window): the list and "Where it goes" one above the other, not two squeezed columns
+      ".agai-box{container-type:inline-size}@container (max-width:620px){.agai-two{grid-template-columns:minmax(0,1fr)}}" +
       ".agai-left{display:flex;flex-direction:column;gap:10px;min-width:0}.agai-rad{display:flex;flex-direction:column;gap:4px}" +
       ".agai-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer;width:100%}" +
       ".agai-opt:hover{border-color:var(--line,#2a2f37)}.agai-opt.on{border-color:var(--gold,#e3b341);background:color-mix(in srgb,var(--gold,#e3b341) 8%,transparent)}" +
       ".agai-opt i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--dim,#8b93a1);margin-top:2px;box-sizing:border-box}.agai-opt.on i{border-color:var(--gold,#e3b341);background:radial-gradient(var(--gold,#e3b341) 40%,transparent 46%)}" +
+      ".agai-opt i.tk{border-radius:5px;width:18px;height:18px;margin-top:1px;cursor:pointer;position:relative}.agai-opt.on i.tk{background:var(--gold,#e3b341)}.agai-opt.on i.tk::after{content:'';position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #111;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}" +
+      ".agai-opt.on.shown{box-shadow:inset 3px 0 0 var(--gold,#e3b341)}.agai-ed{font-style:normal;font-size:11.5px;color:var(--gold,#e3b341);margin-top:3px}.agai-su{display:inline-block;text-decoration:underline;cursor:pointer}" +
+      ".agai-chl{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px}.agai-cho{display:flex;gap:12px;align-items:center;text-align:left;background:color-mix(in srgb,var(--gold,#e3b341) 5%,transparent);border:1px solid var(--line,#2a2f37);border-radius:12px;padding:12px 14px;color:inherit;font:inherit;cursor:pointer;width:100%}.agai-cho:hover,.agai-cho:focus-visible{border-color:var(--gold,#e3b341);outline:none}.agai-cho span{display:flex;flex-direction:column;min-width:0}.agai-cho small{color:var(--dim,#8b93a1);font-size:12.5px}" +
+      ".agai-cdot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--gold,#e3b341);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold,#e3b341) 20%,transparent)}.agai-cdot.loc{background:#56d364;box-shadow:0 0 0 4px rgba(86,211,100,.2)}.agai-keep{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--dim,#8b93a1);cursor:pointer}.agai-keep input{flex:none!important;width:auto!important;margin:0}.agai-keep span{flex:1}" +
       ".agai-two>*{min-width:0}.agai-opt,.agai-opt *{white-space:normal!important;overflow-wrap:anywhere;text-overflow:clip!important}.agai-opt{height:auto!important;min-height:0!important;min-width:0!important;max-width:100%;box-sizing:border-box;justify-content:flex-start!important;line-height:1.3!important;text-transform:none!important;letter-spacing:0!important;overflow:hidden}" +
       ".agai-side,.agai-side *{overflow-wrap:anywhere}.agai-addr div>*{min-width:0}.agai-net .agai-nt,.agai-row>*{min-width:0}.agai-test{white-space:normal!important;height:auto!important}" +
       ".agai-opt span{display:flex;flex-direction:column;min-width:0;flex:1}.agai-opt b{font-weight:700}.agai-opt small{color:var(--dim,#8b93a1);font-size:12.5px;margin-top:2px}" +
@@ -277,5 +348,8 @@ const AGC = (() => {
     document.documentElement.classList.toggle("ag-ai-off", aiOff()); document.documentElement.classList.toggle("ag-net-off", !P.net);
     vset("agnet.off", P.net ? "" : "1");      // at start too: the app's Windows side (Backup to WebDAV, logs) knows it from the first start
   } catch (e) {}
-  return { mount(b) { box = b; draw(); }, ready, on: () => !aiOff(), net: () => !!P.net, netUses(list) { USES = (list || []).slice(); draw(); }, aiUses(list) { AIUSES = (list || []).slice(); draw(); }, can: (w) => (w === "web" ? P.p === "claude" : false), ask, text, tool, md, name, provider: () => P.p };
+  return { mount(b) { box = b; draw(); }, ready, on: () => !aiOff(), net: () => !!P.net, netUses(list) { USES = (list || []).slice(); draw(); }, aiUses(list) { AIUSES = (list || []).slice(); draw(); }, can: (w) => (w === "web" ? usable().some((p) => p === "claude" ) : false), list: () => usable().slice(), ask,
+    pick: async (app) => { if (!P.on.length) throw new Error("AI is off (Settings → AI/Internet)."); const l = usable(); if (!l.length) return P.on.find(reach) || P.on[0]; if (l.length === 1) return l[0];
+      const p = await choose(app, l); if (!p) { const e = new Error("Cancelled: no AI was picked."); e.name = "AbortError"; e.cancelled = true; throw e; } return p; },
+    askAs: (p, app, request) => askWith(p, app, request), text, tool, md, name, provider: () => P.p };
 })();
