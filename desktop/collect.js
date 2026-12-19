@@ -217,7 +217,6 @@ async function collect() {
 
   return {
     device: {
-      name: val(osi.hostname) || os.hostname(),
       kind: isLaptop ? "Windows laptop" : process.platform === "win32" ? "Windows PC" : process.platform === "darwin" ? "Mac" : "Linux PC",
       os: [osName, val(osi.release)].filter(Boolean).join(" "),
       maker: custom ? "" : val(sys.manufacturer), model: custom ? "" : val(sys.model), custom,

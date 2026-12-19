@@ -65,7 +65,7 @@ h1 .logo{width:34px;height:34px;border-radius:8px}
   #report.mas>.mcol{flex:1 1 0;min-width:0}
   #topCard{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:transparent;border:0;padding:2px 0 0;margin:0 0 12px!important;box-shadow:none}
   #topCard .hero{flex:0 1 auto;min-width:0;gap:10px;flex-wrap:nowrap}
-  #topCard .hero .ic,#topCard #devSub,#topCard #nameNote{display:none!important}
+  #topCard .hero .ic,#topCard #devSub{display:none!important}
   #topCard .hero .who{min-width:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   #topCard .hero .who b{font-size:17px;display:inline}
   #scanAt{display:inline;color:var(--dim);font-size:14px;white-space:nowrap}
@@ -120,7 +120,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #tab-set input[type=checkbox]:not(.tg input):checked{background:rgba(227,179,65,.35)}
 #tab-set input[type=checkbox]:not(.tg input):checked::after{transform:translateX(18px);background:var(--gold,#e3b341)}
 #tab-set label:has(> input[type=checkbox]){display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-#nameNote{display:block;margin-top:4px}#nameNote[hidden]{display:none}
+
 
 /* computer look N (12-09): banner + "Right now" gauges + part cards on the left (scrolls inside), summary picture on the right */
 body.xsN #specsMain:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,32%);gap:14px;align-items:start}
@@ -430,7 +430,7 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
       <div class="ag-row"><div class="ag-t">Parts list for the scores<small id="partsDateLine">Build editor, Compare and Ranking use the list inside the app. Fetch again takes the newest copy from the app's page on GitHub, only when you press it.</small></div><button type="button" class="ghost small xfetch" data-agnet>Fetch again</button></div>
       <div class="ag-row"><div class="ag-t">Game requirements<small>Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.</small></div></div>
     </div></div>
-  <div class="card"><div class="sec">Privacy</div><label class="toggle"><input type="checkbox" id="showNames"> Show personal info (device, user and Bluetooth names) <span class="dim">Off: nothing personal is shown. This device's name (for example "Alex's PC", which often holds a person's name) is replaced by its maker and model, and Bluetooth devices are numbered, on this page, in the saved picture and text, and in their file names, so a report is safe to share online. On: those names are shown. The app never reads your Windows or Android user name, and serial numbers, MAC addresses, IP addresses and Wi-Fi names are never in a report. The <b>Show personal info</b> button on the Specs page does the same as this switch.</span></label></div>
+  <div class="card"><div class="sec">Privacy</div><label class="toggle"><input type="checkbox" id="showNames"> Show personal info (Bluetooth device names) <span class="dim">Off: nothing personal is shown. Bluetooth devices are numbered on this page, in the saved picture and text, and in their file names, so a report is safe to share online. On: their names are shown. This device's own name (for example "Alex's PC", which often holds a person's name) is never shown: its maker and model are. The app never reads your Windows or Android user name, and serial numbers, MAC addresses, IP addresses and Wi-Fi names are never in a report. The <b>Show personal info</b> button on the Specs page does the same as this switch.</span></label></div>
   <div class="card"><div class="sec">Sharing</div><label class="toggle"><input type="checkbox" id="sMadeWith"> Add a "Made with" link <span class="dim">The saved picture and text get a small "Made with aGoldenSpecs · its public page" line. Off: the picture has no line, and the text only says which version of aGoldenSpecs made it. Same as the tick box beside the save buttons.</span></label></div>
   <div class="card"><div class="sec" style="margin-top:0">Reports</div><label class="toggle"><input type="checkbox" id="oAutoSave"> Save a report by itself when something changed<span class="dim">When the app opens and this device's hardware is different from the last saved report. Off: reports are saved only when you press Save.</span></label></div>
   <div class="card"><div class="sec">Display</div><div class="ag-row"><div class="ag-t">Text size<small>Click the percentage to go back to 100%. On a PC, Ctrl + mouse wheel also changes it.</small></div><div id="textsize-slot"></div></div></div>
@@ -442,7 +442,7 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
      the tool card in half the window, beside an empty half). -->
 <div id="specsMain" data-ag-nocols>
 <div class="card" id="topCard">
-  <div class="hero"><div class="ic" id="devIcon"></div><div class="who"><b id="devName">This device</b><span id="scanAt"></span><span id="devSub"></span><small id="nameNote" class="dim" hidden>Your name for this device and your Bluetooth device names are hidden, so this report is safe to share.</small></div></div>
+  <div class="hero"><div class="ic" id="devIcon"></div><div class="who"><b id="devName">This device</b><span id="scanAt"></span><span id="devSub"></span></div></div>
   <div class="tools">
     <div class="seg" id="levels"></div>
   </div>

@@ -1,4 +1,4 @@
-<!-- source-sha256: 05af193cb4327428872611c39d2f78653d6b1b92d0fbcb31272176a6cd3aefd3 -->
+<!-- source-sha256: 84108ef2fc39f4706c315724fb541dc9a1af3478d0bc1a89ab56cf9437c68c47 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenSpecs
@@ -52,7 +52,7 @@ Uygulama, cihazınızın diline sahipse o dilde, yoksa İngilizce olarak açıl�
   - Puanlar, uygulamanın içindeki bir parça listesinden gelir (`web/parts.js`); **Yeniden getir**, bu dosyanın en yeni kopyasını bu depodan alır.
 - **JPEG + TXT olarak kaydet:** `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Windows) veya `~/aGolden/aGoldenSpecs/Files` (Linux), ya da seçtiğiniz klasör (bkz. *Nerede tutar*); Android'de `Documents/aGoldenApps/aGoldenSpecs`: tüm donanımın bir resmi ve aynı listeyi metin olarak.
 - **Hızlı özet resmi:** paylaşmak için tek bir görüntü. Geniş bir pencerede raporun yanında, kaydedileceği gibi durur ve **Resmi kaydet** ile **Resmi kopyala** (yalnızca bastığınızda panoya kopyalar) bulunur. Üstünde dört seviye dört küçük resimdir: seviyeyi seçmek için birine basın. Dar bir pencerede **Hızlı özet resmi** düğmesi onu kaydeder. Seçtiğiniz seviyeyi takip eder ve o seviyede raporun tuttuğunu tutar: Asgari, her kalemi yalnızca adıyla gösteren altı ana parçayı gösterir; diğer seviyeler her parçayı ve her kalemi (her sürücü, her ekran) kendi gerçekleriyle gösterir. Hiçbir şey kesilmez veya özetlenmez, bu yüzden resim seviyeyle büyür. Seviye, resmin alt kısmında yazılır.
-- **Paylaşmak için güvenli:** cihaza verdiğiniz ad (örneğin "Alex'in PC'si") ve Bluetooth cihazlarının adları sayfadan, kaydedilen dosyalardan, dosya adlarından ve özet resimden çıkarılır; bunun yerine üretici ve model gösterilir. Bunlar, Özellikler ekranında **Kişisel bilgileri göster**'e bastığınızda veya **Ayarlar → Gizlilik → Kişisel bilgileri göster (cihaz, kullanıcı ve Bluetooth adları)** seçeneğini açtığınızda görünür hale gelir; başlangıçta kapalıdır.
+- **Paylaşması güvenli:** cihazın kendi adı (örneğin "Alex'in PC'si") hiçbir zaman gösterilmez veya kaydedilmez: yerine üretici ve model gösterilir. Bluetooth cihazlarının adları, **Özellikler** ekranında **Kişisel bilgileri göster**'e basana veya **Ayarlar → Gizlilik → Kişisel bilgileri göster (Bluetooth cihaz adları)** seçeneğini açana kadar (başta kapalı) sayfanın, kaydedilen dosyaların, dosya adlarının ve özet resmin dışında kalır.
 - **"Yapımcı ile" bağlantısı ekle (isteğe bağlı, kapalı):** Özellikler ekranında bir onay kutusu. İşaretliyse, kaydedilen resim ve metin bu depoya bir bağlantıyla biter; işaretli değilse, uygulamanın adını ve sürümünü belirtir ama bağlantı taşımaz.
 - **Ara ↗:** her parçanın yanında: onun için bir arama (üretici biliniyorsa üreticinin kendi web sitesinde), tarayıcınızda.
 - **✨ Açıkla (isteğe bağlı, AI Off ile başlar):** cihazın neye iyi ve zayıf olduğu ve önce neyin yükseltilmesi gerektiği, seçtiğiniz AI'dan.

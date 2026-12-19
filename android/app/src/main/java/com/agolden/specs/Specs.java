@@ -33,7 +33,6 @@ import android.os.StatFs;
 import android.os.SystemClock;
 import android.os.storage.StorageManager;
 import android.os.storage.StorageVolume;
-import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.util.Size;
 import android.util.SizeF;
@@ -162,12 +161,7 @@ final class Specs {
         String maker = cap(Build.MANUFACTURER);
         String model = Build.MODEL;
         String product = model.toLowerCase(Locale.US).startsWith(Build.MANUFACTURER.toLowerCase(Locale.US)) ? model : maker + " " + model;
-        String name = null;
-        try {
-            name = Settings.Global.getString(ctx.getContentResolver(), Settings.Global.DEVICE_NAME);
-        } catch (Exception ignored) {
-        }
-        if (name == null || name.trim().isEmpty()) name = product;
+        String name = product;   // (owner 12-19) the name given to the device is never read: its maker and model
         boolean tablet = !tv && (ctx.getResources().getConfiguration().screenLayout & Configuration.SCREENLAYOUT_SIZE_MASK) >= Configuration.SCREENLAYOUT_SIZE_LARGE;
         String kind = tv ? "Android TV" : tablet ? "Android tablet" : "Android phone";
         String os = "Android " + Build.VERSION.RELEASE;

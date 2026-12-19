@@ -195,16 +195,19 @@ const HOME_LINK = MADE.link;
 const SHOW_DEFAULT = false;      // "Show personal info": your own copy on at first; public copies off (names hidden until the user turns it on)
 const showNames = () => store.get("showNames", SHOW_DEFAULT) === true;
 const setShowNames = (on) => { store.set("showNames", !!on); const c = document.getElementById("showNames"); if (c) c.checked = !!on; render(); $("saveMsg").textContent = ""; $("savedActs").hidden = true; };
-const devName = () => showNames() ? (report.device.name || "This device")
-  : ([report.device.maker, report.device.model].filter((x) => x && !/to be filled|system product name|system manufacturer|default string|^unknown$/i.test(x)).join(" ") || report.device.kind || "This device");
+// (owner 12-19) the name Windows/Android gives the device is never shown or kept: its maker and model (or its kind) are
+const devName = () => ([report.device.maker, report.device.model].filter((x) => x && !/to be filled|system product name|system manufacturer|default string|^unknown$/i.test(x)).join(" ")
+  || (((report.sections || []).find((s) => s.id === "system") || { items: [] }).items[0] || {}).name || report.device.kind || "This device");   // "Custom-built desktop"
 const isBtAudio = (it) => it.fields.some((f) => f[0] === "Kind" && /bluetooth/i.test(f[1]));
 const hideNames = (secs) => showNames() ? secs : secs.map((s) => {
   if (s.id === "bt") return { ...s, items: s.items.map((it, i) => ({ ...it, name: "Bluetooth device " + (i + 1), vendor: "", fields: it.fields.filter((f) => f[0] !== "Name") })) };
   if (s.id === "audio") { let n = 0; return { ...s, items: s.items.map((it) => isBtAudio(it) ? { ...it, name: "Bluetooth audio " + (++n), vendor: "" } : it) }; }
   return s;
 });
+const noDeskSys = (secs) => !report || !/^(windows|linux) pc$/i.test(report.device.kind || "") ? secs
+  : secs.filter((s) => s.id !== "system" || s.items.some((it) => it.fields.some((f) => f[0] === "Virtual machine" && f[1])));
 const sectionsAt = () => level === 0 ? [{ id: "min", title: "Minimal", icon: "system", items: minimalLines(report).map((l) => ({ name: l, vendor: "", fields: [] })) }]
-  : hideNames(report.sections.map((s) => ({ ...s, items: visible(s) })).filter((s) => s.items.length));
+  : noDeskSys(hideNames(report.sections.map((s) => ({ ...s, items: visible(s) })).filter((s) => s.items.length)));
 const stamp = (d) => { const z = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); };
 const fileBase = () => (devName() || "device").replace(/[^\w.-]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) + "-" + stamp(report.at) + "-" + LVKEY[level];
 const fingerprint = (r) => r.sections.map((s) => s.id + ":" + s.items.filter((i) => (i.lvl || 1) === 1).map((i) => i.name).join("|")).join("/");
@@ -246,13 +249,12 @@ function render() {
   drawSummary();
   if (!report) return;
   $("devName").textContent = LK(devName());
-  $("nameNote").hidden = showNames() || !report.device.name;
   { const d = report.at, now = new Date(), hm = d.toLocaleTimeString(LOCALE(), { hour: "numeric", minute: "2-digit" });
     $("scanAt").textContent = d.toDateString() === now.toDateString() ? TL("scanned today {1}", hm) : TL("scanned {1}", d.toLocaleDateString(LOCALE(), { month: "short", day: "numeric" }) + " " + hm);
     const sw = $("showSw"); if (sw) sw.checked = showNames(); }
   const hb = $("hideBtn"); hb.setAttribute("aria-pressed", "false"); hb.classList.toggle("ghost", showNames());
   hb.textContent = showNames() ? "Hide personal info" : "Show personal info";
-  hb.title = showNames() ? "Before you share: hides this device's name and the names of Bluetooth devices on the page, in the saved picture and text, and in their file names" : "Shows this device's name and the names of Bluetooth devices (same as Settings → Privacy → Show personal info)";
+  hb.title = showNames() ? "Before you share: hides the names of Bluetooth devices on the page, in the saved picture and text, and in their file names" : "Shows the names of Bluetooth devices (same as Settings → Privacy → Show personal info)";
   $("devSub").textContent = [LK(report.device.kind), report.device.os, [report.device.maker, report.device.model].filter(Boolean).join(" ")].filter(Boolean).join(" · ");
   $("devIcon").innerHTML = svgIcon(/tv/i.test(report.device.kind) ? "tv" : /android|phone|tablet/i.test(report.device.kind) ? "phone" : "system");
   for (const b of $("levels").children) b.classList.toggle("on", +b.dataset.l === level);
@@ -435,7 +437,7 @@ function makeInfographic() {
   // the picture follows the level picked above the report and holds what the report holds at that level: Minimal = the
   // six main parts, every item by name only; General, Detailed, Highly detailed = every part, item and fact of that level
   const CF = [{ max: 6, lv: 1, facts: 0 }, { max: 99, lv: 1, facts: 1 }, { max: 99, lv: 2, facts: 1 }, { max: 99, lv: 3, facts: 1 }][level] || { max: 99, lv: 1, facts: 1 };
-  const all = hideNames(report.sections.map((s) => ({ ...s, items: s.items.filter((it) => (it.lvl || 1) <= CF.lv).map((it) => ({ ...it, fields: it.fields.filter((f) => (f[2] || 1) <= CF.lv) })) })).filter((s) => s.items.length));
+  const all = noDeskSys(hideNames(report.sections.map((s) => ({ ...s, items: s.items.filter((it) => (it.lvl || 1) <= CF.lv).map((it) => ({ ...it, fields: it.fields.filter((f) => (f[2] || 1) <= CF.lv) })) })).filter((s) => s.items.length)));
   const want = ["system", "os", "android", "cpu", "gpu", "ram", "disk", "display", "battery", "camera", "board", "net"];
   const rank = (s) => { const i = want.indexOf(s.id); const j = want.indexOf(s.icon); return i >= 0 ? i : j >= 0 ? j + 0.5 : 50; };
   const secs = all.map((s, i) => ({ s, i })).sort((a, b) => rank(a.s) - rank(b.s) || a.i - b.i).slice(0, CF.max).map((x) => x.s);
