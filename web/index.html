@@ -494,7 +494,9 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
   try { z = parseFloat(localStorage.getItem(KEY)) || 1; } catch (e) {}
   function idx() { var b = 0; for (var i = 0; i < STEPS.length; i++) if (Math.abs(STEPS[i] - z) < Math.abs(STEPS[b] - z)) b = i; return b; }
   function apply(say) {
-    document.documentElement.style.zoom = z;
+    // the window's real zoom when the app offers it (kit zoom-preload.txt, 12-19), else CSS zoom (phones, pages without it)
+    var real = false; try { real = !!(window.agPageZoom && window.agPageZoom(z)); } catch (e) {}
+    document.documentElement.style.zoom = real ? "" : z;
     try { localStorage.setItem(KEY, z); } catch (e) {}
     var v = document.querySelectorAll(".agts .v");
     for (var i = 0; i < v.length; i++) v[i].textContent = Math.round(z * 100) + "%";
@@ -569,6 +571,8 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
   function place(d) {                       // into the window's corner, whatever column the page itself is laid out in
     // the row is as wide as the window; the app's text size (page zoom) is undone here, or it runs off the right edge
     var z = 1, e; for (e = d.parentNode; e && e.nodeType === 1; e = e.parentNode) z *= parseFloat(getComputedStyle(e).zoom) || 1;
+    // the text size for sizes in vw elsewhere (vw grows with the page zoom: 42vw at 200% text was 84% of the window)
+    var rt = document.documentElement; if (rt.style.getPropertyValue("--agz") !== String(z)) rt.style.setProperty("--agz", String(z));
     // the screen's width, not the page's: a page that grew wider made this wider again, and at 200% text the old 200 px
     // floor alone was wider than a small phone
     var w = Math.max(120, (document.documentElement.clientWidth || window.innerWidth) / z - 20);
@@ -677,7 +681,7 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
       if (isUpd) updFeedback(b);
       if (isUpd) {                                   // its status line goes with it
         var st = document.getElementById("updMsg") || document.getElementById("updStatus") || (from && from.querySelector && from.querySelector("span[id]:not(#verbar)"));
-        if (st && !d.contains(st) && !st.querySelector("button,input")) { st.style.cssText += ";font:600 12px/1.3 system-ui,sans-serif;opacity:.75;color:inherit;max-width:42vw"; right.insertBefore(st, b); }
+        if (st && !d.contains(st) && !st.querySelector("button,input")) { st.style.cssText += ";font:600 12px/1.3 system-ui,sans-serif;opacity:.75;color:inherit;max-width:calc(42vw / var(--agz,1))"; right.insertBefore(st, b); }
       }
       if (from) leftovers.push(from);
       moved = true;

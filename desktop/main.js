@@ -52,26 +52,34 @@ ipcMain.handle("app-version", () => app.getVersion());
 /* ---- the scan (systeminformation, in this process) */
 const { collect } = require("./collect");
 /* Each screen's real refresh rate (and size in pixels) from Windows' own display list: the scan's reader gives one rate for
-   the whole graphics card (often 60 Hz), so with several screens every one showed the same, wrong rate. Matched by size. */
+   the whole graphics card (often 60 Hz), so with several screens every one showed the same, wrong rate. Matched by size.
+   (12-19, a tester's 3440 × 1440 screen read as 2752 × 1152) The reader can also give the size after Windows' display
+   scaling (125% here): the screen is matched by that size too, and its resolution is the real one in pixels. */
 function realScreens(r) {
   try {
     const { screen } = require("electron");
-    const live = screen.getAllDisplays().map((d) => ({ w: Math.round(d.size.width * d.scaleFactor), h: Math.round(d.size.height * d.scaleFactor), hz: Math.round(d.displayFrequency || 0), label: String(d.label || "").trim(), used: false }));
+    const live = screen.getAllDisplays().map((d) => ({ w: Math.round(d.size.width * d.scaleFactor), h: Math.round(d.size.height * d.scaleFactor), lw: d.size.width, lh: d.size.height, hz: Math.round(d.displayFrequency || 0), label: String(d.label || "").trim(), used: false }));
     if (!live.length || !r || !r.sections) return r;
     const sec = r.sections.find((s) => s.id === "display"), hw = (r.hw && r.hw.displays) || [];
-    const take = (w, h, i) => { let m = live.find((x) => !x.used && x.w === w && x.h === h) || live.find((x) => !x.used && x.w === h && x.h === w);
+    const take = (w, h, i) => { let m = live.find((x) => !x.used && x.w === w && x.h === h) || live.find((x) => !x.used && x.w === h && x.h === w)
+        || live.find((x) => !x.used && x.lw === w && x.lh === h) || live.find((x) => !x.used && x.lw === h && x.lh === w);
       if (!m && live.length === ((sec && sec.items.length) || hw.length)) m = live[i] && !live[i].used ? live[i] : null; if (m) m.used = true; return m; };
     (sec ? sec.items : []).forEach((it, i) => {
       const rf = it.fields.find((f) => f[0] === "Resolution"), mm = rf && /(\d+)\s*×\s*(\d+)/.exec(rf[1]);
       const m = take(mm ? +mm[1] : 0, mm ? +mm[2] : 0, i); if (!m) return;
       // the screen's own name, as Windows shows it (Settings → Display), when the report only had "Monitor"
       if (m.label && it.name === "Monitor" && !/^(generic|default|pnp)/i.test(m.label)) it.name = m.label;
+      // the real size in pixels (the reader's can be the scaled one); a "Native resolution" line that now says the same goes
+      if (rf && m.w && m.h && mm && (+mm[1] !== m.w || +mm[2] !== m.h) && (+mm[1] !== m.h || +mm[2] !== m.w)) {
+        rf[1] = m.w + " × " + m.h; if (hw[i]) { hw[i].w = m.w; hw[i].h = m.h; }
+        const nf = it.fields.find((f) => f[0] === "Native resolution"); if (nf && nf[1] === rf[1]) it.fields.splice(it.fields.indexOf(nf), 1);
+      }
       if (!m.hz) return;
       const hzF = it.fields.find((f) => f[0] === "Refresh rate");
       if (hzF) hzF[1] = m.hz + " Hz"; else it.fields.splice(rf ? it.fields.indexOf(rf) + 1 : 0, 0, ["Refresh rate", m.hz + " Hz", 1]);
       if (hw[i]) hw[i].hz = m.hz;
     });
-    if (!sec) hw.forEach((d, i) => { const m = take(d.w, d.h, i); if (m && m.hz) d.hz = m.hz; });
+    if (!sec) hw.forEach((d, i) => { const m = take(d.w, d.h, i); if (!m) return; if (m.hz) d.hz = m.hz; if (m.w && m.h) { d.w = m.w; d.h = m.h; } });
   } catch (e) {}
   return r;
 }

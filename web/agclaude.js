@@ -343,6 +343,9 @@ const AGC = (() => {
       ".agai-pill{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line,#2a2f37);color:var(--dim,#8b93a1);min-width:0;overflow-wrap:anywhere}.agai-pill.ok{color:#56d364;border-color:#2c5a36;background:rgba(86,211,100,.08)}.agai-pill.bad{color:#ff7b72;border-color:#6b2c28;background:rgba(255,123,114,.08)}.agai-pill.busy{color:var(--gold,#e3b341)}" +
       ".agai-side{border:1px solid var(--line,#2a2f37);border-radius:12px;padding:12px 14px;min-width:0}.agai-side h5{margin:10px 0 6px;color:var(--gold,#e3b341);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.agai-side h5:first-child{margin-top:0}" +
       ".agai-addr div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;font-size:12.5px;color:var(--dim,#8b93a1);padding:2px 0}.agai-addr div.on{color:var(--text,#ececee)}.agai-addr code{font-size:12px;overflow-wrap:anywhere}" +
+      // a phone at big text (320 px at 180%, 12-19): the test button shrinks and wraps, "Where it goes" stacks
+      ".agai-row .agai-test{flex:0 1 auto;max-width:100%;box-sizing:border-box}.agai-test>span{min-width:0}" +
+      "@container (max-width:300px){.agai-addr div{grid-template-columns:minmax(0,1fr);gap:0;padding:3px 0}}" +
       ".agai-warn{margin-top:8px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--gold,#e3b341) 60%,transparent);border-radius:10px;color:var(--gold,#e3b341);font-size:12.5px}";
     (document.head || document.documentElement).appendChild(st);
     document.documentElement.classList.toggle("ag-ai-off", aiOff()); document.documentElement.classList.toggle("ag-net-off", !P.net);
