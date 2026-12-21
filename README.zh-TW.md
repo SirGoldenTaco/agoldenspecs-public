@@ -1,4 +1,4 @@
-<!-- source-sha256: 84108ef2fc39f4706c315724fb541dc9a1af3478d0bc1a89ab56cf9437c68c47 -->
+<!-- source-sha256: fdfff362bddc5d57d8bb48b297525824fb17d0ad402e64d4a1ebc5d905de10bf -->
 > 本頁面為機器翻譯，可能有錯誤。以英文頁面為準：[README.md](README.md)
 
 # aGoldenSpecs
@@ -18,7 +18,7 @@
 
 ## 特別感謝
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y))：人類大腦、測試與點子
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley))：人類大腦、測試與點子
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto))：人類大腦、測試與點子
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil))：人類大腦、測試與點子
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo))：人類大腦、測試與點子

@@ -1,4 +1,4 @@
-<!-- source-sha256: 84108ef2fc39f4706c315724fb541dc9a1af3478d0bc1a89ab56cf9437c68c47 -->
+<!-- source-sha256: fdfff362bddc5d57d8bb48b297525824fb17d0ad402e64d4a1ebc5d905de10bf -->
 > このページは機械翻訳されており、誤りが含まれている可能性があります。英語のページが基準です: [README.md](README.md)
 
 # aGoldenSpecs
@@ -20,7 +20,7 @@
 
 ## スペシャルサンクス
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人間の脳、テストとアイデア
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人間の脳、テストとアイデア
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人間の脳、テストとアイデア
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人間の脳、テストとアイデア
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人間の脳、テストとアイデア
