@@ -25,6 +25,7 @@
 select.xin{width:auto;padding:8px 10px}
 .xrow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .xfit{margin:0;white-space:nowrap}
+.xrow2:has(#xShelf) .xin.grow{flex:1 0 min(210px,46%)}      /* the search keeps its words: what is left goes to a second line when it is tight */
 /* rows */
 .xr{display:grid;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #2a2e36;min-width:0;font-size:14px}
 .xr:last-child{border-bottom:0}

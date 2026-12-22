@@ -130,6 +130,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 
 /* computer look N (12-09): banner + "Right now" gauges + part cards on the left (scrolls inside), summary picture on the right */
+body.ag-set #specsMain{display:none!important}   /* Settings: no empty strip of the Specs screen under it */
 body.xsN #specsMain:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,32%);gap:14px;align-items:start}
 body.xsN #xsL{overflow:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px;min-height:0}
 body.xsN #xsR{display:flex;flex-direction:column;min-height:0}

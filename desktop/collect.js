@@ -226,7 +226,7 @@ async function collect() {
     hw: {
       cpu: cpu.brand ? { name: clean([cpu.manufacturer, cpu.brand].join(" ").replace(/^(Intel|AMD)\s+(Intel|AMD)\b/i, "$1")), socket: val(cpu.socket), cores: cpu.physicalCores || 0, threads: cpu.cores || 0 } : null,
       gpus: gpus.map((g) => ({ name: clean(g.model), vramMB: g.memoryTotal || g.vram || 0, driver: val(g.driverVersion), shared: g.shared })),
-      ram: { gb: Math.round(installed / GB), type: type, mts: clock, sticks: sticks.length, slots: board.memSlots || 0, maxGB: board.memMax ? Math.round(board.memMax / GB) : 0 },
+      ram: { gb: Math.round(installed / GB), form: sticks.length && sticks.every((m) => /SO-?DIMM/i.test(m.formFactor || "")) ? "SODIMM" : "", type: type, mts: clock, sticks: sticks.length, slots: board.memSlots || 0, maxGB: board.memMax ? Math.round(board.memMax / GB) : 0 },
       disks: (disks || []).filter((d) => d.size).map((d) => ({ name: val(d.name), type: d.type === "NVMe" || /nvme/i.test(d.interfaceType || "") ? "NVMe" : d.type === "SSD" ? "SSD" : d.type === "HD" ? "HDD" : val(d.type), gb: Math.round(d.size / 1e9), smart: val(d.smartStatus), iface: val(d.interfaceType) })),
       vols: (fs || []).filter((v) => v.size > 1e9).map((v) => ({ mount: v.mount, gb: Math.round(v.size / 1e9), freeGB: Math.round((v.available || v.size - v.used) / 1e9) })),
       displays: (gfx.displays || []).map((d) => ({ w: d.currentResX || d.resolutionX || 0, h: d.currentResY || d.resolutionY || 0, hz: d.currentRefreshRate || 0, main: !!d.main, builtin: !!d.builtin })),

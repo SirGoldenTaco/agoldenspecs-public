@@ -26,7 +26,11 @@
     return best;
   }
   const cpuOf = (n) => findIn(P.cpus, n), gpuOf = (n) => findIn(P.gpus, n);
+  /* (12-22) laptop parts: processors by their socket (Laptop, Handheld); graphics with no length are a laptop's, those with no watts are built into a processor */
   const desktopGpus = () => P.gpus.filter((g) => g[5] > 0);
+  const lapCpu = (c) => /Laptop|Handheld/.test(c[4]), inCpu = (g) => !g[5] && !g[3], lapGpu = (g) => !g[5] && !!g[3];
+  /* a laptop's card: Windows leaves "Laptop GPU" out of the older names (GeForce GTX 1650), so the laptop one is looked for first */
+  const lapGpuOf = (n) => { if (/laptop|max-q/i.test(n)) return gpuOf(n); const x = findIn(P.gpus, n + " Laptop GPU"); return x && lapGpu(x) ? x : gpuOf(n); };
 
   /* part scores, 0-100 */
   const S = {
@@ -61,9 +65,9 @@
     const wt = (pairs) => pick(pairs, (x) => x[1])[0];
     const out = [];
     for (let i = 0; i < 5000; i++) {
-      const c = pick(P.cpus, (x) => x[3]); const lap = /Laptop|Handheld/.test(c[4]);
+      const c = pick(P.cpus, (x) => x[3]); const lap = lapCpu(c);
       const ct = cT(c);
-      const g = lap ? pick(mob, (x) => x[2] * near(mT(x), ct)) : rnd() < 0.04 ? pick(mob.filter((x) => !/Laptop/.test(x[0])), (x) => x[2]) : pick(desk, (x) => x[2] * near(dT(x), ct));
+      const g = lap ? pick(mob, (x) => x[2] * near(mT(x), ct)) : rnd() < 0.04 ? pick(mob.filter(inCpu), (x) => x[2]) : pick(desk, (x) => x[2] * near(dT(x), ct));
       const ramGb = ct > 0.7 ? wt([[16, 20], [32, 60], [64, 18], [128, 2]]) : ct > 0.4 ? wt([[16, 50], [32, 40], [64, 10]]) : wt([[8, 25], [16, 60], [32, 15]]);
       const mts = c[7] === "DDR5" ? wt([[4800, 25], [5600, 25], [6000, 40], [6400, 10]]) : c[7] === "DDR3" ? 1600 : wt([[2666, 20], [3200, 60], [3600, 20]]);
       const d1 = { type: wt([["NVMe", 70], ["SSD", 22], ["HDD", 8]]), gb: wt([[500, 30], [1000, 45], [2000, 20], [4000, 5]]) };
@@ -99,14 +103,14 @@
     disks = disks.slice().sort((a, b) => S.drive(b) - S.drive(a));
     let disp = hw.displays && (hw.displays.find((d) => d.main) || hw.displays[0]);
     if (!disp) { const d = sec("display").items[0], m = /(\d+)\s*×\s*(\d+)/.exec(fld(d, "Resolution")); disp = m ? { w: +m[1], h: +m[2], hz: parseInt(fld(d, "Refresh rate"), 10) || 60 } : null; }
-    const c = cpuOf(cpuName), gx = gpuOf(gpuName), ty = typed();
-    return { name: "My PC", cpu: c ? c[0] : cpuName, gpu: gx ? gx[0] : gpuName, ram: { gb: ram.gb || 0, type: ram.type || (c ? c[7] : ""), mts: ram.mts || 0 }, slots: ram.slots || 0, maxGB: ram.maxGB || 0, sticks: ram.sticks || 0,
+    const c = cpuOf(cpuName), gx = hw.laptop ? lapGpuOf(gpuName) : gpuOf(gpuName), ty = typed();
+    return { name: "My PC", cpu: c ? c[0] : cpuName, gpu: gx ? gx[0] : gpuName, ram: { gb: ram.gb || 0, type: ram.type || (c ? c[7] : ""), mts: ram.mts || 0, form: ram.form === "SODIMM" ? "SODIMM" : "" }, slots: ram.slots || 0, maxGB: ram.maxGB || 0, sticks: ram.sticks || 0,
       d1: disks[0] ? { type: disks[0].type, gb: disks[0].gb } : null, d2: disks[1] ? { type: disks[1].type, gb: disks[1].gb } : null,
       disp: disp ? { w: disp.w, h: disp.h, hz: disp.hz || 60 } : null, psu: ty.psu || 0, caseMM: ty.caseMM || 0, cooler: ty.cooler || "", caseName: ty.caseName || "",
       board: (hw.board && hw.board.name) || (sec("board").items[0] || {}).name || "", socket: (c && c[4]) || (hw.cpu && hw.cpu.socket) || "", laptop: !!hw.laptop };
   }
   const clone = (b) => JSON.parse(JSON.stringify(b));
-  const ramTxt = (r) => r && r.gb ? r.gb + " GB " + (r.type || "") + (r.mts ? " " + r.mts : "") : "—";
+  const ramTxt = (r) => r && r.gb ? r.gb + " GB " + (r.type || "") + (r.mts ? " " + r.mts : "") + (r.form === "SODIMM" ? " SODIMM" : "") : "—";
   const drvTxt = (d) => d ? gb(d.gb) + " " + (d.type === "HDD" ? "hard disk" : d.type === "NVMe" ? "NVMe SSD" : "SATA SSD") : "none";
   const dispTxt = (s) => s && s.w ? s.w + " × " + s.h + " · " + s.hz + " Hz" : "—";
 
@@ -119,9 +123,10 @@
   const DT = ["", "NVMe", "SSD", "HDD"];
   async function toCode(b) {
     const o = [1]; const u16 = (n) => { n = Math.max(0, Math.min(65535, Math.round(n || 0))); o.push(n >> 8, n & 255); };
-    const part = (list, name) => { const i = list.findIndex((x) => x[0] === name); if (i >= 0 && i < 65535) return u16(i); u16(65535); const t = new TextEncoder().encode(String(name || "").slice(0, 60)); o.push(t.length, ...t); };
+    const part = (list, name) => { const i = list.findIndex((x) => x[0] === name); if (i >= 0 && i < 100) return u16(i); u16(65535);      // the first 100 by their place, newer ones by name: versions with a shorter list open the code too
+      const t = new TextEncoder().encode(String(name || "").slice(0, 60)); o.push(t.length, ...t); };
     part(P.cpus, b.cpu); part(P.gpus, b.gpu);
-    u16(b.ram.gb); o.push({ DDR3: 3, DDR4: 4, DDR5: 5 }[b.ram.type] || 0); u16(b.ram.mts);
+    u16(b.ram.gb); o.push(({ DDR3: 3, DDR4: 4, DDR5: 5 }[b.ram.type] || 0) + (b.ram.type && b.ram.form === "SODIMM" ? 10 : 0)); u16(b.ram.mts);      // +10: laptop memory (an older version opens the code without the kind)
     for (const d of [b.d1, b.d2]) { o.push(d ? Math.max(0, DT.indexOf(d.type)) : 0); u16(d ? d.gb / 10 : 0); }
     u16(b.disp ? b.disp.w : 0); u16(b.disp ? b.disp.h : 0); u16(b.disp ? b.disp.hz : 0); u16(b.psu);
     let sum = 0; for (const x of o) sum = (sum + x) & 255; o.push(sum);
@@ -134,11 +139,11 @@
     if (u[0] !== 1) throw new Error("bad");
     i = 1; const u8 = () => { if (i >= u.length) throw new Error("bad"); return u[i++]; }, u16 = () => (u8() << 8) | u8();
     const part = (list) => { const n = u16(); if (n !== 65535) { if (!list[n]) throw new Error("bad"); return list[n][0]; } const l = u8(); const t = u.slice(i, i + l); i += l; return new TextDecoder().decode(t); };
-    const cpu = part(P.cpus), gpu = part(P.gpus), gbv = u16(), ty = ["", "", "", "DDR3", "DDR4", "DDR5"][u8()] || "", mts = u16();
+    const cpu = part(P.cpus), gpu = part(P.gpus), gbv = u16(), tn = u8(), ty = ["", "", "", "DDR3", "DDR4", "DDR5"][tn % 10] || "", mts = u16();
     const ds = []; for (let k = 0; k < 2; k++) { const t = DT[u8()] || "", g = u16() * 10; ds.push(t ? { type: t, gb: g } : null); }
     const w = u16(), h = u16(), hz = u16(), psu = u16();
     if (u[i] !== sum) throw new Error("bad");
-    return { cpu, gpu, ram: { gb: gbv, type: ty, mts }, d1: ds[0], d2: ds[1], disp: w ? { w, h, hz } : null, psu };
+    return { cpu, gpu, ram: { gb: gbv, type: ty, mts, form: tn > 10 ? "SODIMM" : "" }, d1: ds[0], d2: ds[1], disp: w ? { w, h, hz } : null, psu };
   }
   const builds = () => store.get("builds", []);
   const setBuilds = (l) => store.set("builds", l);
@@ -189,19 +194,27 @@
   /* ================================================================== Build editor (E) */
   const KINDS = [["cpu", "Processor"], ["cooler", "Processor cooler"], ["gpu", "Graphics"], ["ram", "Memory"], ["d1", "Drive 1"], ["d2", "Drive 2"], ["board", "Motherboard"], ["disp", "Display"], ["psu", "Power supply"], ["case", "Case"]];
   let kind = "gpu", q = "", sortBy = "fast", onlyFits = false;
+  let shelf = "";      // which parts the lists show: "desk", "lap" or "all"; "" = what this device is
   const edited = (me) => { const e = store.get("edited", null); if (!e || !e.cpu) return clone(me); return e; };
   const setEdited = (b) => store.set("edited", b);
   const valOf = (b, k) => k === "cpu" ? b.cpu : k === "gpu" ? b.gpu : k === "ram" ? ramTxt(b.ram) : k === "d1" ? drvTxt(b.d1) : k === "d2" ? drvTxt(b.d2) : k === "disp" ? dispTxt(b.disp)
     : k === "psu" ? (b.psu ? b.psu + " W" : "not typed yet") : k === "case" ? (b.caseMM ? b.caseName ? b.caseName + " · " + b.caseMM + " mm" : b.caseMM + " mm" : "not typed yet") : k === "cooler" ? (b.cooler || "not typed yet") : k === "board" ? (b.board || "—") : "";
   const gainOf = (a, b, k) => { const sa = scores(a), sb = scores(b); const m = { cpu: "C", gpu: "G", ram: "M", d1: "D", d2: "D2", disp: "Sd" }[k]; if (!m || !sa[m]) return 0; return (sb[m] / sa[m] - 1) * 100; };
   function fitsCpu(c, me) { return !me.socket || c[4] === me.socket || /Laptop|Handheld/.test(me.socket) && c[4] === me.socket; }
+  const shelfOf = (me) => shelf || (me.laptop ? "lap" : "desk");
   function options(k, me, b) {
-    if (k === "cpu") return P.cpus.filter((c) => !/Laptop|Handheld/.test(c[4]) || /Laptop|Handheld/.test(me.socket)).map((c) => ({ name: c[0], score: 0.6 * c[1] + 0.4 * c[2], fits: fitsCpu(c, me) ? "fits" : "needs " + c[4], ok: fitsCpu(c, me), pick: () => { b.cpu = c[0]; if (c[7] && b.ram && b.ram.type !== c[7]) b.ram = { gb: b.ram.gb, type: c[7], mts: c[7] === "DDR5" ? 6000 : c[7] === "DDR4" ? 3200 : 1600 }; }, common: c[3] }));
-    if (k === "gpu") return (me.laptop ? P.gpus : desktopGpus()).map((g) => { const len = g[5], psuNeed = g[4]; const room = b.caseMM && len && len > b.caseMM;
+    const sh = shelfOf(me), on = (lap) => sh === "all" || lap === (sh === "lap");
+    if (k === "cpu") return P.cpus.filter((c) => on(lapCpu(c)) || c[0] === me.cpu).map((c) => ({ name: c[0], score: 0.6 * c[1] + 0.4 * c[2], fits: c[0] === me.cpu ? "fits" : lapCpu(c) ? "laptop only" : me.laptop ? "desktop only" : fitsCpu(c, me) ? "fits" : "needs " + c[4], ok: c[0] === me.cpu || !lapCpu(c) && !me.laptop && fitsCpu(c, me), pick: () => { b.cpu = c[0]; const lap = lapCpu(c); if (c[7] && b.ram && (b.ram.type !== c[7] || lap !== (b.ram.form === "SODIMM"))) b.ram = { gb: b.ram.gb, type: c[7], mts: c[7] === "DDR5" ? (lap ? 5600 : 6000) : c[7] === "DDR4" ? 3200 : 1600, form: lap ? "SODIMM" : "" }; }, common: c[3] }));
+    if (k === "gpu") return P.gpus.filter((g) => on(!g[5]) || g[0] === me.gpu).map((g) => {
+      const only = g[0] === me.gpu ? "" : inCpu(g) ? "built into the processor" : lapGpu(g) ? "laptop only" : me.laptop ? "desktop only" : "";
+      if (only) return { name: g[0], score: S.gpu(g[0]), fits: only, ok: false, pick: () => { b.gpu = g[0]; }, common: g[2] }; const len = g[5], psuNeed = g[4]; const room = b.caseMM && len && len > b.caseMM;
       const pw = b.psu && psuNeed && psuNeed > b.psu; return { name: g[0], score: S.gpu(g[0]), fits: room ? "too long" : pw ? "needs " + psuNeed + " W" : "fits", ok: !room && !pw, pick: () => { b.gpu = g[0]; }, common: g[2] }; });
-    if (k === "ram") { const ty = (cpuOf(b.cpu) || [])[7] || b.ram.type || "DDR5"; const sp = ty === "DDR5" ? [4800, 5600, 6000, 6400, 7200, 8000] : ty === "DDR4" ? [2666, 3200, 3600, 4000] : [1333, 1600, 1866];
-      const out = []; for (const g of [8, 16, 32, 48, 64, 96, 128, 192]) for (const m of sp) { const r = { gb: g, type: ty, mts: m }; const big = me.maxGB && g > me.maxGB;
-        out.push({ name: g + " GB " + ty + " " + m, score: S.ram(r), fits: big ? "over the board's " + me.maxGB + " GB" : "fits", ok: !big, pick: () => { b.ram = r; }, common: g === 32 ? 3 : g === 16 ? 2 : 1 }); } return out; }
+    if (k === "ram") { const ty = (cpuOf(b.cpu) || [])[7] || b.ram.type || "DDR5", out = [];
+      const DESK = { DDR5: [4800, 5600, 6000, 6400, 7200, 8000], DDR4: [2666, 3200, 3600, 4000], DDR3: [1333, 1600, 1866] }, LAP = { DDR5: [4800, 5200, 5600, 6400], DDR4: [2133, 2400, 2666, 3200], DDR3: [1333, 1600] };
+      const sets = (sh !== "lap" ? [["", DESK[ty] || DESK.DDR5, [8, 16, 32, 48, 64, 96, 128, 192]]] : []).concat(sh !== "desk" ? [["SODIMM", LAP[ty] || LAP.DDR5, [4, 8, 12, 16, 24, 32, 48, 64, 96, 128]]] : []);
+      for (const [form, sp, sizes] of sets) for (const g of sizes) for (const m of sp) { const r = { gb: g, type: ty, mts: m, form }; const big = me.maxGB && g > me.maxGB;
+        const other = !!form !== !!me.laptop;
+        out.push({ name: ramTxt(r), score: S.ram(r), fits: other ? (form ? "laptop only" : "desktop only") : big ? "over the board's " + me.maxGB + " GB" : "fits", ok: !big && !other, pick: () => { b.ram = r; }, common: g === 32 ? 3 : g === 16 ? 2 : 1 }); } return out; }
     if (k === "d1" || k === "d2") { const out = k === "d2" ? [{ name: "No second drive", score: 0, fits: "fits", ok: true, pick: () => { b.d2 = null; }, common: 0 }] : [];
       for (const t of ["NVMe", "SSD", "HDD"]) for (const g of [500, 1000, 2000, 4000, 8000]) { const d = { type: t, gb: g }; out.push({ name: drvTxt(d), score: S.drive(d), fits: "fits", ok: true, pick: () => { b[k] = d; }, common: t === "NVMe" ? 3 : 1 }); } return out; }
     if (k === "disp") { const L = [[1920, 1080, [60, 144, 165, 240, 360]], [2560, 1440, [60, 144, 165, 240, 360]], [3440, 1440, [100, 144, 175, 240]], [3840, 2160, [60, 144, 160, 240]], [5120, 1440, [240]], [5120, 2160, [165]]];
@@ -212,7 +225,9 @@
   function checksFor(me, b) {
     const out = [], c = cpuOf(b.cpu), g = gpuOf(b.gpu), mine = cpuOf(me.cpu);
     if (me.laptop && (b.cpu !== me.cpu || b.gpu !== me.gpu)) out.push(["bad", "A laptop's processor and graphics can't be changed", "This shows what a PC with them would do."]);
-    if (c && me.socket && c[4] !== me.socket && b.cpu !== me.cpu) out.push(["bad", "The processor needs another motherboard", b.cpu + " uses " + c[4] + ", your board is " + me.socket + "." + (c[7] !== me.ram.type ? " New " + c[7] + " memory too." : "")]);
+    if (!me.laptop && (c && lapCpu(c) || g && lapGpu(g))) out.push(["bad", "This is a laptop part", "It is soldered into a laptop and can't be put in a desktop PC. This shows how it compares."]);
+    if (c && lapCpu(c) !== !!me.laptop || c && lapCpu(c)) { /* said above: no board to compare */ }
+    else if (c && me.socket && c[4] !== me.socket && b.cpu !== me.cpu) out.push(["bad", "The processor needs another motherboard", b.cpu + " uses " + c[4] + ", your board is " + me.socket + "." + (c[7] !== me.ram.type ? " New " + c[7] + " memory too." : "")]);
     else if (c && b.cpu !== me.cpu) out.push(["ok", "The processor fits your board", "Same " + c[4] + " socket. A BIOS update may be needed first."]);
     if (c && b.ram.type && c[7] && b.ram.type !== c[7]) out.push(["bad", "Wrong kind of memory", b.cpu + " takes " + c[7] + "."]);
     if (me.maxGB && b.ram.gb > me.maxGB) out.push(["bad", "More memory than the board takes", "Your board takes up to " + me.maxGB + " GB."]);
@@ -247,6 +262,7 @@
         (kind === "psu" ? '<div class="xrow2"><span class="dim">What your PC has now:</span><input id="xPsu" class="xin" type="number" min="200" max="3000" step="50" placeholder="Watts, e.g. 750" value="' + (typed().psu || "") + '"><button type="button" class="ghost small" id="xPsuSave">Save</button></div>' : "") +
         '<div class="xrow2"><input id="xQ" class="xin grow" type="search" placeholder="Search ' + list.length + ' ' + (kind === "cpu" ? "processors" : kind === "gpu" ? "graphics cards" : "choices") + '" value="' + E(q) + '">' +
         '<select id="xSort" class="xin"><option value="fast">Fastest first</option><option value="slow">Slowest first</option><option value="common">Most common first</option><option value="az">A to Z</option></select>' +
+        (["cpu", "gpu", "ram"].includes(kind) ? '<select id="xShelf" class="xin"><option value="desk">Desktop parts</option><option value="lap">Laptop parts</option><option value="all">Desktop and laptop</option></select>' : "") +
         '<label class="toggle xfit"><input type="checkbox" id="xFits"' + (onlyFits ? " checked" : "") + "> Only what fits</label></div>" +
         '<div class="xr h xcat"><span>' + E(kn) + "</span><span>Score</span><span>Vs yours</span><span>Fits</span></div><div class=\"xscroll\">" +
         list.map((o, i) => '<button type="button" class="xr xcat xpick' + (o.name === curV ? " on" : "") + (o.name === mineV ? " me" : "") + '" data-i="' + opts.indexOf(o) + '"><b>' + E(o.name) + (o.name === mineV ? ' <small class="dim">· yours</small>' : "") + "</b>" + bar(o.score) + (baseScore ? chip((o.score / baseScore - 1) * 100) : "<span></span>") + '<small class="' + (o.ok ? "" : "bad") + '">' + E(o.fits) + "</small></button>").join("") +
@@ -269,6 +285,7 @@
     for (const x of p.querySelectorAll(".xsv button")) x.onclick = () => { kind = x.dataset.k; q = ""; draw("edit"); };
     const qi = p.querySelector("#xQ"); if (qi) { qi.oninput = () => { q = qi.value; const pos = qi.selectionStart; draw("edit"); const n = panes.edit.querySelector("#xQ"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
     const so = p.querySelector("#xSort"); if (so) { so.value = sortBy; so.onchange = () => { sortBy = so.value; draw("edit"); }; }
+    const sf = p.querySelector("#xShelf"); if (sf) { sf.value = shelfOf(me); sf.onchange = () => { shelf = sf.value; draw("edit"); }; }
     const fi = p.querySelector("#xFits"); if (fi) fi.onchange = () => { onlyFits = fi.checked; draw("edit"); };
     for (const x of p.querySelectorAll(".xpick")) x.onclick = () => { opts[+x.dataset.i].pick(); setEdited(b); draw("edit"); };
     const saveTyped = (patch) => { store.set("typed", Object.assign(typed(), patch)); const e = store.get("edited", null); if (e) { Object.assign(e, patch); setEdited(e); } draw("edit"); };
@@ -455,7 +472,7 @@
     const line = (re) => { const m = String(txt || "").split("\n").find((l) => re.test(l)); return m ? m.replace(/^[^:]*:\s*/, "") : ""; };
     const cl = line(/^\s*(processor|cpu)\s*:/i), gl = line(/^\s*(graphics|video|gpu|video card)\s*:/i), ml = line(/^\s*(memory|ram)\s*:/i);
     const hits = (list, t, cut) => { if (!t) return []; const have = new Set(nk(t, true).split(" ")); return list.filter((x) => { if (cut && cut(x)) return false; const k = nk(x[0], true).split(" ").filter(Boolean); return k.length && k.every((w) => have.has(w)); }); };
-    const cpus = hits(P.cpus, cl), gpus = hits(P.gpus, gl, (x) => !x[5] && !/Laptop/.test(x[0]));
+    const cpus = hits(P.cpus, cl), gpus = hits(P.gpus, gl, inCpu);
     const memGB = (/(\d+)\s*GB/i.exec(ml) || [])[1];
     return { c: cpus.length ? Math.min(...cpus.map((x) => x[1])) : null, g: gpus.length ? Math.min(...gpus.map((x) => x[1])) : null, ram: memGB ? +memGB : null, cpuTxt: cl, gpuTxt: gl, memTxt: ml };
   }

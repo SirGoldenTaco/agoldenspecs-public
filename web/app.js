@@ -725,7 +725,7 @@ start();
     timer = setTimeout(poll, 3000);
   }
   function fit() {
-    const lock = document.body.classList.contains("xsN") && main.offsetParent !== null;   // only the Specs tab: the others scroll as before
+    const lock = document.body.classList.contains("xsN") && !document.body.classList.contains("ag-set") && main.offsetParent !== null;   // only the Specs tab: the others and Settings scroll (12-22: Settings leaves the Specs part in the page under it, so it was locked too)
     document.documentElement.classList.toggle("xsNlock", lock); if (lock && scrollY) scrollTo(0, 0);
     if (!document.body.classList.contains("xsN")) { L.style.height = ""; R.style.height = ""; R.style.marginTop = ""; return; }
     const hb = document.getElementById("ag-hb");                 // the "More aGolden apps" bar at the bottom, when it's on
