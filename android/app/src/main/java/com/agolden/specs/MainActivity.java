@@ -65,6 +65,7 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Object() {
             @android.webkit.JavascriptInterface public void theme(String s) { runOnUiThread(() -> agBars(s)); }
         }, "agAndroid");
+        web.setWebChromeClient(new android.webkit.WebChromeClient() { @Override public boolean onConsoleMessage(android.webkit.ConsoleMessage m) {  return super.onConsoleMessage(m); } });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {

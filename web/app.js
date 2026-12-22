@@ -301,7 +301,8 @@ let colsNow = 0;
 function layoutReport(again) {
   const box = $("report"); if (!box) return;
   const cards = [...box.querySelectorAll(":scope > .spec, :scope > .mcol > .spec")];
-  const wide = matchMedia("(min-width:1000px)").matches && cards.length > 1 && level !== 0;
+  const tab = NATIVE.kind === "a" && box.clientWidth >= 560;     // a phone held sideways or a tablet: two even columns too (owner 12-19, pick B)
+  const wide = (matchMedia("(min-width:1000px)").matches || tab) && cards.length > 1 && level !== 0;
   const n = !wide ? 0 : box.clientWidth >= 1500 ? 3 : 2;
   if (again && n === colsNow) return;
   colsNow = n; box.classList.toggle("mas", n > 0);
@@ -316,6 +317,9 @@ function layoutReport(again) {
   cols[0].style.flex = ""; put.forEach((list, k) => list.sort((p, q) => p.i - q.i).forEach((x) => cols[k].appendChild(x.c)));
 }
 { let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => layoutReport(true), 120); }); }
+/* a small phone at big text (phone + tablet round, owner 12-19, pick B): text size zooms the page, so its own width is read */
+function spFit() { if (NATIVE.kind === "e") return; document.body.classList.toggle("spN", innerWidth / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) < 330); }
+spFit(); addEventListener("resize", spFit); setTimeout(spFit, 500);
 
 /* ---------------------------------------------------------------- TXT */
 function makeTxt() {
