@@ -10,7 +10,7 @@ Free and open source. The downloads are built from the code in this repository b
 
 15 languages: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
 Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. French is written by hand; the others were translated with AI
-models (a local one, and Claude for the lines new in 2.0) and then checked: a few lines may read a little stiffly.
+models (a local one, and Claude for the lines new since 2.0) and then checked: a few lines may read a little stiffly.
 Corrections welcome (open an issue).
 
 The app opens in your device's language when it has it, in English otherwise. **Settings → Language** changes it any
@@ -29,7 +29,7 @@ time: a menu you can fold, with a search box, each language written in its own n
 <table>
 <tr><td align="center" valign="top"><a href="docs/screenshots/specs-specs-dark.png"><img src="docs/screenshots/specs-specs-dark.png" width="420" alt="The Specs screen"></a><br><b>The Specs screen</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-build-dark.png"><img src="docs/screenshots/specs-build-dark.png" width="420" alt="Build editor"></a><br><b>Build editor</b></td></tr>
 <tr><td align="center" valign="top"><a href="docs/screenshots/specs-specs-light.png"><img src="docs/screenshots/specs-specs-light.png" width="420" alt="Highly detailed (light)"></a><br><b>Highly detailed (light)</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-settings-dark.png"><img src="docs/screenshots/specs-settings-dark.png" width="420" alt="Settings"></a><br><b>Settings</b></td></tr>
-<tr><td align="center" valign="top" colspan="2"><a href="docs/screenshots/specs-phone-amoled.png"><img src="docs/screenshots/specs-phone-amoled.png" width="220" alt="Phone look (AMOLED)"></a><br><b>Phone look (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/specs-speed-dark.png"><img src="docs/screenshots/specs-speed-dark.png" width="420" alt="Speed test"></a><br><b>Speed test</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-phone-amoled.png"><img src="docs/screenshots/specs-phone-amoled.png" width="220" alt="Phone look (AMOLED)"></a><br><b>Phone look (AMOLED)</b></td></tr>
 </table>
 
 <sub>The screenshots show the app's own screens with a made-up PC and a made-up phone (real part names, nobody's device): nothing in them was read from a real computer. The phone picture is the same page at phone size.</sub>
@@ -49,6 +49,7 @@ The first time you open it (and once after an update), a short **Start setup** g
   - **Ranking:** where your PC stands among 5,000 typical PCs, with search and filters, your weakest part and where a swap would put you. The typical PCs are made up from how common each part is (Steam Hardware Survey shares, kept inside the app): they are not real people's PCs.
   - **Checks:** warnings (drives getting full, drive health, memory below its rated speed or a single stick, an old BIOS, hard disks, battery wear), **What it can still take** (memory slots, drives, screens, USB, power), **Changed since** an earlier scan (one scan a day is kept, the newest 30) and **Can it run this game?** (see *What it sends over the internet*).
   - The scores come from a parts list inside the app (`web/parts.js`); **Fetch again** gets the newest copy of that file from this repository.
+- **Speed test (its own tab, on phones and tablets too):** ping, download and upload of this connection, what it's good for (video calls, 4K films, online games, how long a 100 GB game takes), your earlier tests as a list or a chart, and a picture or a text to share. It runs only when you press **Start test** and needs Internet on (off at first); while it's off, the button opens that setting instead.
 - **Save as JPEG + TXT:** `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Windows) or `~/aGolden/aGoldenSpecs/Files` (Linux), or the folder you pick (see *Where it keeps things*); `Documents/aGoldenApps/aGoldenSpecs` on Android: a picture of all the hardware and the same list as text.
 - **Quick summary picture:** one image to share. On a wide window it sits beside the report, exactly as it will be saved, with **Save picture** and **Copy picture** (copies it to the clipboard, only when you press it). Above it the four levels are four small pictures: press one to pick the level. On a narrow window the **Quick summary picture** button saves it. It follows the level you pick and holds what the report holds at that level: Minimal shows the six main parts with every item by name only; the other levels show every part and every item (each drive, each screen) with its own facts. Nothing is cut or summed up, so the picture grows with the level. The level is written at the bottom of the picture.
 - **Safe to share:** the device's own name (for example "Alex's PC") is never shown or saved: the maker and model are shown instead. The names of Bluetooth devices are left out of the page, the saved files, their file names and the summary picture until you press **Show personal info** on the Specs screen or turn on **Settings → Privacy → Show personal info (Bluetooth device names)**, off at first.
@@ -93,7 +94,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 ## Where it keeps things
 
 - **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenSpecs`:
-  `Settings` (its settings, window position, your keys if you add any, your saved builds and the parts you typed in, one scan a day for Checks (the newest 30, parts only), the games you checked, and the parts list if you press *Fetch again*, and `logs` with its own errors), `Files` (the reports you save, unless you pick another folder), `Backups` (only if you use Backup) and, if the app needs a helper program, `bin` (checked against its
+  `Settings` (its settings, window position, your keys if you add any, your saved builds and the parts you typed in, one scan a day for Checks (the newest 30, parts only), the games you checked, your speed tests (the newest 100), and the parts list if you press *Fetch again*, and `logs` with its own errors), `Files` (the reports you save, unless you pick another folder), `Backups` (only if you use Backup) and, if the app needs a helper program, `bin` (checked against its
   SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
   on a shared PC has its own.
 - **Linux:** the same, in `~/aGolden/aGoldenSpecs`.
@@ -117,7 +118,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 | **Reads** | Hardware and Windows information, through the open-source `systeminformation` library (which asks Windows itself, for example with WMI). Nothing is changed. While the Specs screen shows **Right now**, the processor, memory and system-drive load every 3 seconds. |
 | **Runs** | Only for **Right now**'s graphics gauge, and only if an NVIDIA card is there: `nvidia-smi` (NVIDIA's own tool, installed with its driver) every 3 seconds while that screen is open, to read how busy the card is. No window, nothing is changed; without it the gauge says it isn't known. |
 | **Notes from aGoldenHub** | While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online. |
-| **Writes** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (the reports you save) and `C:\Users\<you>\aGolden\aGoldenSpecs\Settings` (settings, window position, your keys if you add any, encrypted, saved builds, typed parts, one scan a day for Checks, checked games). Only with Backup on: its copies in `C:\Users\<you>\aGolden\aGoldenSpecs\Backups` and in the folder or USB key you pick. |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (the reports you save) and `C:\Users\<you>\aGolden\aGoldenSpecs\Settings` (settings, window position, your keys if you add any, encrypted, saved builds, typed parts, one scan a day for Checks, checked games, speed tests). Only with Backup on: its copies in `C:\Users\<you>\aGolden\aGoldenSpecs\Backups` and in the folder or USB key you pick. |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -125,7 +126,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 | | |
 |---|---|
 | **Reads** | Hardware and system information, through the open-source `systeminformation` library (which reads Linux's own files and tools, such as `/proc`, `/sys` and `lsblk`). Nothing is changed. A few details (memory modules, motherboard and BIOS) are only readable by the system administrator, so they may be missing; the app never asks for administrator rights. **Right now** reads the load every 3 seconds while it shows, and runs `nvidia-smi` for the graphics gauge if an NVIDIA card has it (as on Windows). |
-| **Writes** | `~/aGolden/aGoldenSpecs/Settings` (settings, window position, your keys if you add any, encrypted, saved builds, typed parts, one scan a day for Checks, checked games), and `~/aGolden/aGoldenSpecs/Files` (the reports you save). Only with Backup on: its copies in `~/aGolden/aGoldenSpecs/Backups` and in the folder or USB key you pick. While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/aGolden/aGoldenSpecs/Settings` (settings, window position, your keys if you add any, encrypted, saved builds, typed parts, one scan a day for Checks, checked games, speed tests), and `~/aGolden/aGoldenSpecs/Files` (the reports you save). Only with Backup on: its copies in `~/aGolden/aGoldenSpecs/Backups` and in the folder or USB key you pick. While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -139,7 +140,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 
 ## What it sends over the internet
 
-**By itself:** nothing. **Internet** (Settings → AI/Internet) starts off: until you turn it on, *Fetch again*, *Can it run this game?*, WebDAV backups and the online AI choices don't go online. Updates have their own switches: it only checks for updates when you press *Check for updates* (Windows and Linux; or pull down on Android), or each time it opens if you turn on *Check for updates when the app opens*. It never installs by itself: you press Update, unless you turn on *Install right away when I press Check for updates* (then a check you start installs what it finds).
+**By itself:** nothing. **Internet** (Settings → AI/Internet) starts off: until you turn it on, *Fetch again*, *Can it run this game?*, *Speed test*, WebDAV backups and the online AI choices don't go online. Updates have their own switches: it only checks for updates when you press *Check for updates* (Windows and Linux; or pull down on Android), or each time it opens if you turn on *Check for updates when the app opens*. It never installs by itself: you press Update, unless you turn on *Install right away when I press Check for updates* (then a check you start installs what it finds).
 
 - **On Windows,** the built-in spell checker is off, so no spelling dictionary is downloaded when the app opens.
 
@@ -149,6 +150,7 @@ Everything else happens only when you use the feature:
 - **✨ Explain it (optional, AI starts at Off):** the report as text (no serial numbers or MAC addresses) to the AI you picked: `api.anthropic.com` (Claude, your key), `openrouter.ai` (OpenRouter, your key), the address you typed (Other service, your key) or `127.0.0.1:11434` (Ollama on this computer: nothing leaves it).
 - **Fetch again (Build editor, Compare, Ranking; Internet on):** downloads the newest parts list, `web/parts.js` of this repository, from `raw.githubusercontent.com`. Nothing about your PC is sent.
 - **Can it run this game? (Checks; Internet on):** when you press **Check**, the name you typed goes to the Steam store's search (`store.steampowered.com`), then that game's requirements are read from the store's details for it. Nothing about your PC is sent: the comparison is made in the app.
+- **Speed test (Internet on):** when you press **Start test**, the app downloads and uploads test data without meaning, with Cloudflare's speed test servers (`speed.cloudflare.com`): up to 40 MB (Small), 260 MB (Normal) or 650 MB (Long). Cloudflare sees your internet address, like any site you open; the app adds nothing about your device. It never reads, keeps or shares your address, your provider or where you are. **Stop** ends it at once.
 - **Backup to WebDAV / Nextcloud (optional, off):** each copy goes to the address you typed, with your user name and password, only while Internet is on.
 - **Search ↗:** opens `duckduckgo.com` or the part maker's website in your browser, only when you click it.
 
@@ -207,7 +209,7 @@ The **Quit …?** question (shown when **Ask before quitting** is on) has a **Do
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete its settings, your keys, saved builds, kept scans and its error log. **Files you saved stay** unless you tick the box below, and so do Backup's copies (`Backups`, and the places you picked): delete them yourself if you want them gone.
+> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete its settings, your keys, saved builds, speed tests, kept scans and its error log. **Files you saved stay** unless you tick the box below, and so do Backup's copies (`Backups`, and the places you picked): delete them yourself if you want them gone.
 
 **From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app
 asks once more and shows exactly what goes and what stays; nothing happens unless you say Yes.

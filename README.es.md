@@ -1,4 +1,4 @@
-<!-- source-sha256: 81666ac75631394ede7c1a46cad5dc19deb9766a777798ba5dbedac83e6eb88b -->
+<!-- source-sha256: f2a59c13db211bff42b1210a09f0c1632e0e8289fdd318adef05fbbaba885021 -->
 > Esta página se tradujo automáticamente y puede contener errores. La página en inglés es la referencia: [README.md](README.md).
 
 # aGoldenSpecs
@@ -13,7 +13,7 @@ Libre y de código abierto. Las descargas se generan a partir del código de est
 
 15 idiomas: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
 Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. El francés está escrito a mano; los demás fueron traducidos con modelos
-de IA (uno local, y Claude para las líneas nuevas en 2.0) y luego revisados: algunas líneas pueden leerse un poco rígidas.
+de IA (uno local, y Claude para las líneas nuevas desde la 2.0) y luego revisados: algunas líneas pueden leerse un poco rígidas.
 Se aceptan correcciones (abrir un issue).
 
 La app se abre en el idioma de tu dispositivo si lo tiene, en inglés en caso contrario. **Ajustes → Language** lo cambia en cualquier
@@ -32,7 +32,7 @@ momento: un menú que puedes plegar, con una caja de búsqueda, cada idioma escr
 <table>
 <tr><td align="center" valign="top"><a href="docs/screenshots/specs-specs-dark.png"><img src="docs/screenshots/specs-specs-dark.png" width="420" alt="La pantalla de Especificaciones"></a><br><b>La pantalla de Especificaciones</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-build-dark.png"><img src="docs/screenshots/specs-build-dark.png" width="420" alt="Editor de Compilación"></a><br><b>Editor de Compilación</b></td></tr>
 <tr><td align="center" valign="top"><a href="docs/screenshots/specs-specs-light.png"><img src="docs/screenshots/specs-specs-light.png" width="420" alt="Altamente detallado (ligero)"></a><br><b>Altamente detallado (ligero)</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-settings-dark.png"><img src="docs/screenshots/specs-settings-dark.png" width="420" alt="Ajustes"></a><br><b>Ajustes</b></td></tr>
-<tr><td align="center" valign="top" colspan="2"><a href="docs/screenshots/specs-phone-amoled.png"><img src="docs/screenshots/specs-phone-amoled.png" width="220" alt="Apariencia de teléfono (AMOLED)"></a><br><b>Apariencia de teléfono (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/specs-speed-dark.png"><img src="docs/screenshots/specs-speed-dark.png" width="420" alt="Prueba de velocidad"></a><br><b>Prueba de velocidad</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-phone-amoled.png"><img src="docs/screenshots/specs-phone-amoled.png" width="220" alt="Apariencia de teléfono (AMOLED)"></a><br><b>Apariencia de teléfono (AMOLED)</b></td></tr>
 </table>
 
 <sub>Las capturas de pantalla muestran las propias pantallas de la aplicación con un PC ficticio y un teléfono ficticio (nombres de componentes reales, dispositivo de nadie): nada en ellas fue leído de un ordenador real. La imagen del teléfono es la misma página en tamaño de teléfono.</sub>
@@ -52,6 +52,7 @@ La primera vez que lo abras (y una vez después de una actualización), una brev
   - **Clasificación:** dónde se sitúa tu PC entre 5.000 PCs típicos, con búsqueda y filtros, tu componente más débil y dónde te situaría un cambio. Los PCs típicos se componen según qué tan común es cada componente (participaciones del Steam Hardware Survey, guardadas dentro de la app): no son PCs de personas reales.
   - **Comprobaciones:** advertencias (discos llenándose, salud del disco, memoria por debajo de su velocidad nominal o un solo módulo, BIOS antigua, discos duros, desgaste de la batería), **Lo que aún puede soportar** (ranuras de memoria, discos, pantallas, USB, energía), **Cambios desde** un escaneo anterior (se guarda un escaneo al día, los 30 más recientes) y **¿Puede ejecutar este juego?** (ver *Lo que envía por internet*).
   - Las puntuaciones provienen de una lista de componentes dentro de la app (`web/parts.js`); **Obtener de nuevo** obtiene la copia más reciente de ese archivo de este repositorio.
+- **Prueba de velocidad (su propia pestaña, también en teléfonos y tabletas):** el ping, la descarga y la subida de esta conexión, para qué sirve (videollamadas, películas en 4K, juegos en línea, cuánto tarda un juego de 100 GB), tus pruebas anteriores como lista o gráfico, y una imagen o un texto para compartir. Solo empieza cuando pulsas **Iniciar prueba** y necesita Internet activado (desactivado al principio); mientras está desactivado, el botón abre ese ajuste.
 - **Guardar como JPEG + TXT:** `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (Windows) o `~/aGolden/aGoldenSpecs/Files` (Linux), o la carpeta que elijas (ver *Dónde guarda las cosas*); `Documents/aGoldenApps/aGoldenSpecs` en Android: una imagen de todo el hardware y la misma lista como texto.
 - **Imagen de resumen rápido:** una imagen para compartir. En una ventana ancha se sitúa junto al informe, exactamente como se guardará, con **Guardar imagen** y **Copiar imagen** (la copia al portapapeles, solo cuando la presionas). Sobre ella, los cuatro niveles son cuatro imágenes pequeñas: presiona una para elegir el nivel. En una ventana estrecha, el botón **Imagen de resumen rápido** la guarda. Sigue el nivel que elijas y contiene lo que el informe contiene en ese nivel: Mínimo muestra los seis componentes principales con cada elemento solo por nombre; los otros niveles muestran cada componente y cada elemento (cada disco, cada pantalla) con sus propios datos. Nada se corta ni se resume, por lo que la imagen crece con el nivel. El nivel se escribe en la parte inferior de la imagen.
 - **Seguro para compartir:** el nombre propio del dispositivo (por ejemplo, "PC de Alex") nunca se muestra ni se guarda: en su lugar se muestran el fabricante y el modelo. Los nombres de los dispositivos Bluetooth quedan fuera de la página, los archivos guardados, sus nombres de archivo y la imagen de resumen hasta que pulsas **Mostrar información personal** en la pantalla **Especificaciones** o activas **Ajustes → Privacidad → Mostrar información personal (nombres de dispositivos Bluetooth)**, apagado al principio.
@@ -96,7 +97,7 @@ su propia carpeta (ver [Dónde guarda las cosas](#where-it-keeps-things)), nunca
 ## Dónde guarda las cosas
 
 - **Windows:** todo lo que la app guarda está en una carpeta de tu propia cuenta de Windows, `C:\Users\<you>\aGolden\aGoldenSpecs`:
-  `Settings` (sus ajustes, la posición de la ventana, tus claves si añades alguna, tus builds guardados y las partes que escribiste, un escaneo al día para Checks (los 30 más recientes, solo partes), los juegos que verificaste, y la lista de partes si pulsas *Fetch again*, y `logs` con sus propios errores), `Files` (los informes que guardas, a menos que elijas otra carpeta), `Backups` (solo si usas Backup) y, si la app necesita un programa auxiliar, `bin` (verificado contra su
+  `Settings` (sus ajustes, la posición de la ventana, tus claves si añades alguna, tus builds guardados y las partes que escribiste, un escaneo al día para Checks (los 30 más recientes, solo partes), los juegos que verificaste, tus pruebas de velocidad (las 100 más recientes), y la lista de partes si pulsas *Fetch again*, y `logs` con sus propios errores), `Files` (los informes que guardas, a menos que elijas otra carpeta), `Backups` (solo si usas Backup) y, si la app necesita un programa auxiliar, `bin` (verificado contra su
   SHA-256 antes de cada inicio; nada se ejecuta desde una carpeta temporal). Solo tu cuenta puede abrirla, por lo que cada cuenta
   en un PC compartido tiene la suya.
 - **Linux:** lo mismo, en `~/aGolden/aGoldenSpecs`.
@@ -120,7 +121,7 @@ su propia carpeta (ver [Dónde guarda las cosas](#where-it-keeps-things)), nunca
 | **Reads** | Información del hardware y de Windows, a través de la biblioteca de código abierto `systeminformation` (que consulta directamente a Windows, por ejemplo mediante WMI). No se modifica nada. Mientras la pantalla Especificaciones muestra **Right now**, la carga del procesador, la memoria y la unidad del sistema se actualizan cada 3 segundos. |
 | **Runs** | Solo para el indicador de gráficos de **Right now**, y solo si hay una tarjeta NVIDIA: `nvidia-smi` (la herramienta propia de NVIDIA, instalada con su controlador) cada 3 segundos mientras esa pantalla está abierta, para leer qué tan ocupada está la tarjeta. Sin ventana, no se modifica nada; sin ella, el indicador indica que no se conoce. |
 | **Notes from aGoldenHub** | Mientras la aplicación se ejecuta, busca aproximadamente dos veces por segundo dos pequeños archivos de notas en su propia carpeta `Ajustes`: `quit.txt`, dejado por [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de actualizar, desinstalar o cerrar la aplicación, o por una segunda copia de esta aplicación cuando eliges su **Force close** (la copia abierta luego se cierra de la forma normal), y `raise.txt`, dejado por aGoldenHub cuando haces clic en la aplicación allí mientras ya está abierta (pasa al frente). La aplicación elimina la nota y no lee nada de ella; también elimina una nota residual al iniciar. Nada se envía a internet. |
-| **Writes** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (los informes que guardas) y `C:\Users\<you>\aGolden\aGoldenSpecs\Ajustes` (ajustes, posición de la ventana, tus claves si agregas algunas, cifradas, compilaciones guardadas, partes escritas, un escaneo al día para Checks, juegos verificados). Solo con Backup activado: sus copias en `C:\Users\<you>\aGolden\aGoldenSpecs\Backups` y en la carpeta o unidad USB que elijas. |
+| **Writes** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files` (los informes que guardas) y `C:\Users\<you>\aGolden\aGoldenSpecs\Settings` (ajustes, posición de la ventana, tus claves si agregas algunas, cifradas, compilaciones guardadas, partes escritas, un escaneo al día para Checks, juegos verificados, pruebas de velocidad). Solo con Backup activado: sus copias en `C:\Users\<you>\aGolden\aGoldenSpecs\Backups` y en la carpeta o unidad USB que elijas. |
 | **Changes to Windows** | Solo si activas *Start with Windows*: una entrada en la lista de inicio de tu usuario (Administrador de tareas → Aplicaciones de inicio), eliminada cuando la desactivas. |
 | **Administrator rights** | Nunca se solicitan. |
 
@@ -128,7 +129,7 @@ su propia carpeta (ver [Dónde guarda las cosas](#where-it-keeps-things)), nunca
 | | |
 |---|---|
 | **Reads** | Información del hardware y del sistema, a través de la biblioteca de código abierto `systeminformation` (que lee los propios archivos y herramientas de Linux, como `/proc`, `/sys` y `lsblk`). No se modifica nada. Algunos detalles (módulos de memoria, placa base y BIOS) solo son legibles por el administrador del sistema, por lo que pueden faltar; la aplicación nunca solicita derechos de administrador. **Right now** lee la carga cada 3 segundos mientras está visible y ejecuta `nvidia-smi` para el indicador de gráficos si una tarjeta NVIDIA lo tiene (como en Windows). |
-| **Writes** | `~/aGolden/aGoldenSpecs/Settings` (ajustes, posición de la ventana, tus claves si añades alguna, cifradas, compilaciones guardadas, partes escritas, un escaneo al día para Checks, juegos verificados) y `~/aGolden/aGoldenSpecs/Files` (los informes que guardas). Solo con Backup activado: sus copias en `~/aGolden/aGoldenSpecs/Backups` y en la carpeta o unidad USB que elijas. Mientras se instala una actualización que hayas elegido: el nuevo `.AppImage` se descarga junto al que estás ejecutando y se renombra sobre él. |
+| **Writes** | `~/aGolden/aGoldenSpecs/Settings` (ajustes, posición de la ventana, tus claves si añades alguna, cifradas, compilaciones guardadas, partes escritas, un escaneo al día para Checks, juegos verificados, pruebas de velocidad) y `~/aGolden/aGoldenSpecs/Files` (los informes que guardas). Solo con Backup activado: sus copias en `~/aGolden/aGoldenSpecs/Backups` y en la carpeta o unidad USB que elijas. Mientras se instala una actualización que hayas elegido: el nuevo `.AppImage` se descarga junto al que estás ejecutando y se renombra sobre él. |
 | **Changes to your system** | Solo si activas *Start when I sign in*: un archivo en `~/.config/autostart`, eliminado cuando lo desactivas. |
 | **Administrator rights** | Nunca se solicitan. |
 
@@ -142,7 +143,7 @@ su propia carpeta (ver [Dónde guarda las cosas](#where-it-keeps-things)), nunca
 
 ## Lo que envía por internet
 
-**Por sí solo:** nada. **Internet** (Ajustes → AI/Internet) empieza en: hasta que lo actives, *Fetch again*, *Can it run this game?*, las copias de seguridad de WebDAV y las opciones de IA en línea no se conectan a internet. Las actualizaciones tienen sus propios interruptores: solo busca actualizaciones cuando pulsas *Buscar actualizaciones* (en Windows y Linux; o al deslizar hacia abajo en Android), o cada vez que se abre si activas *Buscar actualizaciones al abrir la app*. Nunca se instala por sí sola: pulsas Actualizar, a menos que actives *Instalar de inmediato al pulsar Buscar actualizaciones* (entonces una comprobación que inicies instala lo que encuentra).
+**Por sí solo:** nada. **Internet** (Ajustes → AI/Internet) empieza desactivado: hasta que lo actives, *Fetch again*, *Can it run this game?*, *Prueba de velocidad*, las copias de seguridad de WebDAV y las opciones de IA en línea no se conectan a internet. Las actualizaciones tienen sus propios interruptores: solo busca actualizaciones cuando pulsas *Buscar actualizaciones* (en Windows y Linux; o al deslizar hacia abajo en Android), o cada vez que se abre si activas *Buscar actualizaciones al abrir la app*. Nunca se instala por sí sola: pulsas Actualizar, a menos que actives *Instalar de inmediato al pulsar Buscar actualizaciones* (entonces una comprobación que inicies instala lo que encuentra).
 
 - **En Windows,** el corrector ortográfico integrado está desactivado, por lo que no se descarga ningún diccionario de ortografía al abrir la app.
 
@@ -152,6 +153,7 @@ Todo lo demás ocurre solo cuando usas la función:
 - **✨ Explícalo (opcional, IA empieza en Off):** el informe como texto (sin números de serie ni direcciones MAC) a la IA que elegiste: `api.anthropic.com` (Claude, tu clave), `openrouter.ai` (OpenRouter, tu clave), la dirección que escribiste (Otro servicio, tu clave) o `127.0.0.1:11434` (Ollama en este equipo: nada sale de él).
 - **Fetch again (Editor de Compilación, Compare, Ranking; Internet activado):** descarga la lista de piezas más reciente, `web/parts.js` de este repositorio, desde `raw.githubusercontent.com`. No se envía nada sobre tu PC.
 - **Can it run this game? (Comprobaciones; Internet activado):** cuando pulsas **Check**, el nombre que escribiste va a la búsqueda de la tienda de Steam (`store.steampowered.com`), y luego se leen los requisitos de ese juego desde los detalles de la tienda para él. No se envía nada sobre tu PC: la comparación se realiza en la app.
+- **Prueba de velocidad (Internet activado):** cuando pulsas **Iniciar prueba**, la app descarga y sube datos de prueba sin significado con los servidores de prueba de velocidad de Cloudflare (`speed.cloudflare.com`): hasta 40 MB (Pequeña), 260 MB (Normal) o 650 MB (Larga). Cloudflare ve tu dirección de internet, como cualquier sitio que abres; la app no añade nada sobre tu dispositivo. Nunca lee, guarda ni comparte tu dirección, tu proveedor ni dónde estás. **Detener** la termina al momento.
 - **Copia de seguridad a WebDAV / Nextcloud (opcional, desactivado):** cada copia va a la dirección que escribiste, con tu nombre de usuario y contraseña, solo mientras Internet esté activado.
 - **Buscar ↗:** abre `duckduckgo.com` o el sitio web del fabricante de la pieza en tu navegador, solo cuando haces clic en ella.
 
@@ -217,7 +219,7 @@ La pregunta **¿Salir …?** (que se muestra cuando **Preguntar antes de salir**
 
 ## Eliminarlo
 
-> ⚠️ **Reset the app** y **Uninstall** no se pueden deshacer: eliminan sus ajustes, tus claves, las compilaciones guardadas, los escaneos conservados y su registro de errores. **Los archivos que guardaste permanecen** a menos que marques la casilla de abajo, y también las copias de Backup (`Backups`, y los lugares que elegiste): elimínalas tú mismo si quieres que desaparezcan.
+> ⚠️ **Reset the app** y **Uninstall** no se pueden deshacer: eliminan sus ajustes, tus claves, las compilaciones guardadas, las pruebas de velocidad, los escaneos conservados y su registro de errores. **Los archivos que guardaste permanecen** a menos que marques la casilla de abajo, y también las copias de Backup (`Backups`, y los lugares que elegiste): elimínalas tú mismo si quieres que desaparezcan.
 
 **Desde la app:** Ajustes → **Danger zone** (rojo oscuro, plegado hasta que lo abras). Presiona un botón 3 veces, luego la app
 pregunta una vez más y muestra exactamente qué se va y qué se queda; no sucede nada a menos que digas Sí.

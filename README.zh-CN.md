@@ -1,4 +1,4 @@
-<!-- source-sha256: 81666ac75631394ede7c1a46cad5dc19deb9766a777798ba5dbedac83e6eb88b -->
+<!-- source-sha256: f2a59c13db211bff42b1210a09f0c1632e0e8289fdd318adef05fbbaba885021 -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
 
 # aGoldenSpecs
@@ -11,7 +11,7 @@
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-15 种语言：English、Français、Español、Deutsch、Português (Brasil)、Italiano、Nederlands、Polski、Русский、Українська、Türkçe、日本語、한국어、简体中文 和 繁體中文。法语为人工撰写；其余语言由 AI 模型翻译（使用本地模型，以及针对 2.0 版本新增行使用 Claude），随后经过校对：部分语句可能略显生硬。
+15 种语言：English、Français、Español、Deutsch、Português (Brasil)、Italiano、Nederlands、Polski、Русский、Українська、Türkçe、日本語、한국어、简体中文 和 繁體中文。法语为人工撰写；其余语言由 AI 模型翻译（使用本地模型，以及针对 2.0 版本以来的新增行使用 Claude），随后经过校对：部分语句可能略显生硬。
 欢迎提出更正（请提交 issue）。
 
 应用启动时会使用设备语言（若支持），否则使用英语。**设置 → Language** 可随时更改：这是一个可折叠的菜单，带有搜索框，每种语言均以该语言自身的名称显示。所有文本都包含在应用内部（`web/lang/`）：没有在线翻译，也没有任何下载。屏幕上的报告，包括图片和 .txt 报告，都会遵循所选语言（标题、标签和数值；模型名称保持原样）。在 Android 上，由多个部分组成的某些值仍可能显示为英语。
@@ -28,7 +28,7 @@
 <table>
 <tr><td align="center" valign="top"><a href="docs/screenshots/specs-specs-dark.png"><img src="docs/screenshots/specs-specs-dark.png" width="420" alt="规格屏幕"></a><br><b>规格屏幕</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-build-dark.png"><img src="docs/screenshots/specs-build-dark.png" width="420" alt="构建编辑器"></a><br><b>构建编辑器</b></td></tr>
 <tr><td align="center" valign="top"><a href="docs/screenshots/specs-specs-light.png"><img src="docs/screenshots/specs-specs-light.png" width="420" alt="高度详细 （浅色）"></a><br><b>高度详细 （浅色）</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-settings-dark.png"><img src="docs/screenshots/specs-settings-dark.png" width="420" alt="设置"></a><br><b>设置</b></td></tr>
-<tr><td align="center" valign="top" colspan="2"><a href="docs/screenshots/specs-phone-amoled.png"><img src="docs/screenshots/specs-phone-amoled.png" width="220" alt="手机外观（AMOLED）"></a><br><b>手机外观（AMOLED）</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/specs-speed-dark.png"><img src="docs/screenshots/specs-speed-dark.png" width="420" alt="速度测试"></a><br><b>速度测试</b></td><td align="center" valign="top"><a href="docs/screenshots/specs-phone-amoled.png"><img src="docs/screenshots/specs-phone-amoled.png" width="220" alt="手机外观（AMOLED）"></a><br><b>手机外观（AMOLED）</b></td></tr>
 </table>
 
 <sub>截图展示的是应用自身的界面，其中包含一台虚构的电脑和一部虚构的手机（使用真实的部件名称，并非任何人的实际设备）：截图中没有任何内容是从真实计算机中读取的。手机图片是同一页面在手机尺寸下的显示效果。</sub>
@@ -48,6 +48,7 @@
   - **排名：** 您的 PC 在 5,000 台典型 PC 中的位置，支持搜索和筛选，显示您最弱的部件以及更换部件后的排名变化。典型 PC 是根据每个部件的普及程度生成的（基于 Steam 硬件调查数据，保存在应用内部）：它们不是真实用户的 PC。
   - **检查：** 警告（驱动器空间不足、驱动器健康状态、内存低于额定速度或单条内存、旧版 BIOS、机械硬盘、电池损耗）、**还能容纳什么**（内存插槽、驱动器、屏幕、USB、电源）、**自上次扫描以来的变化**（每天保留一次扫描记录，最多保留最近 30 次）以及**能运行这款游戏吗？**（参见*它通过互联网发送什么*）。
   - 评分来自应用内部的部件列表（`web/parts.js`）；**重新获取**会从本仓库获取该文件的最新版本。
+- **速度测试（单独的标签页，手机和平板上也有）：** 此连接的延迟、下载和上传，适合做什么（视频通话、4K 电影、在线游戏、下载 100 GB 游戏要多久），以列表或图表显示的以往测试，以及可分享的图片或文本。只有在您按下 **开始测试** 时才会运行，并且需要打开互联网（初始为关闭）；关闭时，该按钮会打开这项设置。
 - **保存为 JPEG + TXT：** `C:\Users\<you>\aGolden\aGoldenSpecs\Files`（Windows）或 `~/aGolden/aGoldenSpecs/Files`（Linux），或您选择的文件夹（参见*它保存在哪里*）；Android 上为 `Documents/aGoldenApps/aGoldenSpecs`：包含所有硬件的图片和相同的文本列表。
 - **快速概览图片：** 一张用于分享的图片。在宽屏窗口上，它位于报告旁边，显示保存时的确切样式，并配有**保存图片**和**复制图片**按钮（仅在按下时复制到剪贴板）。上方是四个级别对应的四张小图：点击其中一个即可选择级别。在窄屏窗口上，**快速概览图片**按钮用于保存。它跟随您选择的级别，并包含该级别报告中的内容：最小级别仅显示六个主要部件的名称；其他级别显示每个部件和每个项目（每个驱动器、每个屏幕）及其具体参数。没有任何内容被裁剪或汇总，因此图片大小随级别增加而增大。级别名称显示在图片底部。
 - **可安全分享：** 设备自己的名称（例如“Alex 的电脑”）永远不会显示或保存，而是显示制造商和型号。蓝牙设备的名称不会出现在页面、保存的文件、文件名和概览图片中，直到您在**规格**屏幕上按下**显示个人信息**或开启**设置 → 隐私 → 显示个人信息（蓝牙设备名称）**（默认关闭）。
@@ -91,7 +92,7 @@
 ## 数据存放位置
 
 - **Windows：** 应用保留的所有内容都位于您 Windows 账户下的一个文件夹中：`C:\Users\<you>\aGolden\aGoldenSpecs`：
-  `Settings`（其设置、窗口位置、如果您添加的任何密钥、您保存的构建以及您输入的部分、Checks 每天一次扫描（最新的 30 个，仅限部件）、您检查过的游戏，以及如果您按下 *Fetch again* 时的部件列表，还有包含其自身错误的 `logs`）、`Files`（您保存的报告，除非您选择其他文件夹）、`Backups`（仅当您使用 Backup 时）以及，如果应用需要辅助程序，`bin`（每次启动前都会与其
+  `Settings`（其设置、窗口位置、如果您添加的任何密钥、您保存的构建以及您输入的部分、Checks 每天一次扫描（最新的 30 个，仅限部件）、您检查过的游戏、您的速度测试（最新的 100 次），以及如果您按下 *Fetch again* 时的部件列表，还有包含其自身错误的 `logs`）、`Files`（您保存的报告，除非您选择其他文件夹）、`Backups`（仅当您使用 Backup 时）以及，如果应用需要辅助程序，`bin`（每次启动前都会与其
   SHA-256 进行校验；不会从临时文件夹运行任何内容）。只有您的账户可以打开它，因此共享 PC 上的每个账户都有自己独立的文件夹。
 - **Linux：** 相同，位于 `~/aGolden/aGoldenSpecs`。
 - **Android：** 设置和密钥保留在应用内部；您保存的文件位于 `Documents/aGoldenApps/aGoldenSpecs`（旧文件夹会一次性移动至此；Android 不允许移动的文件将保留在原处）。
@@ -111,7 +112,7 @@
 | **读取** | 通过开源 `systeminformation` 库（该库会向 Windows 本身查询，例如使用 WMI）读取硬件和 Windows 信息。不会更改任何内容。当“规格”屏幕显示**当前**时，处理器、内存和系统盘负载每 3 秒刷新一次。 |
 | **运行** | 仅用于**当前**屏幕的图形性能仪表，且仅当存在 NVIDIA 显卡时：在该屏幕打开期间，每 3 秒运行一次 `nvidia-smi`（NVIDIA 官方工具，随其驱动程序安装），以读取显卡的繁忙程度。无窗口弹出，不更改任何内容；若未安装该工具，仪表将显示未知。 |
 | **来自 aGoldenHub 的说明** | 在应用运行期间，它大约每秒两次检查其自身 `设置` 文件夹中的两个小型说明文件：`quit.txt`，由 [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) 在更新、卸载或关闭应用前留下，或由本应用的第二个副本在您选择其**强制关闭**时留下（此时已打开的副本将以正常方式退出）；以及 `raise.txt`，由 aGoldenHub 在您点击该应用（当它已打开时）留下（应用将置于前台）。应用会删除该说明文件且不从中读取任何内容；启动时也会删除残留的说明文件。没有任何数据上传至网络。 |
-| **写入** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files`（您保存的报告）和 `C:\Users\<you>\aGolden\aGoldenSpecs\Settings`（设置、窗口位置、您添加的任何密钥（加密）、已保存的构建、输入的部分、Checks 的每日一次扫描、已检查的游戏）。仅在启用备份时：其在 `C:\Users\<you>\aGolden\aGoldenSpecs\Backups` 以及您选择的文件夹或 USB 驱动器中的副本。 |
+| **写入** | `C:\Users\<you>\aGolden\aGoldenSpecs\Files`（您保存的报告）和 `C:\Users\<you>\aGolden\aGoldenSpecs\Settings`（设置、窗口位置、您添加的任何密钥（加密）、已保存的构建、输入的部分、Checks 的每日一次扫描、已检查的游戏、速度测试）。仅在启用备份时：其在 `C:\Users\<you>\aGolden\aGoldenSpecs\Backups` 以及您选择的文件夹或 USB 驱动器中的副本。 |
 | **对 Windows 的更改** | 仅当您开启*随 Windows 启动*时：在您的用户启动列表中创建一个条目（任务管理器 → 启动应用），关闭时移除。 |
 | **管理员权限** | 从不请求。 |
 
@@ -119,7 +120,7 @@
 | | |
 |---|---|
 | **读取** | 通过开源 `systeminformation` 库读取硬件和系统信息（该库读取 Linux 自身的文件和工具，例如 `/proc`、`/sys` 和 `lsblk`）。不会更改任何内容。部分详细信息（内存模块、主板和 BIOS）仅系统管理员可读取，因此可能缺失；应用从不请求管理员权限。**当前**在显示期间每 3 秒读取一次负载，如果 NVIDIA 显卡支持（如在 Windows 上那样），则运行 `nvidia-smi` 以获取图形仪表数据。 |
-| **写入** | `~/aGolden/aGoldenSpecs/Settings`（设置、窗口位置、如果您添加的任何密钥、加密、已保存的构建、输入的部件、Checks 每天一次的扫描、已检查的游戏），以及 `~/aGolden/aGoldenSpecs/Files`（您保存的报告）。仅在启用备份时：其在 `~/aGolden/aGoldenSpecs/Backups` 以及您选择的文件夹或 USB 密钥中的副本。在您选择的更新安装期间：新的 `.AppImage` 会下载到您正在运行的文件旁边并覆盖重命名。 |
+| **写入** | `~/aGolden/aGoldenSpecs/Settings`（设置、窗口位置、如果您添加的任何密钥、加密、已保存的构建、输入的部件、Checks 每天一次的扫描、已检查的游戏、速度测试），以及 `~/aGolden/aGoldenSpecs/Files`（您保存的报告）。仅在启用备份时：其在 `~/aGolden/aGoldenSpecs/Backups` 以及您选择的文件夹或 USB 密钥中的副本。在您选择的更新安装期间：新的 `.AppImage` 会下载到您正在运行的文件旁边并覆盖重命名。 |
 | **对系统的更改** | 仅当您开启 *登录时启动* 时：在 `~/.config/autostart` 中创建一个文件，关闭时移除。 |
 | **管理员权限** | 从不请求。 |
 
@@ -133,7 +134,7 @@
 
 ## 它通过互联网发送的内容
 
-**默认情况下：** 什么都不发送。**互联网**（设置 → AI/互联网）初始为关闭状态：在开启之前，*再次获取*、*能运行这款游戏吗？*、WebDAV 备份以及在线 AI 选项均不会联网。更新有独立的开关：只有在你按下 *检查更新*（Windows 和 Linux；或在 Android 上向下拉）时才会检查更新，或者如果你开启了 *应用启动时检查更新*，则每次打开应用时都会检查。它绝不会自动安装：你需要按下 更新，除非你开启了 *按下检查更新后立即安装*（此时你发起的检查会安装找到的内容）。
+**默认情况下：** 什么都不发送。**互联网**（设置 → AI/互联网）初始为关闭状态：在开启之前，*再次获取*、*能运行这款游戏吗？*、*速度测试*、WebDAV 备份以及在线 AI 选项均不会联网。更新有独立的开关：只有在你按下 *检查更新*（Windows 和 Linux；或在 Android 上向下拉）时才会检查更新，或者如果你开启了 *应用启动时检查更新*，则每次打开应用时都会检查。它绝不会自动安装：你需要按下 更新，除非你开启了 *按下检查更新后立即安装*（此时你发起的检查会安装找到的内容）。
 
 - **在 Windows 上，** 内置拼写检查器是关闭的，因此应用打开时不会下载拼写词典。
 
@@ -143,6 +144,7 @@
 - **✨ 解释一下（可选，AI 初始为关闭）：** 将报告作为文本（不含序列号或 MAC 地址）发送给你选择的 AI：`api.anthropic.com`（Claude，使用你的密钥）、`openrouter.ai`（OpenRouter，使用你的密钥）、你输入的地址（其他服务，使用你的密钥）或 `127.0.0.1:11434`（本机上的 Ollama：数据不会离开本机）。
 - **再次获取（构建编辑器、对比、排名；互联网开启）：** 从 `raw.githubusercontent.com` 下载此仓库中最新的部件列表 `web/parts.js`。不会发送任何关于你电脑的信息。
 - **能运行这款游戏吗？（检查；互联网开启）：** 当你按下 **检查** 时，你输入的名称会发送到 Steam 商店的搜索（`store.steampowered.com`），然后从商店中该游戏的详情页面读取其配置要求。不会发送任何关于你电脑的信息：对比是在应用内完成的。
+- **速度测试（互联网开启）：** 当您按下 **开始测试** 时，应用会通过 Cloudflare 的速度测试服务器（`speed.cloudflare.com`）下载和上传没有意义的测试数据：最多 40 MB（小）、260 MB（标准）或 650 MB（长）。Cloudflare 会看到您的互联网地址，与您打开的任何网站一样；应用不会附加任何有关您设备的信息。它从不读取、保存或分享您的地址、运营商或所在位置。**停止** 会立即结束测试。
 - **备份到 WebDAV / Nextcloud（可选，关闭）：** 每个备份副本都会发送到你输入的地址，附带你的用户名和密码，且仅在互联网开启时进行。
 - **搜索 ↗：** 仅在点击时，会在你的浏览器中打开 `duckduckgo.com` 或部件制造商的网站。
 
@@ -204,7 +206,7 @@
 
 ## 移除它
 
-> ⚠️ **重置应用** 和 **卸载** 无法撤销：它们会删除其设置、你的密钥、已保存的构建、保留的扫描记录以及其错误日志。除非你勾选下方的复选框，否则**你保存的文件会保留**，备份的副本（`Backups`，以及你选择的位置）也会保留：如果你想让它们消失，请自行删除。
+> ⚠️ **重置应用** 和 **卸载** 无法撤销：它们会删除其设置、你的密钥、已保存的构建、速度测试、保留的扫描记录以及其错误日志。除非你勾选下方的复选框，否则**你保存的文件会保留**，备份的副本（`Backups`，以及你选择的位置）也会保留：如果你想让它们消失，请自行删除。
 
 **从应用内：** 设置 → **危险区域**（深红色，默认折叠，需展开）。按按钮 3 次，然后应用
 会再次询问并准确显示哪些内容会被删除、哪些会保留；除非你点击“是”，否则不会发生任何操作。

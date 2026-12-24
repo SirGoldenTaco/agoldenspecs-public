@@ -607,7 +607,7 @@ function start() {
     $("partsDateLine").textContent = TL("The scores (Build editor, Compare, Ranking) are in the computer app for now, so a phone has no parts list to fetch."); }
   // what each switch stops in this app (shown beside the list and in the pop-up before it goes off)
   AGC.aiUses(["✨ Explain it on the Specs page: the AI explains this device and what to upgrade first"]);
-  AGC.netUses(["Fetch again: the newest parts list for the scores (Build editor, Compare, Ranking keep the list inside the app)", "Checks → Check: a game's requirements from its Steam store page"]);
+  AGC.netUses(["Fetch again: the newest parts list for the scores (Build editor, Compare, Ranking keep the list inside the app)", "Checks → Check: a game's requirements from its Steam store page", "Speed test: how fast this connection is, measured with Cloudflare's servers"]);
   /* ✨ Explain it: Claude reads the detailed report and explains the device in plain words: what it's good and weak at,
      what to upgrade first and roughly what that costs, and anything that looks wrong (a slow drive, too little memory…) */
   $("aiBtn").onclick = async () => {
@@ -751,3 +751,9 @@ start();
   new ResizeObserver(() => fit()).observe(top);
   place(); poll();
 })();
+
+/* the app's name at the top stays aGoldenSpecs in every language ("Specs" alone is also the first tab's word, which is translated) */
+(function name(i) {
+  const s = document.querySelector("#agname>span"), t = s && s.lastChild; if (!s) { if (i < 100) setTimeout(name, 50, i + 1); return; }
+  s.setAttribute("data-no-t", ""); if (t && t.nodeType === 3 && t.nodeValue !== "Specs") t.nodeValue = "Specs";
+})(0);

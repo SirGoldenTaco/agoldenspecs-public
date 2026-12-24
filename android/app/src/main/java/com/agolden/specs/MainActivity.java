@@ -214,7 +214,7 @@ public class MainActivity extends Activity {
                         }
                     }
                     try {
-                        out.put("ok", false).put("error", e.getMessage() == null ? "Couldn't save it." : e.getMessage());
+                        out.put("ok", false).put("error", e.getMessage() == null ? Tl.t(MainActivity.this, "Couldn't save it.") : e.getMessage());
                     } catch (Exception ignored) {
                     }
                 }
@@ -228,7 +228,7 @@ public class MainActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_VIEW);
                 i.setDataAndType(Uri.parse(uri), mime == null || mime.isEmpty() ? getContentResolver().getType(Uri.parse(uri)) : mime);
                 i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(Intent.createChooser(i, "Open with"));
+                startActivity(Intent.createChooser(i, Tl.t(MainActivity.this, "Open with")));
             } catch (Exception ignored) {
             }
         }
@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
                 i.setType(mime == null || mime.isEmpty() ? "*/*" : mime);
                 i.putExtra(Intent.EXTRA_STREAM, Uri.parse(uri));
                 i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                startActivity(Intent.createChooser(i, "Share"));
+                startActivity(Intent.createChooser(i, Tl.t(MainActivity.this, "Share")));
             } catch (Exception ignored) {
             }
         }

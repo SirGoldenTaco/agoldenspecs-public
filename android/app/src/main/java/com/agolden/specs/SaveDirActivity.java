@@ -26,7 +26,7 @@ public class SaveDirActivity extends Activity {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
         if (from != null) i.putExtra(DocumentsContract.EXTRA_INITIAL_URI, from);
-        try { startActivityForResult(i, 7); } catch (Exception e) { done("This phone has no folder picker."); }
+        try { startActivityForResult(i, 7); } catch (Exception e) { done(Tl.t(this, "This phone has no folder picker.")); }
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
@@ -35,7 +35,7 @@ public class SaveDirActivity extends Activity {
         if (res != RESULT_OK || data == null || data.getData() == null) { finish(); return; }
         Uri t = data.getData();
         try { getContentResolver().takePersistableUriPermission(t, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION); }
-        catch (Exception e) { done("Android didn't let the app keep that folder. Pick another one."); return; }
+        catch (Exception e) { done(Tl.t(this, "Android didn't let the app keep that folder. Pick another one.")); return; }
         chosen(t);
     }
 
@@ -48,23 +48,23 @@ public class SaveDirActivity extends Activity {
                 if (n == 0) { save(to, ""); return; }
                 String where = to == null ? SaveDir.top(this) + "/" + app : SaveDir.labelOf(to);
                 new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                        .setTitle("Move the files too?")
-                        .setMessage("Move the " + n + " file" + (n > 1 ? "s" : "") + " already saved to " + where + "?\n\nNot moving them leaves them where they are; only new files go to the new folder.")
-                        .setPositiveButton("Move them", (d, w) -> moveThen(to))
-                        .setNegativeButton("Leave them", (d, w) -> save(to, ""))
+                        .setTitle(Tl.t(this, "Move the files too?"))
+                        .setMessage(Tl.t(this, "Files already saved: {1}. Move them to {2}?", n, where) + "\n\n" + Tl.t(this, "Not moving them leaves them where they are; only new files go to the new folder."))
+                        .setPositiveButton(Tl.t(this, "Move them"), (d, w) -> moveThen(to))
+                        .setNegativeButton(Tl.t(this, "Leave them"), (d, w) -> save(to, ""))
                         .setOnCancelListener(d -> save(to, ""))
                         .show();
             });
         }).start();
     }
     private void moveThen(final Uri to) {
-        final AlertDialog busy = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Moving the files…").setMessage("Starting…").setCancelable(false).show();
+        final AlertDialog busy = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(Tl.t(this, "Moving the files…")).setMessage(Tl.t(this, "Starting…")).setCancelable(false).show();
         new Thread(() -> {
             List<String> failed = new ArrayList<>();
-            int moved = SaveDir.move(this, app, from, to, failed, (done, total) -> runOnUiThread(() -> busy.setMessage(done + " of " + total)));
+            int moved = SaveDir.move(this, app, from, to, failed, (done, total) -> runOnUiThread(() -> busy.setMessage(Tl.t(this, "{1} of {2}", done, total))));
             runOnUiThread(() -> {
                 try { busy.dismiss(); } catch (Exception ignored) { }
-                save(to, "Moved " + moved + " file" + (moved == 1 ? "" : "s") + "." + (failed.isEmpty() ? "" : " Couldn't move " + failed.size() + ": " + String.join(", ", failed.subList(0, Math.min(5, failed.size()))) + (failed.size() > 5 ? "…" : "")));
+                save(to, Tl.t(this, "Files moved: {1}.", moved) + (failed.isEmpty() ? "" : " " + Tl.t(this, "Couldn't move {1}:", failed.size()) + " " + String.join(", ", failed.subList(0, Math.min(5, failed.size()))) + (failed.size() > 5 ? "…" : "")));
             });
         }).start();
     }

@@ -1,6 +1,8 @@
 /* aGoldenSpecs — Build editor, Compare, Ranking, Checks (computer, mock-up picks of Dec 8, 2026).
    Panes are as tall as the window (--xh, set by xtabs.js); long lists scroll inside their pane with the app's scroll bar.
    Narrow windows: see the end of this file. */
+/* the row under the pointer or picked, and a note's background: made from the theme's own text colour, so they fit light and dark (12-24) */
+:root{--xhi:color-mix(in srgb,var(--text) 8%,transparent);--xlo:color-mix(in srgb,var(--text) 4%,transparent)}
 .xtab{display:grid;gap:12px;align-items:stretch;height:var(--xh,760px);min-height:0;margin-top:4px}
 .xtab[hidden]{display:none!important}
 .xg3.xedit{grid-template-columns:300px minmax(0,1fr) 420px}
@@ -18,7 +20,7 @@
 .xsp{flex:1;min-height:0}
 .xwait{grid-column:1/-1;padding:40px;text-align:center;color:var(--dim)}
 .grow{flex:1}
-.gold{color:var(--gold)}
+.gold:not(button){color:var(--gold)}
 .xin{background:var(--well,#12141a);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:8px 11px;font:inherit;font-size:14px;min-width:0;outline:none;width:auto}
 .xin:focus{border-color:var(--gold)}
 .xin.grow{flex:1}
@@ -27,33 +29,33 @@ select.xin{width:auto;padding:8px 10px}
 .xfit{margin:0;white-space:nowrap}
 .xrow2:has(#xShelf) .xin.grow{flex:1 0 min(210px,46%)}      /* the search keeps its words: what is left goes to a second line when it is tight */
 /* rows */
-.xr{display:grid;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #2a2e36;min-width:0;font-size:14px}
+.xr{display:grid;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);min-width:0;font-size:14px}
 .xr:last-child{border-bottom:0}
 .xr>*{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .xr b{font-weight:600}
 .xr small{color:var(--dim);font-size:13px}
 .xr.h{color:var(--gold);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;padding-top:2px}
 .xr.h>*{white-space:nowrap}
-button.xr{width:100%;background:transparent;border:0;border-bottom:1px solid #2a2e36;border-radius:0;color:var(--text);text-align:left;padding:6px 6px;font-weight:400;cursor:pointer}
-button.xr:hover{background:#23272f;filter:none}
-button.xr.on{background:#2b2410;box-shadow:inset 3px 0 var(--gold)}
+button.xr{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--text);text-align:left;padding:6px 6px;font-weight:400;cursor:pointer}
+button.xr:hover{background:var(--xhi);filter:none}
+button.xr.on{background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:inset 3px 0 var(--gold)}
 button.xr.me b{color:var(--gold)}
 .xcat{grid-template-columns:minmax(0,1fr) 140px 70px 120px}
 .xtbl{grid-template-columns:130px minmax(0,1fr) 120px minmax(0,1fr)}
 .xlb{grid-template-columns:76px minmax(0,1.3fr) minmax(0,1.2fr) 80px 60px minmax(0,1fr)}
-.xlb.me{background:var(--gold);color:#17120b;padding-left:8px;padding-right:8px;font-weight:800;border-radius:2px}
-.xlb.me *{color:#17120b!important}
+.xlb.me{background:var(--gold);color:var(--gold-ink);padding-left:8px;padding-right:8px;font-weight:800;border-radius:2px}
+.xlb.me *{color:var(--gold-ink)!important}
 .xgm{grid-template-columns:minmax(0,1fr) 100px 120px 140px 26px}
 .xgm .v-ok{color:var(--good)}.xgm .v-warn{color:var(--gold)}.xgm .v-bad{color:var(--bad)}.xgm .v-{color:var(--dim)}
 /* bars, chips, notes */
-.xbar{height:8px;background:#2b2f38;position:relative;min-width:50px;border-radius:1px}
+.xbar{height:8px;background:color-mix(in srgb,var(--text) 12%,transparent);position:relative;min-width:50px;border-radius:1px}
 .xbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)}
 .xbar i.b{background:#58a6ff}.xbar i.red{background:var(--bad)}
 .xbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
 .xstack{display:flex;flex-direction:column;gap:4px}
 .xc{font-weight:800;font-size:12.5px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap;justify-self:start}
 .xc.up{color:var(--good);border-color:#2c5a36}.xc.dn{color:var(--bad);border-color:#6b2c28}.xc.eq{color:var(--dim)}
-.xn{border-left:3px solid var(--gold);padding:6px 10px;background:#17191e;font-size:14px}
+.xn{border-left:3px solid var(--gold);padding:6px 10px;background:var(--xlo);font-size:14px}
 .xn.bad{border-left-color:var(--bad)}.xn.ok{border-left-color:var(--good)}
 .xn b{display:block;font-weight:600}.xn small{color:var(--dim);font-size:13px}
 .xbig{font-size:34px;font-weight:800;line-height:1}.xbig small{font-size:13px;color:var(--dim);font-weight:600}
@@ -63,7 +65,7 @@ button.xr.me b{color:var(--gold)}
 .xcenter{align-items:center;text-align:center}
 .xduo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .xcode{font-family:ui-monospace,Consolas,monospace;background:var(--well,#12141a);border:1px solid var(--line);padding:7px 10px;letter-spacing:.03em;overflow-wrap:anywhere;font-size:13px}
-.xcurve{height:70px;background:radial-gradient(ellipse 46% 100% at 42% 100%,#3a3320 0,#3a3320 60%,transparent 61%);border-bottom:2px solid var(--line);position:relative;margin-top:4px}
+.xcurve{height:70px;background:radial-gradient(ellipse 46% 100% at 42% 100%,color-mix(in srgb,var(--gold) 24%,transparent) 0,color-mix(in srgb,var(--gold) 24%,transparent) 60%,transparent 61%);border-bottom:2px solid var(--line);position:relative;margin-top:4px}
 .xcurve u{position:absolute;bottom:0;top:16px;width:2px;background:var(--gold)}.xcurve u.b{background:#58a6ff}
 .xcurve em{position:absolute;top:0;font-style:normal;font-weight:800;color:var(--gold);font-size:12px;transform:translateX(-50%);white-space:nowrap}.xcurve em.b{color:#58a6ff}
 .xsrc{color:var(--dim);font-size:12px}
@@ -75,8 +77,8 @@ button.xr.me b{color:var(--gold)}
 /* side lists (parts, builds, checks, scans) */
 .xsv{display:flex;flex-direction:column;gap:2px;min-height:0}
 .xsv>button,.xsv>.xbl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:0;border-left:3px solid transparent;border-radius:0;background:transparent;color:var(--dim);text-align:left;font-weight:400;width:100%;cursor:pointer;min-width:0}
-.xsv>button:hover,.xsv>.xbl:hover{background:#23272f;filter:none}
-.xsv>button.on,.xsv>.xbl.on{border-left-color:var(--gold);background:#23272f;color:var(--text)}
+.xsv>button:hover,.xsv>.xbl:hover{background:var(--xhi);filter:none}
+.xsv>button.on,.xsv>.xbl.on{border-left-color:var(--gold);background:var(--xhi);color:var(--text)}
 .xsv>button.now{color:var(--text)}
 .xsv span{display:block;min-width:0;flex:1}
 .xsv span b{display:block;color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -87,11 +89,13 @@ button.xr.me b{color:var(--gold)}
 .xsv .xbl .xin{flex:1;padding:5px 8px}
 .xflash{box-shadow:0 0 0 2px var(--gold);transition:box-shadow .3s}
 /* narrow windows. The width that counts is the pane's own (xtabs.js), so a bigger text size counts as a narrower window.
-   Build editor (.xmid, under 1150): the page still never scrolls. The parts become a row of buttons across the top, the
+   Build editor (.xmid, under 1150): the page scrolls only when the boxes are one over the other in a short window. The parts become a row of buttons across the top, the
    choices and the result sit side by side under it (one over the other under 700, .xtiny), and each scrolls in its box.
    The other three tabs (body.xstack): the columns stack and the page scrolls. */
 .xtab.xedit.xmid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .xtab.xedit.xmid>:nth-child(1){grid-column:1/-1;flex:none;max-height:calc(var(--xh,760px)*.3);overflow:auto}
+/* short on height too (200% text in a small window): the list keeps room for a few parts and its box scrolls */
+.xtab.xedit.xmid>:nth-child(2){overflow-y:auto}.xtab.xedit.xmid>:nth-child(2)>.xscroll{flex:1 0 170px}
 .xedit.xmid .xsv{flex-direction:row;flex-wrap:wrap;gap:6px}
 .xedit.xmid .xsv>button{width:auto;flex:0 1 auto;border:1px solid var(--line);padding:5px 9px;max-width:100%}
 .xedit.xmid .xsv>button.on{border-color:var(--gold)}
@@ -118,3 +122,49 @@ body.xstack .xgm{grid-template-columns:minmax(0,1fr) 80px 90px 90px 26px}
 .xcol>.xgrow{min-height:230px}
 .xsrc{margin-top:auto;padding-top:4px}
 .xcol>.msg:empty{display:none}
+/* ------------------------------------------------------------------ Speed test (speed.js; computer, phone and tablet) */
+.xtab.xspeed{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.xtab.xspeed.spnone,.xtab.xspeed:not(:has(.spside)){grid-template-columns:minmax(0,1fr)}
+.sprun{flex:1 0 auto;min-height:400px}
+.sptop{border-bottom:1px solid var(--line);padding-bottom:10px}
+.spstate{color:var(--dim);font-size:14px;flex:1;min-width:180px}.spstate.bad{color:var(--bad)}.spstate.held{color:var(--gold)}
+.spnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px 14px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.spf{min-width:0}.spf small{color:var(--dim);font-size:13px;display:flex;gap:7px;align-items:center}.spf small i{width:9px;height:9px;flex:none}
+.spf div{white-space:nowrap;margin-top:3px}.spf b{font-size:32px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.spf em{font-style:normal;color:var(--dim);font-size:13px;font-weight:600}
+.spcurve{flex:1 1 90px;min-height:70px;position:relative}.spcurve.d{flex-grow:1.4}
+.spcurve svg{position:absolute;inset:0;width:100%;height:100%;display:block}.spcurve .g{stroke:var(--line);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.spnote{color:var(--dim);font-size:12.5px}
+.spgood .xr{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.spgood .xr>*{overflow:visible}.spgood small.gold{color:var(--gold)}
+.sppic{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.spshare .msg:empty{display:none}
+.splist .xr{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 30px;padding-left:8px}
+.splist .xscroll{scrollbar-gutter:stable}.splist .xr.h{padding-right:10px}
+.spt{cursor:pointer}.spt:hover{background:var(--xhi)}.spt.on{background:var(--xhi);box-shadow:inset 3px 0 var(--gold)}
+.spdel{padding:2px 6px;color:var(--dim)}
+:root{--spd:#58a6ff;--spu:#3fb0a3}html[data-agtheme=light]{--spd:#2374d6;--spu:#008a78}
+.sphead{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}.sphead h5{margin:0}.sphead .xchips button{padding:4px 11px;font-size:13px}
+.xcard.spchart{flex:1 0 auto;overflow:visible}
+.sphist{display:flex;flex-direction:column;gap:6px;flex:1 0 auto;outline-offset:4px}
+.spread{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;font-size:15px;font-variant-numeric:tabular-nums}.spread small{color:var(--dim);font-size:13px}
+.spread i,.spsname i{display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:middle}
+.spsname{display:flex;align-items:baseline;gap:0 6px;font-size:13px;flex-wrap:wrap}.spsname i{margin:0;align-self:center}.spsname b{font-weight:600}.spsname small{color:var(--dim);margin-left:auto}
+.spstrip{position:relative;flex:1 0 56px;max-height:150px;cursor:pointer;touch-action:pan-y}
+.spstrip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.spstrip .g,.spstrip .u{fill:none;stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}.spstrip .u{stroke:var(--dim);opacity:.6}
+.spdot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--card)}
+.spdot.held{background:var(--card);border:2px solid var(--c);box-sizing:border-box}.spdot.on{width:12px;height:12px;margin:-6px 0 0 -6px;z-index:1}
+.spline{position:absolute;top:0;bottom:0;width:1px;background:var(--dim);opacity:.6;pointer-events:none}.spline[hidden]{display:none}
+.spdays{display:flex;justify-content:space-between}.spdays small{color:var(--dim);font-size:12.5px}
+body.xstack .xtab.xspeed>.xcol{overflow:visible}
+body.xstack .spcurve{flex:none;height:120px}
+.xtab.xphone{height:auto;grid-template-columns:minmax(0,1fr)!important}
+.xphone>.xcol{overflow:visible}.xphone .xgrow{flex:none;overflow:visible}.xphone .xscroll{max-height:none;overflow:visible}
+.xphone .sprun{min-height:0}.xphone .spcurve{flex:1 1 84px;min-height:84px}
+.xphone .spgo,.xphone .spnet{flex:1 1 140px;min-height:44px}.xphone .spsize{flex:1 1 180px;min-height:44px}.xphone .spstate{flex-basis:100%;min-width:0;overflow-wrap:anywhere}
+.xphone .spnums{grid-template-columns:repeat(6,minmax(0,1fr))}.xphone .spf{grid-column:span 2}.xphone .spf:nth-child(-n+2){grid-column:span 3}.xphone .spf:nth-child(n+3) b{font-size:24px}
+.xphone :is(.sprun,.splist){container-type:inline-size}@container (max-width:300px){.xphone .spf:nth-child(n){grid-column:span 3}
+  /* a small phone at big text: each test on two lines, the date over its numbers */
+  .xphone .splist .xr{grid-template-columns:repeat(3,minmax(0,1fr)) 30px;gap:4px 8px}.xphone .splist .xr>:first-child{grid-column:1/-1}.xphone .splist .xr>*{overflow:visible}.xphone .splist .xr.h{font-size:11px;letter-spacing:0;text-transform:none}.xphone .spf small{overflow-wrap:anywhere}.xphone .spsize{font-size:13px;padding-left:8px;padding-right:22px}}
+@container (max-width:170px){.xphone .spf:nth-child(n){grid-column:1/-1}}
+.xphone .spf div{white-space:normal}
+.xphone .acts button{min-height:44px;flex:1 1 auto}.xphone .spt{min-height:44px}.xphone .sphead .xchips button{min-height:44px;min-width:72px}.xphone .spstrip{flex:none;height:84px}.xphone .spdel{min-height:40px}
+@media (min-width:760px){.xtab.xphone:has(.spside){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}

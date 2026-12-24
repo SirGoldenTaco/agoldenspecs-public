@@ -150,7 +150,7 @@
   const copy = (t, btn) => { try { navigator.clipboard.writeText(t); if (btn) { const w = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => (btn.textContent = w), 1500); } } catch (e) {} };
 
   /* ------------------------------------------------------------------ tabs */
-  const TABS = [["edit", "Build editor"], ["cmp", "Compare"], ["rank", "Ranking"], ["chk", "Checks"]];
+  const TABS = [["edit", "Build editor"], ["cmp", "Compare"], ["rank", "Ranking"], ["chk", "Checks"], ["speed", "Speed test"]];
   const bar0 = $("agTabs"), setBtn = bar0.querySelector('[data-t="set"]');
   for (const [k, n] of TABS) { const b = el("button", "", n); b.type = "button"; b.dataset.t = k; bar0.insertBefore(b, setBtn); }
   const host = $("specsMain").parentNode;
@@ -175,7 +175,7 @@
     const w = (p.parentNode && p.parentNode.clientWidth) || p.offsetWidth, narrow = w < 1150, edit = cur === "edit";
     p.classList.toggle("xmid", edit && narrow); p.classList.toggle("xtiny", edit && w < 700); document.body.classList.toggle("xstack", !edit && narrow);
     if (!edit && narrow) return;
-    const r = p.getBoundingClientRect(), k = p.offsetWidth ? r.width / p.offsetWidth : 1, bb = document.documentElement.classList.contains("ag-hb-on") ? 46 : 0, least = edit && narrow ? 340 : 520;
+    const r = p.getBoundingClientRect(), k = p.offsetWidth ? r.width / p.offsetWidth : 1, bb = document.documentElement.classList.contains("ag-hb-on") ? 46 : 0, least = edit && narrow ? (w < 700 ? 900 : 340) : 520;      // under 700 the boxes are one over the other: each keeps a proper height and the page scrolls
     let h = Math.max(least, Math.floor((window.innerHeight - (r.top + window.scrollY) - 14 - bb) / (k || 1))); p.style.setProperty("--xh", h + "px");
     const over = document.documentElement.scrollHeight - window.innerHeight;      // anything still below the window (a wrapped top row, the bar at the bottom): taken off
     if (over > 0 && over < h) { h = Math.max(least, h - Math.ceil(over / (k || 1))); p.style.setProperty("--xh", h + "px"); } }
@@ -183,11 +183,12 @@
 
   const wait = '<div class="xwait">Reading this PC first…</div>';
   function draw(t) { drawIn(t); if (t === cur) fit(); }      // a pane drawn again keeps its narrow-window layout
-  function drawIn(t) { const me = myBuild(); if (!me) { panes[t].innerHTML = wait; return; }
+  function drawIn(t) { if (t === "speed") { panes.speed.classList.add("xspeed"); window.agSpeed.draw(panes.speed); return; }      // speed.js: needs no scan
+    const me = myBuild(); if (!me) { panes[t].innerHTML = wait; return; }
     try { ({ edit: drawEdit, cmp: drawCmp, rank: drawRank, chk: drawChk })[t](me); } catch (e) { panes[t].innerHTML = '<div class="xwait bad">' + E(e.message) + "</div>"; try { } catch (x) {} }
     fit(); }
   setTimeout(() => { try { if (R()) remember(); } catch (e) {} }, 0);      // the scan may have finished before this file loaded
-  window.agX = { onScan() { try { remember(); } catch (e) {} if (cur !== "main" && cur !== "set") draw(cur); }, wireFetch: (el) => wireFetch(el), partsDate: () => P.date, mine() { const b = myBuild(); return b ? { build: b, s: scores(b) } : null; } };
+  window.agX = { onScan() { try { remember(); } catch (e) {} if (cur !== "main" && cur !== "set" && cur !== "speed") draw(cur); }, wireFetch: (el) => wireFetch(el), partsDate: () => P.date, mine() { const b = myBuild(); return b ? { build: b, s: scores(b) } : null; } };
   // (12-17) the Fetch again in Settings → AI/Internet: app.js runs before this file, so it is wired here
   try { wireFetch(document.getElementById("aiNetCard")); } catch (e) {}
 
