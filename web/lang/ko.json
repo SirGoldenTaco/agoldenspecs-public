@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "설정 → AI/인터넷",
  "✨ {1} is reading the report…": "✨ {1}이(가) 보고서를 읽는 중…",
  "It couldn't be explained: {1}": "설명할 수 없었습니다: {1}",
- "Set up in this app. AI: who answers": "이 앱에서 설정합니다. AI: 답변 주체",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "(끔은 숨김). 인터넷: 상단의 전환 버튼(끔이면 먼저 묻고 차단 목록을 표시). AI 선택과 무관하게 인터넷만 작동: 목록 아래 두 줄.",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "확인 → 확인은 확인 버튼을 누를 때만 해당 게임의 Steam 스토어 페이지에서 요구 사항을 읽습니다. PC 정보가 전송되지 않습니다.",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "설정 → AI/인터넷에서 선택한 AI가 이 장치를 쉬운 말로 설명하고 먼저 업그레이드할 항목을 알려줍니다",
  "Level": "레벨",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "속도 테스트: Cloudflare 서버로 이 연결이 얼마나 빠른지 측정",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "테스트 시작을 누를 때만 Cloudflare 서버로 이 연결을 측정합니다. 여는 모든 사이트와 마찬가지로 Cloudflare도 인터넷 주소를 볼 수 있습니다. 이 기기에 대한 정보는 전송되지 않습니다.",
  "Mbps": "Mbps",
- "ms": "ms"
+ "ms": "ms",
+ "Internet is off in this app.": "이 앱에서 인터넷이 꺼져 있습니다."
 }

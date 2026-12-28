@@ -223,7 +223,6 @@
  "A copy of how things are now is made first, so this can be undone. The app restarts its page afterwards.": "되돌릴 수 있도록 먼저 현재 상태의 사본을 만듭니다. 그런 다음 앱이 페이지를 다시 불러옵니다.",
  "Copies · {1} of {2} kept": "사본 · {2}개 중 {1}개 보관",
  "Search the copies": "사본 검색",
- "Backup comes with the phone version.": "백업은 휴대폰 버전에서 제공될 예정입니다.",
  "Loading…": "불러오는 중…",
  "Backup isn't in this version of the app yet.": "이 버전의 앱에는 아직 백업 기능이 없습니다.",
  "Copies of this app's settings, in the places you pick": "이 앱의 설정 사본을 원하는 위치에 보관",
@@ -492,5 +491,12 @@
  "Update": "업데이트",
  "Downloading…": "다운로드 중…",
  "Installing…": "설치 중…",
- "The download failed ({1}).": "다운로드하지 못했습니다({1})."
+ "The download failed ({1}).": "다운로드하지 못했습니다({1}).",
+ "A folder on this device": "이 기기의 폴더",
+ "this device": "이 기기",
+ "didn't work: that folder isn't there yet": "실패함: 해당 폴더가 아직 없습니다",
+ "Every copy is also kept inside the app. Uninstalling the app deletes those: turn on a folder or WebDAV to keep them.": "모든 복사본은 앱 안에도 보관됩니다. 앱을 제거하면 삭제되므로, 보관하려면 폴더나 WebDAV를 켜세요.",
+ "Update checks aren't set up in this build.": "이 빌드에서는 업데이트 확인이 설정되지 않았습니다.",
+ "GitHub's limit on update checks from this network is reached for now. Try again in an hour.": "이 네트워크에서 GitHub 업데이트 확인 한도에 도달했습니다. 1시간 후에 다시 시도하세요.",
+ "Saved: {1}": "저장됨: {1}"
 }

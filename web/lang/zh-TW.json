@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "設定 → AI/網際網路",
  "✨ {1} is reading the report…": "✨ {1} 正在閱讀報告…",
  "It couldn't be explained: {1}": "無法說明：{1}",
- "Set up in this app. AI: who answers": "在此應用程式中設定。AI：誰來回答",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "（關閉會隱藏它）。網路：頂部的開關（關閉會先詢問並列出被阻止的內容）。無論選擇哪個 AI，沒有 AI 的網路都能運作：清單下方的兩行。",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "檢查 → 檢查會從該遊戲的 Steam 商店頁面讀取需求，僅在您按下檢查時。不會傳送任何關於您 PC 的資訊。",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "在設定 → AI/網際網路中選擇的 AI 會用簡單的文字說明此裝置，並指出先升級什麼",
  "Level": "等級",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "速度測試：使用 Cloudflare 的伺服器測量此連線有多快",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "僅在您按下「開始測試」時，使用 Cloudflare 的伺服器測量此連線。Cloudflare 會看到您的網際網路位址，與您開啟的任何網站一樣。不會傳送有關此裝置的任何資訊。",
  "Mbps": "Mbps",
- "ms": "毫秒"
+ "ms": "毫秒",
+ "Internet is off in this app.": "此應用程式已關閉網際網路。"
 }

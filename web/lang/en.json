@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "Settings → AI/Internet",
  "✨ {1} is reading the report…": "✨ {1} is reading the report…",
  "It couldn't be explained: {1}": "It couldn't be explained: {1}",
- "Set up in this app. AI: who answers": "Set up in this app. AI: who answers",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first",
  "Level": "Level",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "Speed test: how fast this connection is, measured with Cloudflare's servers",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.",
  "Mbps": "Mbps",
- "ms": "ms"
+ "ms": "ms",
+ "Internet is off in this app.": "Internet is off in this app."
 }

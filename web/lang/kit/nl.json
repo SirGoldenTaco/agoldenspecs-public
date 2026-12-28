@@ -223,7 +223,6 @@
  "A copy of how things are now is made first, so this can be undone. The app restarts its page afterwards.": "Eerst wordt een kopie van de huidige stand gemaakt, zodat dit ongedaan kan worden. Daarna laadt de app zijn pagina opnieuw.",
  "Copies · {1} of {2} kept": "Kopieën · {1} van {2} bewaard",
  "Search the copies": "Kopieën doorzoeken",
- "Backup comes with the phone version.": "Back-up komt met de telefoonversie.",
  "Loading…": "Laden…",
  "Backup isn't in this version of the app yet.": "Back-up zit nog niet in deze versie van de app.",
  "Copies of this app's settings, in the places you pick": "Kopieën van de instellingen van deze app, op de plekken die je kiest",
@@ -492,5 +491,12 @@
  "Update": "Bijwerken",
  "Downloading…": "Downloaden…",
  "Installing…": "Installeren…",
- "The download failed ({1}).": "De download is mislukt ({1})."
+ "The download failed ({1}).": "De download is mislukt ({1}).",
+ "A folder on this device": "Een map op dit apparaat",
+ "this device": "dit apparaat",
+ "didn't work: that folder isn't there yet": "is niet gelukt: die map bestaat nog niet",
+ "Every copy is also kept inside the app. Uninstalling the app deletes those: turn on a folder or WebDAV to keep them.": "Elke kopie blijft ook in de app. Als je de app verwijdert, zijn die weg: zet een map of WebDAV aan om ze te bewaren.",
+ "Update checks aren't set up in this build.": "Updatecontroles zijn niet ingesteld in deze versie.",
+ "GitHub's limit on update checks from this network is reached for now. Try again in an hour.": "De limiet van GitHub voor updatecontroles vanaf dit netwerk is voorlopig bereikt. Probeer het over een uur opnieuw.",
+ "Saved: {1}": "Opgeslagen: {1}"
 }

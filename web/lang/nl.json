@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "Instellingen → AI/Internet",
  "✨ {1} is reading the report…": "✨ {1} leest het rapport…",
  "It couldn't be explained: {1}": "Kon niet worden uitgelegd: {1}",
- "Set up in this app. AI: who answers": "Ingesteld in deze app. AI: wie antwoordt",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "(Uit verbergt het). Internet: de schakelaar bovenaan (uit vraagt eerst en toont wat wordt gestopt). Internet zonder AI werkt ongeacht de gekozen AI: de twee regels onder de lijst.",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "Controles → Check leest de systeemvereisten van dat spel van de Steam-winkelpagina, alleen wanneer je op Check drukt. Er wordt niets over je PC verzonden.",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "De AI gekozen in Instellingen → AI/Internet legt dit apparaat uit in gewone taal en zegt wat je het beste eerst kunt upgraden",
  "Level": "Niveau",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "Snelheidstest: hoe snel deze verbinding is, gemeten met de servers van Cloudflare",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "Meet deze verbinding met de servers van Cloudflare, alleen als je op Test starten drukt. Cloudflare ziet je internetadres, zoals elke site die je opent. Er wordt niets over dit apparaat verstuurd.",
  "Mbps": "Mbps",
- "ms": "ms"
+ "ms": "ms",
+ "Internet is off in this app.": "Internet staat uit in deze app."
 }

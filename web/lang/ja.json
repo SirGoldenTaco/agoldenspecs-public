@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "設定 → AI/インターネット",
  "✨ {1} is reading the report…": "✨ {1} がレポートを読書中…",
  "It couldn't be explained: {1}": "説明できませんでした: {1}",
- "Set up in this app. AI: who answers": "このアプリで設定。AI: 回答者",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "(オフで非表示)。インターネット: 上部のスイッチ(オフは先に確認し、停止対象をリスト表示)。AIなしのインターネットはAIの選択に関係なく動作: リスト下の2行。",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "チェック → チェックは、チェックを押したときのみ、そのゲームのSteamストアページから要件を読み取ります。PCに関する情報は送信されません。",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "設定 → AI/インターネットで選択したAIが、このデバイスを平易な言葉で説明し、最初にアップグレードすべき項目を伝えます",
  "Level": "レベル",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "速度テスト: この接続の速さを Cloudflare のサーバーで測定します",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "「テストを開始」を押したときだけ、Cloudflare のサーバーでこの接続を測定します。Cloudflare には、開くどのサイトとも同じように、あなたのインターネット アドレスが見えます。このデバイスの情報は送信されません。",
  "Mbps": "Mbps",
- "ms": "ms"
+ "ms": "ms",
+ "Internet is off in this app.": "このアプリではインターネットがオフです。"
 }

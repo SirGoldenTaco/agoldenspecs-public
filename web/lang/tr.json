@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "Ayarlar → Yapay Zeka/İnternet",
  "✨ {1} is reading the report…": "✨ {1} raporu okuyor…",
  "It couldn't be explained: {1}": "Açıklanamadı: {1}",
- "Set up in this app. AI: who answers": "Bu uygulamada ayarlanır. Yapay Zeka: kim yanıtlar",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "(Kapalı gizler). İnternet: üstteki anahtar (kapalıysa önce sorar ve nelerin durduğunu listeler). Yapay Zeka seçilmeden İnternet her durumda çalışır: listenin altındaki iki satır.",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "Kontroller → Kontrol, yalnızca Kontrol'e bastığınızda o oyunun gereksinimlerini Steam mağaza sayfasından okur. Bilgisayarınızla ilgili hiçbir şey gönderilmez.",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "Ayarlar → Yapay Zeka/İnternet'te seçilen Yapay Zeka, bu cihazı sade sözlerle açıklar ve önce neyin yükseltilmesi gerektiğini söyler",
  "Level": "Seviye",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "Hız testi: bu bağlantının ne kadar hızlı olduğu, Cloudflare sunucularıyla ölçülür",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "Bu bağlantıyı yalnızca Testi başlat'a bastığınızda Cloudflare sunucularıyla ölçer. Cloudflare, açtığınız her site gibi internet adresinizi görür. Bu cihaz hakkında hiçbir şey gönderilmez.",
  "Mbps": "Mbps",
- "ms": "ms"
+ "ms": "ms",
+ "Internet is off in this app.": "Bu uygulamada internet kapalı."
 }

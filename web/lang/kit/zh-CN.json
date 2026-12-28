@@ -223,7 +223,6 @@
  "A copy of how things are now is made first, so this can be undone. The app restarts its page afterwards.": "会先为当前状态创建副本，以便撤销。之后应用会重新加载页面。",
  "Copies · {1} of {2} kept": "副本 · 已保留 {1}/{2}",
  "Search the copies": "搜索副本",
- "Backup comes with the phone version.": "备份功能将随手机版推出。",
  "Loading…": "正在加载…",
  "Backup isn't in this version of the app yet.": "此版本的应用尚不支持备份。",
  "Copies of this app's settings, in the places you pick": "将此应用的设置副本保存到你选择的位置",
@@ -492,5 +491,12 @@
  "Update": "更新",
  "Downloading…": "正在下载…",
  "Installing…": "正在安装…",
- "The download failed ({1}).": "下载失败（{1}）。"
+ "The download failed ({1}).": "下载失败（{1}）。",
+ "A folder on this device": "此设备上的文件夹",
+ "this device": "此设备",
+ "didn't work: that folder isn't there yet": "未成功：该文件夹尚不存在",
+ "Every copy is also kept inside the app. Uninstalling the app deletes those: turn on a folder or WebDAV to keep them.": "每份副本也会保存在应用内。卸载应用会删除这些副本：请开启文件夹或 WebDAV 以保留它们。",
+ "Update checks aren't set up in this build.": "此版本未设置更新检查。",
+ "GitHub's limit on update checks from this network is reached for now. Try again in an hour.": "此网络的 GitHub 更新检查次数暂时已达上限。请一小时后再试。",
+ "Saved: {1}": "已保存：{1}"
 }

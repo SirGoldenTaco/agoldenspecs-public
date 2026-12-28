@@ -223,7 +223,6 @@
  "A copy of how things are now is made first, so this can be undone. The app restarts its page afterwards.": "Najpierw powstaje kopia obecnego stanu, więc można to cofnąć. Potem aplikacja odświeży swoją stronę.",
  "Copies · {1} of {2} kept": "Kopie · przechowywane {1} z {2}",
  "Search the copies": "Szukaj w kopiach",
- "Backup comes with the phone version.": "Kopia zapasowa pojawi się w wersji na telefon.",
  "Loading…": "Wczytywanie…",
  "Backup isn't in this version of the app yet.": "Kopii zapasowej nie ma jeszcze w tej wersji aplikacji.",
  "Copies of this app's settings, in the places you pick": "Kopie ustawień tej aplikacji w wybranych przez Ciebie miejscach",
@@ -492,5 +491,12 @@
  "Update": "Aktualizuj",
  "Downloading…": "Pobieranie…",
  "Installing…": "Instalowanie…",
- "The download failed ({1}).": "Pobieranie nie powiodło się ({1})."
+ "The download failed ({1}).": "Pobieranie nie powiodło się ({1}).",
+ "A folder on this device": "Folder na tym urządzeniu",
+ "this device": "to urządzenie",
+ "didn't work: that folder isn't there yet": "nie udało się: ten folder jeszcze nie istnieje",
+ "Every copy is also kept inside the app. Uninstalling the app deletes those: turn on a folder or WebDAV to keep them.": "Każda kopia jest też przechowywana w aplikacji. Odinstalowanie aplikacji je usuwa: włącz folder lub WebDAV, aby je zachować.",
+ "Update checks aren't set up in this build.": "Sprawdzanie aktualizacji nie jest dostępne w tej wersji.",
+ "GitHub's limit on update checks from this network is reached for now. Try again in an hour.": "Limit GitHuba na sprawdzanie aktualizacji z tej sieci został na razie osiągnięty. Spróbuj ponownie za godzinę.",
+ "Saved: {1}": "Zapisano: {1}"
 }

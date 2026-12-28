@@ -223,7 +223,6 @@
  "A copy of how things are now is made first, so this can be undone. The app restarts its page afterwards.": "元に戻せるよう、先に現在の状態のコピーを作成します。その後、アプリのページが再読み込みされます。",
  "Copies · {1} of {2} kept": "コピー · {1} / {2} 件を保持",
  "Search the copies": "コピーを検索",
- "Backup comes with the phone version.": "バックアップはスマホ版で対応予定です。",
  "Loading…": "読み込み中…",
  "Backup isn't in this version of the app yet.": "このバージョンのアプリはまだバックアップに対応していません。",
  "Copies of this app's settings, in the places you pick": "このアプリの設定のコピーを、選んだ場所に保存",
@@ -492,5 +491,12 @@
  "Update": "更新",
  "Downloading…": "ダウンロード中…",
  "Installing…": "インストール中…",
- "The download failed ({1}).": "ダウンロードに失敗しました（{1}）。"
+ "The download failed ({1}).": "ダウンロードに失敗しました（{1}）。",
+ "A folder on this device": "このデバイスのフォルダー",
+ "this device": "このデバイス",
+ "didn't work: that folder isn't there yet": "失敗しました: そのフォルダーはまだありません",
+ "Every copy is also kept inside the app. Uninstalling the app deletes those: turn on a folder or WebDAV to keep them.": "コピーはアプリ内にも保存されます。アプリをアンインストールするとそれらは削除されます。残すには、フォルダーまたは WebDAV をオンにしてください。",
+ "Update checks aren't set up in this build.": "このビルドではアップデート確認が無効になっています。",
+ "GitHub's limit on update checks from this network is reached for now. Try again in an hour.": "このネットワークからのアップデート確認は、GitHub の上限に達しました。1 時間後にもう一度お試しください。",
+ "Saved: {1}": "保存しました: {1}"
 }

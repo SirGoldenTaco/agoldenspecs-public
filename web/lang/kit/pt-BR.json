@@ -223,7 +223,6 @@
  "A copy of how things are now is made first, so this can be undone. The app restarts its page afterwards.": "Primeiro é feita uma cópia do estado atual, para que isso possa ser desfeito. Depois o app recarrega a página.",
  "Copies · {1} of {2} kept": "Cópias · {1} de {2} mantidas",
  "Search the copies": "Pesquisar nas cópias",
- "Backup comes with the phone version.": "O backup chega com a versão para celular.",
  "Loading…": "Carregando…",
  "Backup isn't in this version of the app yet.": "O backup ainda não está nesta versão do app.",
  "Copies of this app's settings, in the places you pick": "Cópias das configurações deste app, nos locais que você escolher",
@@ -492,5 +491,12 @@
  "Update": "Atualizar",
  "Downloading…": "Baixando…",
  "Installing…": "Instalando…",
- "The download failed ({1}).": "O download falhou ({1})."
+ "The download failed ({1}).": "O download falhou ({1}).",
+ "A folder on this device": "Uma pasta neste dispositivo",
+ "this device": "este dispositivo",
+ "didn't work: that folder isn't there yet": "não funcionou: essa pasta ainda não existe",
+ "Every copy is also kept inside the app. Uninstalling the app deletes those: turn on a folder or WebDAV to keep them.": "Cada cópia também fica dentro do app. Ao desinstalar o app, elas são apagadas: ative uma pasta ou o WebDAV para mantê-las.",
+ "Update checks aren't set up in this build.": "As verificações de atualização não estão configuradas nesta versão.",
+ "GitHub's limit on update checks from this network is reached for now. Try again in an hour.": "O limite do GitHub para verificar atualizações a partir desta rede foi atingido por enquanto. Tente de novo em uma hora.",
+ "Saved: {1}": "Salvo: {1}"
 }

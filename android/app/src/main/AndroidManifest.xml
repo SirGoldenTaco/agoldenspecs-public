@@ -42,5 +42,6 @@
         </provider>
         <!-- Settings → Where files are saved: Android's folder picker, then moving the files already saved -->
         <activity android:name=".SaveDirActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name=".BackupActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

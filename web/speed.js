@@ -221,7 +221,7 @@
     box.innerHTML = f.map(factHtml).join("");
     pane.querySelector(".spcurve.d").innerHTML = curveSvg(r && r.cd, BLUE); pane.querySelector(".spcurve.u").innerHTML = curveSvg(r && r.cu, TEAL);
     const st = pane.querySelector(".spstate"); st.className = "spstate" + (bad ? " bad" : !run && !msg && r && (r.held || r.load) ? " held" : "");
-    st.textContent = run ? STEP[now.step] || "" : msg ? msg : r ? T("Tested {1} · {2} MB used", when(r.at), nf(r.mb || 0, 0)) + (r.held ? DOT() + T(HELD) : "") + (r.load ? DOT(r.held) + T(PCBUSY, r.load) : "") : T("Press Start test to measure this connection.");
+    st.textContent = run ? STEP[now.step] || "" : msg ? msg : r ? T("Tested {1} · {2} MB used", when(r.at), nf(r.mb || 0, 0)) + (r.held ? DOT() + T(HELD) : "") + (r.load ? DOT(r.held) + T(PCBUSY, r.load) : "") : netOff() ? T("Internet is off in this app.") : T("Press Start test to measure this connection.");
   }
   function draw(p) {
     if (p) pane = p; if (!pane) return; const l = tests(), r = current(), sz = sizeNow(), off = netOff();

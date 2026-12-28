@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(0xFF000000);
         web.addJavascriptInterface(new Danger(this, web), "AGDanger");      // Settings → Danger zone (reset / uninstall)
         web.addJavascriptInterface(new Vault(this, web), "agVault");        // secrets (keys, tokens) encrypted with the Android Keystore; the page uses window.agVault
+        web.addJavascriptInterface(new Backup(this, web), "AGBackup");      // Settings â†’ Backup (kit backup.html)
         web.addJavascriptInterface(new Bridge(), "AndroidNative");
         web.addJavascriptInterface(new SaveDir.Bridge(this, web, APP), "AGSaveDir");      // Settings → Where files are saved
         // the page says which theme is on (Dark, Light, AMOLED) and its background colour: the phone's bars match it
@@ -80,8 +81,8 @@ public class MainActivity extends Activity {
         web.setFocusable(true);
         web.setFocusableInTouchMode(true);
         setContentView(web);
-        if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl("file:///android_asset/index.html");
+        // nothing to bring back when Android restarted the screen before the page was ever loaded: then load it (it stayed black)
+        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl("file:///android_asset/index.html");
     }
 
     private boolean openExternal(String url) {

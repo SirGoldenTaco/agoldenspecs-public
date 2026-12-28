@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "设置 → AI/互联网",
  "✨ {1} is reading the report…": "✨ {1} 正在阅读报告…",
  "It couldn't be explained: {1}": "无法解释：{1}",
- "Set up in this app. AI: who answers": "在此应用中设置。AI：谁回答",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "（关闭会隐藏它）。互联网：顶部的开关（关闭时先询问并列出阻止项）。无论选择哪种 AI，无 AI 的互联网均可用：列表下方的两行。",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "检查 → 检查仅在你按下检查时，从该游戏的 Steam 商店页面读取其要求。不会发送任何关于你电脑的信息。",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "在设置 → AI/互联网 中选择的 AI 会用通俗语言解释此设备，并说明优先升级什么",
  "Level": "等级",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "速度测试：使用 Cloudflare 的服务器测量此连接有多快",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "仅在您按下“开始测试”时，使用 Cloudflare 的服务器测量此连接。Cloudflare 会看到您的互联网地址，与您打开的任何网站一样。不会发送有关此设备的任何信息。",
  "Mbps": "Mbps",
- "ms": "毫秒"
+ "ms": "毫秒",
+ "Internet is off in this app.": "此应用已关闭互联网。"
 }

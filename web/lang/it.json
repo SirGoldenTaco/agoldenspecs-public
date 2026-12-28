@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "Impostazioni → IA/Internet",
  "✨ {1} is reading the report…": "✨ {1} sta leggendo il report…",
  "It couldn't be explained: {1}": "Impossibile spiegarlo: {1}",
- "Set up in this app. AI: who answers": "Configurato in questa app. IA: chi risponde",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "(Spento lo nasconde). Internet: l'interruttore in alto (spento chiede prima ed elenca cosa blocca). Internet senza IA funziona con qualsiasi IA selezionata: le due righe sotto l'elenco.",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "Controlli → Controlla legge i requisiti di quel gioco dalla sua pagina store di Steam, solo quando premi Controlla. Nessun dato sul tuo PC viene inviato.",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "L'IA selezionata in Impostazioni → IA/Internet spiega questo dispositivo in parole piane e dice cosa aggiornare per primo",
  "Level": "Livello",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "Test di velocità: quanto è veloce questa connessione, misurata con i server di Cloudflare",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "Misura questa connessione con i server di Cloudflare, solo quando premi Avvia test. Cloudflare vede il tuo indirizzo internet, come ogni sito che apri. Non viene inviato nulla su questo dispositivo.",
  "Mbps": "Mbps",
- "ms": "ms"
+ "ms": "ms",
+ "Internet is off in this app.": "Internet è disattivato in questa app."
 }

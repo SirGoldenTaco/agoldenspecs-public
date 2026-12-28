@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "Налаштування → ШІ/Інтернет",
  "✨ {1} is reading the report…": "✨ {1} читає звіт…",
  "It couldn't be explained: {1}": "Не вдалося пояснити: {1}",
- "Set up in this app. AI: who answers": "Налаштовано в цій програмі. ШІ: хто відповідає",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "(Вимкнено приховує це). Інтернет: перемикач зверху (вимкнено спочатку запитує та перелічує, що зупиняється). Інтернет без ШІ працює незалежно від вибраного ШІ: два рядки під списком.",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "Перевірки → Перевірка читає вимоги цієї гри зі сторінки магазину Steam, лише коли ви натискаєте Перевірка. Жодна інформація про ваш ПК не надсилається.",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "ШІ, вибраний у Налаштуваннях → ШІ/Інтернет, пояснює цей пристрій простими словами та каже, що оновити першим",
  "Level": "Рівень",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "Тест швидкості: наскільки швидке це з'єднання, вимірюється із серверами Cloudflare",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "Вимірює це з'єднання із серверами Cloudflare, лише коли ви натискаєте «Почати тест». Cloudflare бачить вашу інтернет-адресу, як і будь-який сайт, що ви відкриваєте. Про цей пристрій нічого не надсилається.",
  "Mbps": "Мбіт/с",
- "ms": "мс"
+ "ms": "мс",
+ "Internet is off in this app.": "Інтернет вимкнено в цій програмі."
 }

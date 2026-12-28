@@ -223,7 +223,6 @@
  "A copy of how things are now is made first, so this can be undone. The app restarts its page afterwards.": "Спершу створюється копія поточного стану, тож це можна скасувати. Потім застосунок перезавантажить свою сторінку.",
  "Copies · {1} of {2} kept": "Копії · зберігається {1} з {2}",
  "Search the copies": "Пошук у копіях",
- "Backup comes with the phone version.": "Резервне копіювання з'явиться у версії для телефона.",
  "Loading…": "Завантаження…",
  "Backup isn't in this version of the app yet.": "У цій версії застосунку резервного копіювання ще немає.",
  "Copies of this app's settings, in the places you pick": "Копії налаштувань цього застосунку в місцях, які ви виберете",
@@ -492,5 +491,12 @@
  "Update": "Оновити",
  "Downloading…": "Завантаження…",
  "Installing…": "Встановлення…",
- "The download failed ({1}).": "Не вдалося завантажити ({1})."
+ "The download failed ({1}).": "Не вдалося завантажити ({1}).",
+ "A folder on this device": "Папка на цьому пристрої",
+ "this device": "цей пристрій",
+ "didn't work: that folder isn't there yet": "не вдалося: такої папки ще немає",
+ "Every copy is also kept inside the app. Uninstalling the app deletes those: turn on a folder or WebDAV to keep them.": "Кожна копія також зберігається в програмі. Після видалення програми вони зникають: увімкніть папку або WebDAV, щоб зберегти їх.",
+ "Update checks aren't set up in this build.": "Перевірки оновлень не налаштовані в цій збірці.",
+ "GitHub's limit on update checks from this network is reached for now. Try again in an hour.": "Ліміт GitHub на перевірку оновлень із цієї мережі поки вичерпано. Спробуйте знову через годину.",
+ "Saved: {1}": "Збережено: {1}"
 }

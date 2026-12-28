@@ -704,8 +704,6 @@
  "Settings → AI/Internet": "Настройки → ИИ/Интернет",
  "✨ {1} is reading the report…": "✨ {1} читает отчёт…",
  "It couldn't be explained: {1}": "Не удалось объяснить: {1}",
- "Set up in this app. AI: who answers": "Настроено в этом приложении. ИИ: кто отвечает",
- "(Off hides it). Internet: the switch at the top (off asks first and lists what stops). Internet without AI works whatever AI is picked: the two lines under the list.": "(Выкл скрывает это). Интернет: переключатель сверху (выкл сначала спрашивает и показывает список того, что блокируется). Интернет без ИИ работает независимо от выбранного ИИ: две строки под списком.",
  "Checks → Check reads that game's requirements from its Steam store page, only when you press Check. Nothing about your PC is sent.": "Проверки → Проверка читает требования этой игры со страницы в Steam, только когда вы нажимаете Проверка. Никакие данные о вашем ПК не отправляются.",
  "The AI picked in Settings → AI/Internet explains this device in plain words and says what to upgrade first": "ИИ, выбранный в Настройках → ИИ/Интернет, объясняет это устройство простыми словами и говорит, что улучшить в первую очередь",
  "Level": "Уровень",
@@ -788,5 +786,6 @@
  "Speed test: how fast this connection is, measured with Cloudflare's servers": "Тест скорости: насколько быстрое это соединение, измеряется с серверами Cloudflare",
  "Measures this connection with Cloudflare's servers, only when you press Start test. Cloudflare sees your internet address, like any site you open. Nothing about this device is sent.": "Измеряет это соединение с серверами Cloudflare, только когда вы нажимаете «Начать тест». Cloudflare видит ваш интернет-адрес, как и любой сайт, который вы открываете. Об этом устройстве ничего не отправляется.",
  "Mbps": "Мбит/с",
- "ms": "мс"
+ "ms": "мс",
+ "Internet is off in this app.": "Интернет отключён в этом приложении."
 }
