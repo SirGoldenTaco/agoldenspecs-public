@@ -50,7 +50,6 @@
  "Check for updates when the app opens": "アプリ起動時にアップデートを確認",
  "Chemistry": "化学",
  "Chip code": "チップコード",
- "Claude API key (sk-ant-…)": "Claude APIキー (sk-ant-…)",
  "Claude couldn't explain it: {1}": "Claude は説明できませんでした: {1}",
  "Claude explains this device in plain words and says what to upgrade first (Settings → Claude)": "Claude がこのデバイスをわかりやすく説明し、最初に何をアップグレードすべきかを示します (設定 → Claude)",
  "Cold": "低温",

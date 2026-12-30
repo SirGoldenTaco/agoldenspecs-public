@@ -1,5 +1,7 @@
-<!-- source-sha256: cab8bc98e48afd73bb8b26b5bd71b186898d7bfbced6040ff1d159ee77014ce0 -->
+<!-- source-sha256: 23c2b5531302c3e9dd777c647f5c9e52c701721ee2558e6fc43ca2b1fed642ce -->
 > Cette page a été traduite automatiquement et peut contenir des erreurs. La page en anglais fait foi : [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
 
 # aGoldenSpecs
 
@@ -66,7 +68,7 @@ La première fois que vous l'ouvrez (et une fois après une mise à jour), un co
 - **Pas de numéros de série, pas d'adresses MAC, pas d'adresses IP, pas de noms Wi-Fi :** ils ne sont jamais collectés. Un adaptateur réseau dont la vitesse n'est pas signalée par Windows affiche **Unknown** au lieu d'un nombre inventé.
 - **Save a report by itself (optionnel, désactivé) :** enregistre un nouveau rapport lorsque quelque chose a changé. Désactivé : les rapports ne sont enregistrés que lorsque vous appuyez sur Save.
 - **Updates :** *Check for updates* (en haut et dans Settings → Updates ; Android : tirer vers le bas) ouvre un écran avec chaque étape ; installé uniquement lorsque vous appuyez sur Update. *Check for updates when the app opens* est optionnel. *Install right away when I press Check for updates* (Settings → Updates, désactivé) installe une version qu'une vérification que vous avez lancée trouve.
-- **Your look :** thèmes Light, Dark et AMOLED, taille du texte, options de la barre système et *Start with Windows* (Linux : *Start when I sign in*), tous désactivés. Sur Linux, l'icône de la barre système nécessite la prise en charge d'AppIndicator (sur GNOME, une extension).
+- **Your look :** thèmes Light, Dark et AMOLED, taille du texte, animations, options de la barre système et *Start with Windows* (Linux : *Start when I sign in*), tous désactivés. Sur Linux, l'icône de la barre système nécessite la prise en charge d'AppIndicator (sur GNOME, une extension).
 
 **Tout est désactivé au départ.** Chaque interrupteur dans Paramètres est désactivé la première fois que vous ouvrez l'application (Internet aussi, et IA sur Off), et l'application ne passe pas en ligne tant que vous n'avez pas activé Internet et appuyé sur quelque chose (ou appuyé sur *Check for updates*). Le thème suit le réglage clair / sombre de votre appareil jusqu'à ce que vous en choisissiez un.
 
@@ -244,7 +246,7 @@ comme n'importe quelle application (appui long sur son icône → Uninstall) : s
 - Windows 10 / 11 (64 bits), Linux (64 bits), Android 10 ou plus récent, Android TV / Google TV.
 - Certains détails dépendent de ce que le matériel signale (les ordinateurs portables, les machines virtuelles et les téléviseurs en signalent moins).
 - Un projet de loisir, fourni en l'état, sans garantie.
-- Vous avez trouvé un bug ? [Ouvrir un problème](../../issues/new/choose) (ne pas y inclure de détails personnels). Un problème de sécurité ? Voir [SECURITY.md](.github/SECURITY.md).
+- Vous avez trouvé un bug ? [Ouvrir un problème](../../issues/new/choose) (ne pas y inclure de détails personnels). Un problème de sécurité ? Voir [SECURITY.md](.github/SECURITY.md). Dans l'app : **Paramètres → Proposer une idée ou signaler un bug** (ouvre cette page ; l'app elle-même n'envoie rien).
 
 ## Ce qui a changé
 

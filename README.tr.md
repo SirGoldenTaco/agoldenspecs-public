@@ -1,5 +1,7 @@
-<!-- source-sha256: cab8bc98e48afd73bb8b26b5bd71b186898d7bfbced6040ff1d159ee77014ce0 -->
+<!-- source-sha256: 23c2b5531302c3e9dd777c647f5c9e52c701721ee2558e6fc43ca2b1fed642ce -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
 
 # aGoldenSpecs
 
@@ -66,7 +68,7 @@ Uygulama, cihazınızın diline sahipse o dilde, yoksa İngilizce olarak açıl�
 - **Seri numarası yok, MAC adresi yok, IP adresi yok, Wi-Fi adı yok:** asla toplanmazlar. Hızını Windows raporlamayan bir ağ adaptörü, uydurma bir sayı yerine **Bilinmiyor** gösterir.
 - **Bir raporu tek başına kaydet (isteğe bağlı, kapalı):** bir şey değiştiğinde yeni bir rapor kaydeder. Kapalı: raporlar yalnızca Kaydet'e bastığınızda kaydedilir.
 - **Güncellemeler:** *Güncellemeleri kontrol et* (üstte ve Ayarlar → Güncellemeler'de; Android: aşağı çekin), her adımı içeren bir ekran açar; yalnızca Güncelle'ye bastığınızda yüklenir. *Uygulama açıldığında güncellemeleri kontrol et* isteğe bağlıdır. *Güncellemeleri kontrol et'e bastığımda hemen yükle* (Ayarlar → Güncellemeler, kapalı), başlattığınız bir kontrolün bulduğu bir sürümü yükler.
-- **Görünümünüz:** Açık, Koyu ve AMOLED temaları, metin boyutu, tepsisi seçenekleri ve *Windows ile başlat* (Linux: *Giriş yaptığımda başlat*), hepsi kapalı. Linux'ta tepsi simgesi AppIndicator desteğine ihtiyaç duyar (GNOME'da bir eklenti).
+- **Görünümünüz:** Açık, Koyu ve AMOLED temaları, metin boyutu, hareket, sistem tepsisi seçenekleri ve *Windows ile başlat* (Linux: *Giriş yaptığımda başlat*), hepsi kapalı. Linux'ta tepsi simgesi AppIndicator desteğine ihtiyaç duyar (GNOME'da bir eklenti).
 
 **Her şey kapalı başlar.** Ayarlar'daki her anahtar, uygulamayı ilk açtığınızda kapalıdır (İnternet de dahil, AI ise Off konumundadır) ve İnternet'i açıp bir şeye basmadığınızda (veya *Güncelleme kontrol et*'e basmadığınızda) uygulama çevrimiçi olmaz. Tema, siz bir seçim yapana kadar cihazınızın açık / koyu ayarını takip eder.
 
@@ -178,7 +180,7 @@ Her soru ve mesaj, kendi görünümüne sahip olan uygulamanın kendi açılır 
   ```
 
 - **SHA-256 and VirusTotal:** her sürüm, her dosyanın SHA-256 değerini listeler ve VirusTotal taramasına bağlantı verir (yaklaşık 70 antivirüs motoru).
-- **No log server:** uygulamanın log veya rapor göndermek için bir adresi yoktur.
+- **Log sunucusu yok:** uygulamanın log veya rapor göndermek için bir adresi yoktur.
 - **The Android signing key** yalnızca aGolden public editions sürümlerine aittir; sertifikası hiçbir kişiyi isimlendirmez (`CN=aGolden public edition`).
 - **Build it yourself:** repoyu fork'la ve *Build apps* iş akışını çalıştır veya bilgisayarında:
 
@@ -239,7 +241,7 @@ uygulama gibi kaldırın (simgesine uzun basın → Kaldır): ayarları ve anaht
 - Windows 10 / 11 (64-bit), Linux (64-bit), Android 10 veya daha yeni, Android TV / Google TV.
 - Bazı detaylar, donanımın bildirdiği bilgilere bağlıdır (dizüstü bilgisayarlar, sanal makineler ve TV'ler daha az bilgi bildirir).
 - Bir hobi projesidir, olduğu gibi sağlanmakta olup garanti verilmemektedir.
-- Bir hata mı buldunuz? [Bir sorun açın](../../issues/new/choose) (kişisel bilgileri içerisine dahil etmeyin). Bir güvenlik sorunu mu var? [SECURITY.md](.github/SECURITY.md) dosyasına bakın.
+- Bir hata mı buldunuz? [Bir sorun açın](../../issues/new/choose) (kişisel bilgileri içerisine dahil etmeyin). Bir güvenlik sorunu mu var? [SECURITY.md](.github/SECURITY.md) dosyasına bakın. Uygulamada: **Ayarlar → Fikir öner veya hata bildir** (bu sayfayı açar; uygulamanın kendisi hiçbir şey göndermez).
 
 ## Neler değişti
 

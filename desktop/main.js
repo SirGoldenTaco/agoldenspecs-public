@@ -32,7 +32,7 @@ if (!require("./single").claim(app, "aGoldenSpecs")) return;      // one copy at
 app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });      // also brings it back from the tray
 
 function createWindow() {
-  win = new BrowserWindow({
+  win = new BrowserWindow({ ...require("./frame").opts(),
     width: 1100, height: 980, minWidth: 380, minHeight: 500, title: APP, autoHideMenuBar: true, backgroundColor: "#14161a",
     icon: path.join(__dirname, "icon.png"),
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true },
@@ -48,6 +48,7 @@ function createWindow() {
 }
 
 ipcMain.handle("app-version", () => app.getVersion());
+ipcMain.handle("country", () => app.getLocaleCountryCode());      // the country set in the system, for prices in its money
 
 /* ---- the scan (systeminformation, in this process) */
 const { collect } = require("./collect");
@@ -113,7 +114,6 @@ function insideDir(dir, p) {
   return rel === "" || (rel !== ".." && !rel.startsWith(".." + path.sep) && !path.isAbsolute(rel));
 }
 ipcMain.handle("open-path", (_e, p) => (insideDir(saveDir(), p) ? shell.openPath(path.resolve(p)) : null));
-ipcMain.handle("show-path", (_e, p) => { if (insideDir(saveDir(), p)) shell.showItemInFolder(path.resolve(p)); });
 ipcMain.handle("open-folder", () => { fs.mkdirSync(saveDir(), { recursive: true }); return shell.openPath(saveDir()); });
 
 /* ---- Checks → Can it run this game?: the game's requirements from its Steam store page, only when Check is pressed.

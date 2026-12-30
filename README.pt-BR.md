@@ -1,5 +1,7 @@
-<!-- source-sha256: cab8bc98e48afd73bb8b26b5bd71b186898d7bfbced6040ff1d159ee77014ce0 -->
+<!-- source-sha256: 23c2b5531302c3e9dd777c647f5c9e52c701721ee2558e6fc43ca2b1fed642ce -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
 
 # aGoldenSpecs
 
@@ -66,7 +68,7 @@ Na primeira vez que você abrir (e uma vez após uma atualização), um breve **
 - **Sem números de série, sem endereços MAC, sem endereços IP, sem nomes de Wi-Fi:** eles nunca são coletados. Um adaptador de rede cuja velocidade o Windows não relata mostra **Desconhecido** em vez de um número inventado.
 - **Salvar um relatório por si só (opcional, desligado):** salva um novo relatório quando algo mudou. Desligado: relatórios são salvos apenas quando você pressiona Salvar.
 - **Atualizações:** *Verificar atualizações* (no topo e em Configurações → Atualizações; Android: puxe para baixo) abre uma tela com cada etapa; instalado apenas quando você pressiona Atualizar. *Verificar atualizações ao abrir o app* é opcional. *Instalar imediatamente quando eu pressionar Verificar atualizações* (Configurações → Atualizações, desligado) instala uma versão que uma verificação iniciada por você encontra.
-- **Seu visual:** temas Claro, Escuro e AMOLED, tamanho do texto, opções da bandeja e *Iniciar com o Windows* (Linux: *Iniciar quando eu fizer login*), todos desligados. No Linux, o ícone da bandeja precisa de suporte a AppIndicator (no GNOME, uma extensão).
+- **Seu visual:** temas Claro, Escuro e AMOLED, tamanho do texto, movimento, opções da bandeja e *Iniciar com o Windows* (Linux: *Iniciar quando eu fizer login*), todos desligados. No Linux, o ícone da bandeja precisa de suporte a AppIndicator (no GNOME, uma extensão).
 
 **Tudo começa desligado.** Todas as chaves em Configurações estão desligadas na primeira vez que você abre o app (Internet também, e IA em Off), e o app não vai online até você ligar Internet e pressionar algo (ou pressionar *Check for updates*). O tema segue a configuração de claro / escuro do seu dispositivo até você escolher um.
 
@@ -244,7 +246,7 @@ como qualquer app (pressione e segure seu ícone → Uninstall): suas configura�
 - Windows 10 / 11 (64 bits), Linux (64 bits), Android 10 ou mais recente, Android TV / Google TV.
 - Alguns detalhes dependem do que o hardware relata (notebooks, máquinas virtuais e TVs relatam menos).
 - Um projeto de hobby, fornecido como está, sem garantia.
-- Encontrou um bug? [Abra uma issue](../../issues/new/choose) (mantenha detalhes pessoais fora dela). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md).
+- Encontrou um bug? [Abra uma issue](../../issues/new/choose) (mantenha detalhes pessoais fora dela). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md). No app: **Configurações → Sugerir uma ideia ou relatar um bug** (abre esta página; o app em si não envia nada).
 
 ## O que mudou
 

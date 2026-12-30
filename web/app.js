@@ -610,6 +610,9 @@ function start() {
   AGC.netUses(["Fetch again: the newest parts list for the scores (Build editor, Compare, Ranking keep the list inside the app)", "Checks → Check: a game's requirements from its Steam store page", "Speed test: how fast this connection is, measured with Cloudflare's servers"]);
   /* ✨ Explain it: Claude reads the detailed report and explains the device in plain words: what it's good and weak at,
      what to upgrade first and roughly what that costs, and anything that looks wrong (a slow drive, too little memory…) */
+  // prices in your own money: the country set in Windows/Linux, or in the phone's language; unknown = US dollars
+  const moneyOf = (cc) => { let n = ""; try { n = /^[A-Z]{2}$/.test(cc || "") ? new Intl.DisplayNames(["en"], { type: "region" }).of(cc) : ""; } catch (e) {} return n && n !== cc ? "the currency used in " + n + ", named with the price" : "US dollars"; };
+  const country = async () => { let c = ""; try { c = window.native && window.native.country ? await window.native.country() : ""; } catch (e) {} return String(c || (/-([A-Z]{2})\b/.exec(navigator.language || "") || [])[1] || "").toUpperCase(); };
   $("aiBtn").onclick = async () => {
     const c = $("aiCard"); c.hidden = false;
     if (!report) { c.textContent = "Wait for the scan to finish."; return; }
@@ -617,8 +620,9 @@ function start() {
     c.textContent = "✨ " + AGC.name() + " is reading the report…"; $("aiBtn").disabled = true;
     const was = level; level = 2; const txt = makeTxt(); level = was;
     try {
+      const money = moneyOf(await country());
       const j = await AGC.ask("agoldenspecs", { model: "claude-sonnet-5-5", max_tokens: 1500, messages: [{ role: "user", content: "Here is a device's spec report:\n\n" + txt.slice(0, 40000) +
-        "\n\nExplain it for its owner in plain words (Markdown, short): 1) what this device is and what it's good at, 2) its weak spots, 3) what to upgrade first if anything (and a rough price in Canadian dollars), 4) anything in the report that looks wrong or worth checking. Keep it under 300 words." }] });
+        "\n\nExplain it for its owner in plain words (Markdown, short): 1) what this device is and what it's good at, 2) its weak spots, 3) what to upgrade first if anything (and a rough price in " + money + "), 4) anything in the report that looks wrong or worth checking. Keep it under 300 words." }] });
       c.innerHTML = '<div class="sec">✨ ' + AGC.name().replace(/[<>&]/g, '') + '</div>' + AGC.md(AGC.text(j));
     } catch (e) { c.textContent = "It couldn't be explained: " + e.message; }
     finally { $("aiBtn").disabled = false; }
@@ -727,11 +731,11 @@ start();
   function fit() {
     const lock = document.body.classList.contains("xsN") && !document.body.classList.contains("ag-set") && main.offsetParent !== null;   // only the Specs tab: the others and Settings scroll (12-22: Settings leaves the Specs part in the page under it, so it was locked too)
     document.documentElement.classList.toggle("xsNlock", lock); if (lock && scrollY) scrollTo(0, 0);
-    if (!document.body.classList.contains("xsN")) { L.style.height = ""; R.style.height = ""; R.style.marginTop = ""; return; }
+    if (!document.body.classList.contains("xsN")) { L.style.height = ""; R.style.height = ""; L.style.marginTop = R.style.marginTop = ""; return; }
     const hb = document.getElementById("ag-hb");                 // the "More aGolden apps" bar at the bottom, when it's on
-    const k = (L.offsetHeight && L.getBoundingClientRect().height / L.offsetHeight) || 1, t = L.getBoundingClientRect().top; if (!t && !L.offsetParent) return;
+    const k = (L.offsetHeight && L.getBoundingClientRect().height / L.offsetHeight) || 1, t = main.getBoundingClientRect().top; if (!t && !L.offsetParent) return;
     const h = Math.max(320, Math.floor(((hb && getComputedStyle(hb).display !== "none" && hb.getBoundingClientRect().height ? hb.getBoundingClientRect().top : innerHeight) - t - 12) / k)), bar = $("agname"), dy = bar ? Math.max(0, Math.ceil((bar.getBoundingClientRect().bottom + 10 - t) / k)) : 0;
-    L.style.height = h + "px"; R.style.height = h - dy + "px"; R.style.marginTop = dy + "px"; }   // the picture starts under Check for updates and Settings
+    L.style.height = R.style.height = h - dy + "px"; L.style.marginTop = R.style.marginTop = dy + "px"; }   // both start under the app's top row (12-29: the left side slid under it, the score ring was cut)
   function place() {
     const on = wide(); document.body.classList.toggle("xsN", on);
     if (on && L.parentNode !== main) {

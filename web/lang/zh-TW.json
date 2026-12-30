@@ -50,7 +50,6 @@
  "Check for updates when the app opens": "應用程式啟動時檢查更新",
  "Chemistry": "化學",
  "Chip code": "晶片代碼",
- "Claude API key (sk-ant-…)": "Claude API 金鑰 (sk-ant-…)",
  "Claude couldn't explain it: {1}": "Claude 無法解釋：{1}",
  "Claude explains this device in plain words and says what to upgrade first (Settings → Claude)": "Claude 以簡潔易懂的語言解釋此裝置，並說明首先升級哪個部分 (設定 → Claude)",
  "Cold": "過冷",

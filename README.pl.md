@@ -1,5 +1,7 @@
-<!-- source-sha256: cab8bc98e48afd73bb8b26b5bd71b186898d7bfbced6040ff1d159ee77014ce0 -->
+<!-- source-sha256: 23c2b5531302c3e9dd777c647f5c9e52c701721ee2558e6fc43ca2b1fed642ce -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
 
 # aGoldenSpecs
 
@@ -66,7 +68,7 @@ Przy pierwszym otwarciu (oraz raz po aktualizacji) krótkie **Start setup** prze
 - **Brak numerów seryjnych, brak adresów MAC, brak adresów IP, brak nazw Wi-Fi:** nigdy nie są zbierane. Adapter sieciowy, którego prędkości Windows nie raportuje, wyświetla **Nieznany** zamiast wymyślonej liczby.
 - **Zapisz raport samodzielnie (opcjonalnie, wyłączone):** zapisuje nowy raport, gdy coś się zmieniło. Wyłączone: raporty są zapisywane tylko, gdy naciśniesz Zapisz.
 - **Aktualizacje:** *Sprawdzaj aktualizacje* (na górze i w Ustawienia → Aktualizacje; Android: pociągnij w dół) otwiera ekran z każdym krokiem; instalowane tylko, gdy naciśniesz Aktualizuj. *Sprawdzaj aktualizacje przy uruchomieniu* jest opcjonalne. *Instaluj od razu, gdy naciśnę Sprawdź aktualizacje* (Ustawienia → Aktualizacje, wyłączone) instaluje wersję, którą znajdzie sprawdzenie, które rozpocząłeś.
-- **Twój wygląd:** motywy Jasny, Ciemny i AMOLED, rozmiar tekstu, opcje zasobnika i *Uruchamiaj z Windows* (Linux: *Uruchamiaj, gdy się zaloguję*), wszystko wyłączone. Na Linuxie ikona zasobnika wymaga wsparcia AppIndicator (w GNOME, rozszerzenie).
+- **Twój wygląd:** motywy Jasny, Ciemny i AMOLED, rozmiar tekstu, ruch, opcje zasobnika i *Uruchamiaj z Windows* (Linux: *Uruchamiaj, gdy się zaloguję*), wszystko wyłączone. Na Linuxie ikona zasobnika wymaga wsparcia AppIndicator (w GNOME, rozszerzenie).
 
 **Wszystko zaczyna się od wyłączenia.** Każdy przełącznik w Ustawieniach jest wyłączony przy pierwszym otwarciu (także Internet oraz AI na Off), a aplikacja nie łączy się z internetem, dopóki nie włączysz Internetu i nie naciśniesz czegoś (albo nie naciśniesz *Check for updates*). Motyw podąża za ustawieniem jasnego / ciemnego trybu urządzenia, dopóki nie wybierzesz własnego.
 
@@ -243,7 +245,7 @@ jak każdą inną aplikację (przytrzymaj jej ikonę → Uninstall): jej ustawie
 - Windows 10 / 11 (64-bit), Linux (64-bit), Android 10 lub nowszy, Android TV / Google TV.
 - Niektóre szczegóły zależą od tego, co zgłasza sprzęt (laptopy, maszyny wirtualne i telewizory zgłaszają mniej).
 - Projekt hobbystyczny, dostarczany „jaki jest”, bez gwarancji.
-- Znalazłeś błąd? [Otwórz zgłoszenie](../../issues/new/choose) (nie umieszczaj w nim danych osobowych). Problem bezpieczeństwa? Zobacz [SECURITY.md](.github/SECURITY.md).
+- Znalazłeś błąd? [Otwórz zgłoszenie](../../issues/new/choose) (nie umieszczaj w nim danych osobowych). Problem bezpieczeństwa? Zobacz [SECURITY.md](.github/SECURITY.md). W aplikacji: **Ustawienia → Zaproponuj pomysł lub zgłoś błąd** (otwiera tę stronę; sama aplikacja niczego nie wysyła).
 
 ## Co się zmieniło
 

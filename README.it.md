@@ -1,5 +1,7 @@
-<!-- source-sha256: cab8bc98e48afd73bb8b26b5bd71b186898d7bfbced6040ff1d159ee77014ce0 -->
+<!-- source-sha256: 23c2b5531302c3e9dd777c647f5c9e52c701721ee2558e6fc43ca2b1fed642ce -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
 
 # aGoldenSpecs
 
@@ -66,7 +68,7 @@ La prima volta che lo apri (e una volta dopo un aggiornamento), una breve **Star
 - **Nessun numero di serie, nessun indirizzo MAC, nessun indirizzo IP, nessun nome Wi-Fi:** non vengono mai raccolti. Un adattatore di rete la cui velocità Windows non riporta mostra **Sconosciuto** invece di un numero inventato.
 - **Salva un rapporto da solo (opzionale, disattivato):** salva un nuovo rapporto quando qualcosa è cambiato. Disattivato: i rapporti vengono salvati solo quando premi Salva.
 - **Aggiornamenti:** *Controlla aggiornamenti* (in alto e in Impostazioni → Aggiornamenti; Android: tira verso il basso) apre una schermata con ogni passaggio; installato solo quando premi Aggiorna. *Controlla aggiornamenti all'avvio* è opzionale. *Installa subito quando premo Controlla aggiornamenti* (Impostazioni → Aggiornamenti, disattivato) installa una versione che un controllo avviato da te trova.
-- **Il tuo aspetto:** temi Chiaro, Scuro e AMOLED, dimensione del testo, opzioni della tray e *Avvia con Windows* (Linux: *Avvia quando accedo*), tutti disattivati. Su Linux l'icona della tray richiede il supporto AppIndicator (su GNOME, un'estensione).
+- **Il tuo aspetto:** temi Chiaro, Scuro e AMOLED, dimensione del testo, movimento, opzioni della tray e *Avvia con Windows* (Linux: *Avvia quando accedo*), tutti disattivati. Su Linux l'icona della tray richiede il supporto AppIndicator (su GNOME, un'estensione).
 
 **Tutto parte spento.** Ogni interruttore in Impostazioni è spento la prima volta che lo apri (anche Internet, e AI su Off), e l'app non va online finché non attivi Internet e premi qualcosa (o premi *Check for updates*). Il tema segue l'impostazione chiaro / scuro del tuo dispositivo finché non ne scegli uno.
 
@@ -247,7 +249,7 @@ come qualsiasi altra app (lungo-pressione sulla sua icona → Uninstall): le sue
 - Windows 10 / 11 (64-bit), Linux (64-bit), Android 10 o versioni successive, Android TV / Google TV.
 - Alcuni dettagli dipendono da ciò che l'hardware riporta (i portatili, le macchine virtuali e le TV riportano meno informazioni).
 - Un progetto hobbistico, fornito così com'è, senza garanzia.
-- Hai trovato un bug? [Apri un issue](../../issues/new/choose) (non includere dati personali). Un problema di sicurezza? Vedi [SECURITY.md](.github/SECURITY.md).
+- Hai trovato un bug? [Apri un issue](../../issues/new/choose) (non includere dati personali). Un problema di sicurezza? Vedi [SECURITY.md](.github/SECURITY.md). Nell'app: **Impostazioni → Suggerisci un'idea o segnala un bug** (apre questa pagina; l'app non invia nulla).
 
 ## Cosa è cambiato
 

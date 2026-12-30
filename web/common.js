@@ -4,8 +4,6 @@
 const CFG = window.APPCFG;
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const fmtSize = (n) => n >= 1073741824 ? (n / 1073741824).toFixed(2) + " GB" : n >= 1048576 ? (n / 1048576).toFixed(n >= 104857600 ? 0 : 1) + " MB" : n >= 1024 ? Math.round(n / 1024) + " KB" : (n || 0) + " B";
-const fmtTime = (s) => { s = Math.max(0, s || 0); const m = Math.floor(s / 60); return m + ":" + (s - m * 60).toFixed(2).padStart(5, "0"); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---------------------------------------------------------------- saved settings */
@@ -67,7 +65,6 @@ const NATIVE = {
     return { ok: true, browser: true, name };
   },
   open(r, mime) { if (this.kind === "e") window.native.openPath(r.path); else if (this.kind === "a") window.AndroidNative.openUri(r.uri, mime || ""); },
-  show(r) { if (this.kind === "e") window.native.showPath(r.path); },
   share(r, mime) { if (this.kind === "a") window.AndroidNative.shareUri(r.uri, mime || ""); },
   folder() { if (this.kind === "e") window.native.openFolder(); },
 };

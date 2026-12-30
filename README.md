@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
+
 # aGoldenSpecs
 
 A spec report of whatever device it runs on: Windows and Linux PCs, Android phones and tablets, and Android TV / Google TV.
@@ -65,7 +67,7 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **No serial numbers, no MAC addresses, no IP addresses, no Wi-Fi names:** they're never collected. A network adapter whose speed Windows doesn't report shows **Unknown** instead of a made-up number.
 - **Save a report by itself (optional, off):** saves a new report when something changed. Off: reports are saved only when you press Save.
 - **Updates:** *Check for updates* (at the top and in Settings → Updates; Android: pull down) opens a screen with each step; installed only when you press Update. *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
-- **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
+- **Your look:** Light, Dark and AMOLED themes, text size, motion, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 
 **Everything starts off.** Every switch in Settings is off the first time you open it (Internet too, and AI at Off), and the app doesn't go online until you turn Internet on and press something (or press *Check for updates*). The theme follows your device's light / dark setting until you pick one.
 
@@ -240,7 +242,7 @@ like any app (long-press its icon → Uninstall): its settings and keys go with 
 - Windows 10 / 11 (64-bit), Linux (64-bit), Android 10 or newer, Android TV / Google TV.
 - Some details depend on what the hardware reports (laptops, virtual machines and TVs report less).
 - A hobby project, provided as is, without warranty.
-- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md).
+- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md). In the app: **Settings → Suggest or report a bug** (it opens this page; the app itself sends nothing).
 
 ## What changed
 

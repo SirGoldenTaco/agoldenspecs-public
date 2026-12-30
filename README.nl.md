@@ -1,5 +1,7 @@
-<!-- source-sha256: cab8bc98e48afd73bb8b26b5bd71b186898d7bfbced6040ff1d159ee77014ce0 -->
+<!-- source-sha256: 23c2b5531302c3e9dd777c647f5c9e52c701721ee2558e6fc43ca2b1fed642ce -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
 
 # aGoldenSpecs
 
@@ -66,7 +68,7 @@ De eerste keer dat je het opent (en een keer na een update), loopt een korte **S
 - **Geen serienummers, geen MAC-adressen, geen IP-adressen, geen Wi-Fi-namen:** deze worden nooit verzameld. Een netwerkadapter waarvan de snelheid Windows niet rapporteert, toont **Onbekend** in plaats van een verzamelde nummer.
 - **Een rapport op zichzelf opslaan (optioneel, uit):** slaat een nieuw rapport op wanneer er iets is veranderd. Uit: rapporten worden alleen opgeslagen wanneer je op Opslaan drukt.
 - **Updates:** *Controleer op updates* (bovenaan en in Instellingen → Updates; Android: naar beneden vegen) opent een scherm met elke stap; geïnstalleerd alleen wanneer je op Bijwerken drukt. *Controleer op updates bij het openen van de app* is optioneel. *Direct installeren wanneer ik op Controleer op updates druk* (Instellingen → Updates, uit) installeert een versie die een controle die je hebt gestart vindt.
-- **Je uiterlijk:** Light, Dark en AMOLED-thema's, tekstgrootte, tray-opties en *Start met Windows* (Linux: *Start wanneer ik inlog*), allemaal uit. Op Linux heeft het tray-icoon AppIndicator-ondersteuning nodig (op GNOME, een extensie).
+- **Je uiterlijk:** Light, Dark en AMOLED-thema's, tekstgrootte, beweging, tray-opties en *Start met Windows* (Linux: *Start wanneer ik inlog*), allemaal uit. Op Linux heeft het tray-icoon AppIndicator-ondersteuning nodig (op GNOME, een extensie).
 
 **Alles begint uitgeschakeld.** Elke schakelaar in Instellingen staat de eerste keer dat je de app opent uit (ook Internet, en AI staat op Off), en de app gaat niet online totdat je Internet aanzet en iets aanraakt (of op *Check for updates* drukt). Het thema volgt de licht/donker-instelling van je apparaat totdat je er zelf een kiest.
 
@@ -244,7 +246,7 @@ zoals elke andere app (lang op het pictogram drukken → Uninstall): de instelli
 - Windows 10 / 11 (64-bit), Linux (64-bit), Android 10 of nieuwer, Android TV / Google TV.
 - Sommige details hangen af van wat de hardware rapporteert (laptops, virtuele machines en tv's rapporteren minder).
 - Een hobbyproject, geleverd zoals het is, zonder garantie.
-- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md).
+- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md). In de app: **Instellingen → Idee voorstellen of bug melden** (opent deze pagina; de app zelf verstuurt niets).
 
 ## Wat er veranderd is
 

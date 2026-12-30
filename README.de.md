@@ -1,5 +1,7 @@
-<!-- source-sha256: cab8bc98e48afd73bb8b26b5bd71b186898d7bfbced6040ff1d159ee77014ce0 -->
+<!-- source-sha256: 23c2b5531302c3e9dd777c647f5c9e52c701721ee2558e6fc43ca2b1fed642ce -->
 > Diese Seite wurde maschinell übersetzt und kann Fehler enthalten. Maßgeblich ist die englische Seite: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
 
 # aGoldenSpecs
 
@@ -66,7 +68,7 @@ Beim ersten Öffnen (und einmal nach einem Update) führt ein kurzes **Start set
 - **Keine Seriennummern, keine MAC-Adressen, keine IP-Adressen, keine Wi-Fi-Namen:** Sie werden nie gesammelt. Ein Netzwerkadapter, dessen Geschwindigkeit Windows nicht meldet, zeigt **Unbekannt** anstelle einer erfundenen Zahl.
 - **Einen Bericht allein speichern (optional, aus):** Speichert einen neuen Bericht, wenn sich etwas geändert hat. Aus: Berichte werden nur gespeichert, wenn Sie Speichern drücken.
 - **Updates:** *Beim Start nach Updates suchen* (oben und in Einstellungen → Updates; Android: nach unten ziehen) öffnet einen Bildschirm mit jedem Schritt; installiert nur, wenn Sie Aktualisieren drücken. *Beim Start nach Updates suchen* ist optional. *Sofort installieren, wenn ich Beim Start nach Updates suchen drücke* (Einstellungen → Updates, aus) installiert eine Version, die eine von Ihnen gestartete Prüfung findet.
-- **Ihr Look:** Light-, Dark- und AMOLED-Themen, Textgröße, Tray-Optionen und *Mit Windows starten* (Linux: *Beim Anmelden starten*), alle aus. Auf Linux benötigt das Tray-Symbol AppIndicator-Unterstützung (auf GNOME eine Erweiterung).
+- **Ihr Look:** Light-, Dark- und AMOLED-Themen, Textgröße, Bewegung, Tray-Optionen und *Mit Windows starten* (Linux: *Beim Anmelden starten*), alle aus. Auf Linux benötigt das Tray-Symbol AppIndicator-Unterstützung (auf GNOME eine Erweiterung).
 
 **Alles startet ausgeschaltet.** Jeder Schalter in Einstellungen ist beim ersten Öffnen deaktiviert (auch Internet sowie KI auf Off), und die App geht nicht online, bis Sie Internet aktivieren und etwas antippen (oder auf *Nach Updates suchen* tippen). Das Thema folgt der Hell-/Dunkel-Einstellung Ihres Geräts, bis Sie eines auswählen.
 
@@ -240,7 +242,7 @@ wie jede andere (Icon lange drücken → Deinstallieren): Ihre Einstellungen und
 - Windows 10 / 11 (64-Bit), Linux (64-Bit), Android 10 oder neuer, Android TV / Google TV.
 - Einige Details hängen davon ab, was die Hardware meldet (Laptops, virtuelle Maschinen und TVs melden weniger).
 - Ein Hobbyprojekt, das ohne Gewährleistung bereitgestellt wird.
-- Einen Fehler gefunden? [Ein Issue eröffnen](../../issues/new/choose) (persönliche Daten bitte weglassen). Ein Sicherheitsproblem? Siehe [SECURITY.md](.github/SECURITY.md).
+- Einen Fehler gefunden? [Ein Issue eröffnen](../../issues/new/choose) (persönliche Daten bitte weglassen). Ein Sicherheitsproblem? Siehe [SECURITY.md](.github/SECURITY.md). In der App: **Einstellungen → Idee vorschlagen oder Fehler melden** (öffnet diese Seite; die App selbst sendet nichts).
 
 ## Was sich geändert hat
 

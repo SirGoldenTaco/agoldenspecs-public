@@ -1,5 +1,7 @@
-<!-- source-sha256: cab8bc98e48afd73bb8b26b5bd71b186898d7bfbced6040ff1d159ee77014ce0 -->
+<!-- source-sha256: 23c2b5531302c3e9dd777c647f5c9e52c701721ee2558e6fc43ca2b1fed642ce -->
 > Esta página se tradujo automáticamente y puede contener errores. La página en inglés es la referencia: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenSpecs" width="100%"></p>
 
 # aGoldenSpecs
 
@@ -68,7 +70,7 @@ La primera vez que lo abras (y una vez después de una actualización), una brev
 - **Sin números de serie, sin direcciones MAC, sin direcciones IP, sin nombres de Wi-Fi:** nunca se recopilan. Un adaptador de red cuya velocidad Windows no informa muestra **Desconocido** en lugar de un número inventado.
 - **Guardar un informe por sí mismo (opcional, desactivado):** guarda un nuevo informe cuando algo cambió. Desactivado: los informes se guardan solo cuando presionas Guardar.
 - **Actualizaciones:** *Buscar actualizaciones* (en la parte superior y en Ajustes → Actualizaciones; Android: desliza hacia abajo) abre una pantalla con cada paso; se instala solo cuando presionas Actualizar. *Buscar actualizaciones al abrir la app* es opcional. *Instalar de inmediato cuando presiono Buscar actualizaciones* (Ajustes → Actualizaciones, desactivado) instala una versión que una comprobación que iniciaste encuentre.
-- **Tu apariencia:** temas Claro, Oscuro y AMOLED, tamaño de texto, opciones de bandeja y *Iniciar con Windows* (Linux: *Iniciar cuando inicio sesión*), todo desactivado. En Linux, el icono de bandeja necesita soporte de AppIndicator (en GNOME, una extensión).
+- **Tu apariencia:** temas Claro, Oscuro y AMOLED, tamaño de texto, movimiento, opciones de bandeja y *Iniciar con Windows* (Linux: *Iniciar cuando inicio sesión*), todo desactivado. En Linux, el icono de bandeja necesita soporte de AppIndicator (en GNOME, una extensión).
 
 **Todo empieza apagado.** Cada interruptor en Ajustes está apagado la primera vez que lo abres (también Internet, y la IA en Off), y la aplicación no se conecta a internet hasta que actives Internet y presiones algo (o presiones *Check for updates*). El tema sigue la configuración de claro / oscuro de tu dispositivo hasta que elijas uno.
 
@@ -250,7 +252,7 @@ como cualquier app (mantén presionado su icono → Uninstall): sus ajustes y cl
 - Windows 10 / 11 (64 bits), Linux (64 bits), Android 10 o posterior, Android TV / Google TV.
 - Algunos detalles dependen de lo que informe el hardware (los portátiles, las máquinas virtuales y los televisores informan menos).
 - Un proyecto de aficionado, proporcionado tal cual, sin garantía.
-- ¿Encontraste un error? [Abre un problema](../../issues/new/choose) (no incluyas detalles personales en él). ¿Un problema de seguridad? Consulta [SECURITY.md](.github/SECURITY.md).
+- ¿Encontraste un error? [Abre un problema](../../issues/new/choose) (no incluyas detalles personales en él). ¿Un problema de seguridad? Consulta [SECURITY.md](.github/SECURITY.md). En la app: **Ajustes → Proponer una idea o informar de un error** (abre esta página; la app no envía nada).
 
 ## Qué ha cambiado
 
